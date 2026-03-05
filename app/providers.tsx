@@ -1,0 +1,41 @@
+// providers.tsx
+"use client";
+
+import { ThemeProvider } from "next-themes";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <ThemeProvider 
+      attribute="class" 
+      defaultTheme="light" 
+      forcedTheme="light" 
+      enableSystem={false}
+    >
+      {children}
+    </ThemeProvider>
+  );
+}
+
+// "use client";
+
+// import { ThemeProvider } from "next-themes";
+// import { useEffect, useState } from "react";
+
+// export function Providers({ children }: { children: React.ReactNode }) {
+//   const [mounted, setMounted] = useState(false);
+
+//   useEffect(() => {
+//     setMounted(true);
+//   }, []);
+
+//   if (!mounted) {
+//     return <>{children}</>;
+//   }
+
+//   return (
+//     <ThemeProvider attribute="class" forcedTheme="light">
+//   {children}
+// </ThemeProvider>
+//   );
+// }
+

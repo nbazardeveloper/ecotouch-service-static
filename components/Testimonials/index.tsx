@@ -1,0 +1,73 @@
+"use client";
+
+import SectionTitle from "../Common/SectionTitle";
+import SingleTestimonial from "./SingleTestimonial";
+import testimonialsData from "./testimonialsData"; // Импорт базы данных
+import { motion } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination, Autoplay } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/pagination";
+
+const Testimonials = () => {
+  return (
+    <section className="relative z-10 bg-gray-light/20 py-16 md:py-20 lg:py-28">
+      <div className="container">
+        <SectionTitle
+          title="What Our Customers Say"
+          paragraph="Join hundreds of satisfied homeowners in Chicago's North Shore who trust EcoTouch for their exterior care."
+          center
+          width="665px"
+          mb="80px"
+        />
+
+        <div className="mb-12 testimonials-carousel">
+          <Swiper
+            modules={[Pagination, Autoplay]}
+            spaceBetween={30}
+            slidesPerView={1}
+            autoplay={{ delay: 5000, disableOnInteraction: false }}
+            pagination={{ clickable: true }}
+            breakpoints={{
+              768: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+            }}
+            className="pb-16"
+          >
+            {testimonialsData.map((testimonial) => (
+              <SwiperSlide key={testimonial.id} className="h-auto">
+                <SingleTestimonial testimonial={testimonial} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+
+        {/* Ссылки и Кнопка под каруселью */}
+        <div className="flex flex-col items-center gap-6">
+          <a
+            href="/reviews"
+            className="text-base font-semibold text-primary hover:text-black transition duration-300 underline underline-offset-4"
+          >
+            Read all reviews →
+          </a>
+
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="mt-4"
+          >
+            <a
+              href="#contact"
+              className="rounded-full bg-primary px-12 py-4 text-lg font-bold text-white shadow-signUp transition duration-300 hover:bg-opacity-90 hover:shadow-one"
+            >
+              Book Online Now
+            </a>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Testimonials;
