@@ -62,7 +62,7 @@ const Header = () => {
               
               <div className="w-40 md:w-60 shrink-0">
                 <Link href="/" className="block py-2">
-                  <Image src="/images/logo/logo.jpg" alt="logo" width={180} height={45} className="w-full" priority />
+                  <Image src="/images/logo/logo.png" alt="logo" width={180} height={45} className="w-full" priority />
                 </Link>
               </div>
 
