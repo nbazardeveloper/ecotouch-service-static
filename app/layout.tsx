@@ -1,6 +1,6 @@
 "use client";
 
-import { Inter } from "next/font/google"; // 1. Импортируем шрифт
+import { Plus_Jakarta_Sans, Bebas_Neue } from "next/font/google"; // Импортируем нужные шрифты
 import { Providers } from "./providers";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -8,8 +8,18 @@ import ScrollToTop from "@/components/ScrollToTop";
 import "node_modules/react-modal-video/css/modal-video.css";
 import "../styles/index.css";
 
-// 2. Инициализируем шрифт ВНЕ компонента
-const inter = Inter({ subsets: ["latin"] });
+// Настраиваем Plus_Jakarta_Sans (основной текст)
+const jakarta = Plus_Jakarta_Sans({ 
+  subsets: ["latin"],
+  variable: '--font-jakarta',
+});
+
+// Настраиваем Bebas Neue (заголовки)
+const bebasNeue = Bebas_Neue({ 
+  weight: ['400'],
+  subsets: ["latin"],
+  variable: '--font-bebas',
+});
 
 export default function RootLayout({
   children,
@@ -19,8 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      {/* 3. Теперь inter.className будет работать корректно */}
-      <body className={`bg-[#FCFCFC] ${inter.className}`}>
+     <body className={`bg-[#FCFCFC] ${jakarta.variable} ${bebasNeue.variable} font-sans`}>
         <Providers>
           <Header />
           {children}
@@ -31,6 +40,41 @@ export default function RootLayout({
     </html>
   );
 }
+
+
+// "use client";
+
+// import { Inter } from "next/font/google"; // 1. Импортируем шрифт
+// import { Providers } from "./providers";
+// import Footer from "@/components/Footer";
+// import Header from "@/components/Header";
+// import ScrollToTop from "@/components/ScrollToTop";
+// import "node_modules/react-modal-video/css/modal-video.css";
+// import "../styles/index.css";
+
+// // 2. Инициализируем шрифт ВНЕ компонента
+// const inter = Inter({ subsets: ["latin"] });
+
+// export default function RootLayout({
+//   children,
+// }: {
+//   children: React.ReactNode;
+// }) {
+//   return (
+//     <html lang="en" suppressHydrationWarning>
+//       <head />
+//       {/* 3. Теперь inter.className будет работать корректно */}
+//       <body className={`bg-[#FCFCFC] ${inter.className}`}>
+//         <Providers>
+//           <Header />
+//           {children}
+//           <Footer />
+//           <ScrollToTop />
+//         </Providers>
+//       </body>
+//     </html>
+//   );
+// }
 
 // "use client";
 

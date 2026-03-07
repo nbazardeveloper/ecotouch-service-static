@@ -1,3 +1,156 @@
+// "use client";
+// import Image from "next/image";
+// import Link from "next/link";
+// import { usePathname } from "next/navigation";
+// import { useEffect, useState } from "react";
+// import menuData from "./menuData";
+
+// const Header = () => {
+//   const [navbarOpen, setNavbarOpen] = useState(false);
+//   const [sticky, setSticky] = useState(false);
+//   const [openIndex, setOpenIndex] = useState(-1);
+//   const usePathName = usePathname();
+
+//   useEffect(() => {
+//     const handleSticky = () => setSticky(window.scrollY >= 40);
+//     window.addEventListener("scroll", handleSticky);
+//     return () => window.removeEventListener("scroll", handleSticky);
+//   }, []);
+
+//   return (
+//     <div className={`left-0 top-0 z-[9999] w-full transition-all duration-300 ${
+//       sticky ? "fixed shadow-sticky backdrop-blur-sm bg-white/95" : "absolute bg-transparent"
+//     }`}>
+      
+//       {/* --- TOP BAR --- */}
+//       <div className="bg-primary py-2 text-white font-jakarta text-[13px]">
+//         <div className="container flex justify-center md:justify-between items-center">
+//           <span className="font-semibold tracking-wide">Serving Northbrook & North Shore Suburbs</span>
+//           <div className="hidden md:flex gap-6 items-center">
+//             <span>🕒 Mon - Sat: 8:00 AM - 6:00 PM</span>
+//             <a href="tel:+12244464506" className="font-bold hover:underline tracking-tight">📞 (224) 446-4506</a>
+//           </div>
+//         </div>
+//       </div>
+
+//       <header className="bg-white border-b border-gray-100 flex w-full items-center">
+//         <div className="container relative flex items-center justify-between">
+          
+//           <div className="w-40 md:w-52 py-4 shrink-0">
+//             <Link href="/">
+//               <Image src="/images/logo/logo.png" alt="logo" width={200} height={50} priority className="w-full h-auto" />
+//             </Link>
+//           </div>
+
+//           <div className="flex flex-1 items-center justify-end">
+            
+//             <div className="lg:hidden mr-4">
+//               <a href="tel:+12244464506" className="rounded-full bg-primary px-6 py-3 text-[14px] font-black text-white shadow-md btn-animate">
+//                 Call Now
+//               </a>
+//             </div>
+
+//             <button 
+//               onClick={() => setNavbarOpen(!navbarOpen)} 
+//               className="block lg:hidden p-2 outline-none"
+//               aria-label="Toggle Menu"
+//             >
+//               <span className={`relative my-1.5 block h-0.5 w-6 bg-dark transition-all duration-300 ${navbarOpen ? "top-[8px] rotate-45" : ""}`} />
+//               <span className={`relative my-1.5 block h-0.5 w-6 bg-dark transition-all duration-300 ${navbarOpen ? "opacity-0" : ""}`} />
+//               <span className={`relative my-1.5 block h-0.5 w-6 bg-dark transition-all duration-300 ${navbarOpen ? "-top-[8px] -rotate-45" : ""}`} />
+//             </button>
+
+//             {/* НАВИГАЦИЯ: СКРОЛЛ ДЛЯ МОБИЛЬНОГО */}
+//             <nav className={`absolute lg:static bg-white lg:bg-transparent top-full right-0 w-[300px] lg:w-auto p-6 lg:p-0 rounded-xl border lg:border-none shadow-xl lg:shadow-none transition-all duration-300 overflow-y-auto max-h-[80vh] lg:max-h-none lg:overflow-visible ${
+//               navbarOpen ? "opacity-100 visible" : "invisible opacity-0 lg:visible lg:opacity-100"
+//             }`}>
+//               <ul className="block lg:flex lg:space-x-10">
+//                 {menuData.map((menuItem, index) => (
+//                   <li key={index} className="group relative">
+//                     {menuItem.path ? (
+//                       <Link
+//                         href={menuItem.path}
+//                         onClick={() => setNavbarOpen(false)}
+//                         className={`flex py-3 lg:py-8 text-base transition-colors ${
+//                           usePathName === menuItem.path ? "text-primary" : "text-dark hover:text-primary"
+//                         }`}
+//                       >
+//                         {menuItem.title}
+//                       </Link>
+//                     ) : (
+//                       <>
+//                         <div 
+//                           onClick={() => setOpenIndex(openIndex === index ? -1 : index)}
+//                           className="flex cursor-pointer items-center justify-between py-3 lg:py-8 text-base text-dark group-hover:text-primary"
+//                         >
+//                           {menuItem.title}
+//                           <span className={`ml-1 transition-transform duration-300 ${openIndex === index ? "rotate-180" : ""}`}>
+//                             <svg width="12" height="12" viewBox="0 0 15 14" fill="currentColor"><path d="M7.81866 10.1827C7.64351 10.1827 7.46835 10.1155 7.33392 9.98106L2.40803 5.05518C2.13917 4.78632 2.13917 4.35083 2.40803 4.08198C2.67689 3.81312 3.11238 3.81312 3.38124 4.08198L7.81866 8.5194L12.2561 4.08198C12.5249 3.81312 12.9604 3.81312 13.2293 4.08198C13.4981 4.35083 13.4981 4.78632 13.2293 5.05518L8.3034 9.98106C8.16897 10.1155 7.99381 10.1827 7.81866 10.1827Z"/></svg>
+//                           </span>
+//                         </div>
+
+//                         {/* МЕГА-МЕНЮ: СКРОЛЛ ДЛЯ ДЕСКТОПА И МОБИЛЬНОГО */}
+//                         <div className={`lg:absolute lg:invisible lg:group-hover:visible bg-white lg:shadow-2xl lg:border-t-4 lg:border-primary lg:top-full lg:-left-20 p-6 lg:p-10 lg:w-[750px] rounded-b-xl transition-all duration-200 overflow-y-auto max-h-[70vh] ${
+//                           openIndex === index ? "block" : "hidden lg:block"
+//                         }`}>
+//                           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+//                             {menuItem.residential && (
+//                               <div>
+//                                 <h3 className="font-bebas text-primary text-xl border-b border-gray-100 mb-6 pb-2 tracking-widest uppercase">Residential</h3>
+//                                 <div className="space-y-5">
+//                                   {menuItem.residential.map((res: any, i: number) => (
+//                                     <div key={i}>
+//                                       <Link href={res.path} onClick={() => setNavbarOpen(false)} className="text-[15px] text-dark hover:text-primary transition-colors block leading-tight">{res.title}</Link>
+//                                       {res.sub && (
+//                                         <div className="mt-2 flex flex-col gap-2 pl-3 border-l-2 border-gray-100">
+//                                           {Array.isArray(res.sub) ? (
+//                                             res.sub.map((s: string, idx: number) => (
+//                                               <Link key={idx} href={res.path} onClick={() => setNavbarOpen(false)} className="text-[12px] text-gray-500 italic leading-snug hover:text-primary transition-colors">• {s}</Link>
+//                                             ))
+//                                           ) : (
+//                                             <Link href={res.path} onClick={() => setNavbarOpen(false)} className="text-[12px] text-gray-500 italic leading-snug hover:text-primary transition-colors">• {res.sub}</Link>
+//                                           )}
+//                                         </div>
+//                                       )}
+//                                     </div>
+//                                   ))}
+//                                 </div>
+//                               </div>
+//                             )}
+
+//                             {menuItem.commercial && (
+//                               <div className="pt-8 lg:pt-0 border-t lg:border-t-0 lg:border-l lg:pl-10 border-gray-100">
+//                                 <h3 className="font-bebas text-primary text-xl border-b border-gray-100 mb-6 pb-2 tracking-widest uppercase">Commercial</h3>
+//                                 <div className="space-y-5">
+//                                   {menuItem.commercial.map((com: any, i: number) => (
+//                                     <Link key={i} href={com.path} onClick={() => setNavbarOpen(false)} className="text-[15px] text-dark hover:text-primary transition-colors block leading-tight">{com.title}</Link>
+//                                   ))}
+//                                 </div>
+//                               </div>
+//                             )}
+//                           </div>
+//                         </div>
+//                       </>
+//                     )}
+//                   </li>
+//                 ))}
+//               </ul>
+//             </nav>
+
+//             <div className="hidden lg:flex items-center pl-10">
+//               <Link href="/contact" className="rounded-full bg-primary px-8 py-3.5 text-base font-bold text-white shadow-lg shadow-primary/20 hover:bg-dark btn-animate">
+//                 Book Online
+//               </Link>
+//             </div>
+            
+//           </div>
+//         </div>
+//       </header>
+//     </div>
+//   );
+// };
+
+// export default Header;
 "use client";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,145 +161,146 @@ import menuData from "./menuData";
 const Header = () => {
   const [navbarOpen, setNavbarOpen] = useState(false);
   const [sticky, setSticky] = useState(false);
-  // 1. ДОБАВИЛИ STATE ДЛЯ ПОДМЕНЮ
-  const [openIndex, setOpenIndex] = useState(-1); 
-  
-  const navbarToggleHandler = () => setNavbarOpen(!navbarOpen);
-
-  // 2. ФУНКЦИЯ ОБРАБОТКИ КЛИКА
-  const handleSubmenu = (index: number) => {
-    if (openIndex === index) {
-      setOpenIndex(-1);
-    } else {
-      setOpenIndex(index);
-    }
-  };
-
-  const handleStickyNavbar = () => {
-    if (window.scrollY >= 40) setSticky(true);
-    else setSticky(false);
-  };
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleStickyNavbar);
-    return () => window.removeEventListener("scroll", handleStickyNavbar);
-  }, []);
-
+  const [openIndex, setOpenIndex] = useState(-1);
   const usePathName = usePathname();
 
+  useEffect(() => {
+    const handleSticky = () => setSticky(window.scrollY >= 40);
+    window.addEventListener("scroll", handleSticky);
+    return () => window.removeEventListener("scroll", handleSticky);
+  }, []);
+
   return (
-    <>
-      <div className={`left-0 top-0 z-[9999] w-full transition-all duration-300 ${
-        sticky ? "fixed shadow-sticky backdrop-blur-sm" : "absolute"
-      }`}>
-        
-        {/* --- TOP BAR --- */}
-        <div className="bg-primary py-2 text-white text-[14px] sm:text-sm">
-          <div className="container flex justify-center md:justify-between items-center">
-            <div className="flex">
-              <span className="text-center font-medium tracking-wide">
-                Serving Northbrook & Surrounding Chicago Suburbs
-              </span>
-            </div>
-            <div className="hidden md:flex gap-6 items-center">
-              <span className="flex items-center gap-2 font-medium">🕒 Mon - Sat: 8:00 AM - 6:00 PM</span>
-              <a href="tel:+12345678900" className="flex items-center gap-2 font-bold hover:underline">📞 (234) 567-8900</a>
-            </div>
+    <div className={`left-0 top-0 z-[9999] w-full transition-all duration-300 ${
+      sticky ? "fixed shadow-sticky backdrop-blur-sm bg-white/95" : "absolute bg-transparent"
+    }`}>
+      
+      {/* --- TOP BAR --- */}
+      <div className="bg-primary py-2 text-white font-jakarta text-[13px]">
+        <div className="container flex justify-center md:justify-between items-center">
+          <span className="font-semibold tracking-wide">Serving Northbrook & North Shore Suburbs</span>
+          <div className="hidden md:flex gap-6 items-center">
+            <span>🕒 Mon - Sat: 8:00 AM - 6:00 PM</span>
+            <a href="tel:+12244464506" className="font-bold hover:underline tracking-tight">📞 (224) 446-4506</a>
           </div>
         </div>
-
-        {/* --- ОСНОВНОЕ МЕНЮ --- */}
-        <header className="bg-white flex w-full items-center">
-          <div className="container">
-            <div className="relative flex items-center justify-between">
-              
-              <div className="w-40 md:w-60 shrink-0">
-                <Link href="/" className="block py-2">
-                  <Image src="/images/logo/logo.png" alt="logo" width={180} height={45} className="w-full" priority />
-                </Link>
-              </div>
-
-              <div className="flex flex-1 items-center justify-end">
-                <div className="flex lg:hidden mr-4">
-                  <a href="tel:+18472307447" className="rounded-full bg-primary px-4 py-2 text-[12px] font-black uppercase text-white shadow-md active:scale-95 transition-all">Call Now</a>
-                </div>
-
-                <div className="flex items-center">
-                  <button onClick={navbarToggleHandler} className="block lg:hidden p-2">
-                    <span className={`relative my-[4px] block h-[2px] w-[22px] bg-black transition-all ${navbarOpen ? " top-[6px] rotate-45" : ""}`} />
-                    <span className={`relative my-[4px] block h-[2px] w-[22px] bg-black transition-all ${navbarOpen ? "opacity-0" : ""}`} />
-                    <span className={`relative my-[4px] block h-[2px] w-[22px] bg-black transition-all ${navbarOpen ? " top-[-6px] -rotate-45" : ""}`} />
-                  </button>
-
-                  <nav className={`navbar absolute right-0 top-full z-30 w-[280px] rounded border border-body-color/10 bg-white px-6 py-4 duration-300 lg:visible lg:static lg:w-auto lg:border-none lg:bg-transparent lg:p-0 lg:opacity-100 ${
-                    navbarOpen ? "opacity-100 visible" : "invisible opacity-0"
-                  }`}>
-                    <ul className="block lg:flex lg:space-x-8">
-                      {menuData.map((menuItem, index) => (
-                        <li key={index} className="group relative">
-                          {menuItem.path ? (
-                            <Link
-                              href={menuItem.path}
-                              onClick={() => setNavbarOpen(false)} // Закрываем меню при клике на ссылку
-                              className={`flex py-2 text-base font-bold lg:inline-flex lg:py-6 transition-colors ${
-                                usePathName === menuItem.path ? "text-primary" : "text-dark hover:text-primary"
-                              }`}
-                            >
-                              {menuItem.title}
-                            </Link>
-                          ) : (
-                            <>
-                              {/* 3. ОБРАБОТЧИК КЛИКА ДЛЯ МОБИЛЬНОГО ВЫПАДАЮЩЕГО СПИСКА */}
-                              <p 
-                                onClick={() => handleSubmenu(index)}
-                                className="flex cursor-pointer items-center justify-between py-2 text-base font-bold text-dark group-hover:text-primary lg:inline-flex lg:py-6  lg:normal-case"
-                              >
-                                {menuItem.title}
-                                <span className="pl-1">
-                                  <svg className={`transition-transform duration-300 ${openIndex === index ? "rotate-180" : ""}`} width="15" height="14" viewBox="0 0 15 14"><path d="M7.81866 10.1827C7.64351 10.1827 7.46835 10.1155 7.33392 9.98106L2.40803 5.05518C2.13917 4.78632 2.13917 4.35083 2.40803 4.08198C2.67689 3.81312 3.11238 3.81312 3.38124 4.08198L7.81866 8.5194L12.2561 4.08198C12.5249 3.81312 12.9604 3.81312 13.2293 4.08198C13.4981 4.35083 13.4981 4.78632 13.2293 5.05518L8.3034 9.98106C8.16897 10.1155 7.99381 10.1827 7.81866 10.1827Z" fill="currentColor"/></svg>
-                                </span>
-                              </p>
-
-                              {/* 4. МОБИЛЬНОЕ И ДЕСКТОПНОЕ МЕГА-МЕНЮ */}
-                              <div className={`submenu relative left-0 top-full rounded-sm bg-white transition-all duration-300 lg:invisible lg:absolute lg:top-[110%] lg:flex lg:w-[600px] lg:p-8 lg:opacity-0 lg:shadow-2xl lg:group-hover:visible lg:group-hover:top-full lg:group-hover:opacity-100 lg:border-t-4 lg:border-primary ${
-                                openIndex === index ? "block" : "hidden lg:hidden"
-                              }`}>
-                                 <div className="w-full flex flex-col lg:flex-row justify-between">
-                                   <div className="w-full lg:w-[45%] text-left">
-                                     <h3 className="mb-4 text-xs font-black uppercase text-primary border-b pb-2 mt-4 lg:mt-0">Residential</h3>
-                                     {menuItem.residential?.map((item: any, i: number) => (
-                                       <Link key={i} href={item.path} onClick={() => setNavbarOpen(false)} className="block mb-3 text-sm font-bold text-dark hover:text-primary">{item.title}</Link>
-                                     ))}
-                                   </div>
-                                   <div className="hidden lg:block w-[1px] bg-stroke h-full mx-4"></div>
-                                   <div className="w-full lg:w-[45%] text-left">
-                                     <h3 className="mb-4 text-xs font-black uppercase text-primary border-b pb-2 mt-6 lg:mt-0">Commercial</h3>
-                                     {menuItem.commercial?.map((item: any, i: number) => (
-                                       <Link key={i} href={item.path} onClick={() => setNavbarOpen(false)} className="block mb-3 text-sm font-bold text-dark hover:text-primary">{item.title}</Link>
-                                     ))}
-                                   </div>
-                                 </div>
-                              </div>
-                            </>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                </div>
-
-                <div className="hidden lg:flex items-center pl-10">
-                  <Link href="/contact" className="rounded-full bg-primary px-7 py-3 text-base font-bold text-white shadow-btn hover:bg-opacity-90 transition whitespace-nowrap">Book Online</Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </header>
       </div>
-    </>
+
+      <header className="bg-white border-b border-gray-100 flex w-full items-center">
+        <div className="container relative flex items-center justify-between">
+          
+          <div className="w-40 md:w-52 py-4 shrink-0">
+            <Link href="/">
+              <Image src="/images/logo/logo.png" alt="logo" width={200} height={50} priority className="w-full h-auto" />
+            </Link>
+          </div>
+
+          <div className="flex flex-1 items-center justify-end">
+            
+            <div className="lg:hidden mr-4">
+              <a href="tel:+12244464506" className="rounded-full bg-primary px-6 py-3 text-[14px] font-black text-white shadow-md btn-animate">
+                Call Now
+              </a>
+            </div>
+
+            <button 
+              onClick={() => setNavbarOpen(!navbarOpen)} 
+              className="block lg:hidden p-2 outline-none"
+              aria-label="Toggle Menu"
+            >
+              <span className={`relative my-1.5 block h-0.5 w-6 bg-dark transition-all duration-300 ${navbarOpen ? "top-[8px] rotate-45" : ""}`} />
+              <span className={`relative my-1.5 block h-0.5 w-6 bg-dark transition-all duration-300 ${navbarOpen ? "opacity-0" : ""}`} />
+              <span className={`relative my-1.5 block h-0.5 w-6 bg-dark transition-all duration-300 ${navbarOpen ? "-top-[8px] -rotate-45" : ""}`} />
+            </button>
+
+            {/* ГЛАВНЫЙ КОНТЕЙНЕР НАВИГАЦИИ (Единственный скролл на мобильном) */}
+            <nav className={`absolute lg:static bg-white lg:bg-transparent top-full right-0 w-[300px] lg:w-auto p-6 lg:p-0 rounded-xl border lg:border-none shadow-xl lg:shadow-none transition-all duration-300 overflow-y-auto max-h-[85vh] lg:max-h-none lg:overflow-visible ${
+              navbarOpen ? "opacity-100 visible" : "invisible opacity-0 lg:visible lg:opacity-100"
+            }`}>
+              <ul className="block lg:flex lg:space-x-10">
+                {menuData.map((menuItem, index) => (
+                  <li key={index} className="group relative">
+                    {menuItem.path ? (
+                      <Link
+                        href={menuItem.path}
+                        onClick={() => setNavbarOpen(false)}
+                        className={`flex py-3 lg:py-8 text-base transition-colors ${
+                          usePathName === menuItem.path ? "text-primary" : "text-dark hover:text-primary"
+                        }`}
+                      >
+                        {menuItem.title}
+                      </Link>
+                    ) : (
+                      <>
+                        <div 
+                          onClick={() => setOpenIndex(openIndex === index ? -1 : index)}
+                          className="flex cursor-pointer items-center justify-between py-3 lg:py-8 text-base text-dark group-hover:text-primary"
+                        >
+                          {menuItem.title}
+                          <span className={`ml-1 transition-transform duration-300 ${openIndex === index ? "rotate-180" : ""}`}>
+                            <svg width="12" height="12" viewBox="0 0 15 14" fill="currentColor"><path d="M7.81866 10.1827C7.64351 10.1827 7.46835 10.1155 7.33392 9.98106L2.40803 5.05518C2.13917 4.78632 2.13917 4.35083 2.40803 4.08198C2.67689 3.81312 3.11238 3.81312 3.38124 4.08198L7.81866 8.5194L12.2561 4.08198C12.5249 3.81312 12.9604 3.81312 13.2293 4.08198C13.4981 4.35083 13.4981 4.78632 13.2293 5.05518L8.3034 9.98106C8.16897 10.1155 7.99381 10.1827 7.81866 10.1827Z"/></svg>
+                          </span>
+                        </div>
+
+                        {/* МЕГА-МЕНЮ: Теперь на мобильном оно просто раскрывается вниз без собственного скролла */}
+                        <div className={`lg:absolute lg:invisible lg:group-hover:visible bg-white lg:shadow-2xl lg:border-t-4 lg:border-primary lg:top-full lg:-left-20 p-6 lg:p-10 lg:w-[750px] rounded-b-xl transition-all duration-200 lg:overflow-y-auto lg:max-h-[70vh] ${
+                          openIndex === index ? "block" : "hidden lg:block"
+                        }`}>
+                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                            {menuItem.residential && (
+                              <div>
+                                <h3 className="font-bebas text-primary text-xl border-b border-gray-100 mb-6 pb-2 tracking-widest uppercase">Residential</h3>
+                                <div className="space-y-5">
+                                  {menuItem.residential.map((res: any, i: number) => (
+                                    <div key={i}>
+                                      <Link href={res.path} onClick={() => setNavbarOpen(false)} className="text-[15px] text-dark hover:text-primary transition-colors block leading-tight">{res.title}</Link>
+                                      {res.sub && (
+                                        <div className="mt-2 flex flex-col gap-2 pl-3 border-l-2 border-gray-100">
+                                          {Array.isArray(res.sub) ? (
+                                            res.sub.map((s: string, idx: number) => (
+                                              <Link key={idx} href={res.path} onClick={() => setNavbarOpen(false)} className="text-[12px] text-gray-500 italic leading-snug hover:text-primary transition-colors">• {s}</Link>
+                                            ))
+                                          ) : (
+                                            <Link href={res.path} onClick={() => setNavbarOpen(false)} className="text-[12px] text-gray-500 italic leading-snug hover:text-primary transition-colors">• {res.sub}</Link>
+                                          )}
+                                        </div>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
+                            {menuItem.commercial && (
+                              <div className="pt-8 lg:pt-0 border-t lg:border-t-0 lg:border-l lg:pl-10 border-gray-100">
+                                <h3 className="font-bebas text-primary text-xl border-b border-gray-100 mb-6 pb-2 tracking-widest uppercase">Commercial</h3>
+                                <div className="space-y-5">
+                                  {menuItem.commercial.map((com: any, i: number) => (
+                                    <Link key={i} href={com.path} onClick={() => setNavbarOpen(false)} className="text-[15px] text-dark hover:text-primary transition-colors block leading-tight">{com.title}</Link>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="hidden lg:flex items-center pl-10">
+              <Link href="/contact" className="rounded-full bg-primary px-8 py-3.5 text-base font-bold text-white shadow-lg shadow-primary/20 hover:bg-dark btn-animate">
+                Book Online
+              </Link>
+            </div>
+            
+          </div>
+        </div>
+      </header>
+    </div>
   );
 };
 
 export default Header;
-
-
