@@ -1,20 +1,19 @@
 "use client";
 
-import { Plus_Jakarta_Sans, Bebas_Neue } from "next/font/google"; // Импортируем нужные шрифты
+import { Plus_Jakarta_Sans, Bebas_Neue } from "next/font/google";
 import { Providers } from "./providers";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
 import "node_modules/react-modal-video/css/modal-video.css";
 import "../styles/index.css";
+import Script from 'next/script';
 
-// Настраиваем Plus_Jakarta_Sans (основной текст)
 const jakarta = Plus_Jakarta_Sans({ 
   subsets: ["latin"],
   variable: '--font-jakarta',
 });
 
-// Настраиваем Bebas Neue (заголовки)
 const bebasNeue = Bebas_Neue({ 
   weight: ['400'],
   subsets: ["latin"],
@@ -28,8 +27,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head />
-     <body className={`bg-[#FCFCFC] ${jakarta.variable} ${bebasNeue.variable} font-sans`}>
+      <head>
+      <script
+    src={`https://maps.googleapis.com/maps/api/js?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&libraries=places`}
+    async
+    defer
+  />
+      </head>
+      <body className={`bg-[#FCFCFC] ${jakarta.variable} ${bebasNeue.variable} font-sans`}>
         <Providers>
           <Header />
           {children}
@@ -40,6 +45,51 @@ export default function RootLayout({
     </html>
   );
 }
+
+
+
+// "use client";
+
+// import { Plus_Jakarta_Sans, Bebas_Neue } from "next/font/google"; // Импортируем нужные шрифты
+// import { Providers } from "./providers";
+// import Footer from "@/components/Footer";
+// import Header from "@/components/Header";
+// import ScrollToTop from "@/components/ScrollToTop";
+// import "node_modules/react-modal-video/css/modal-video.css";
+// import "../styles/index.css";
+
+// // Настраиваем Plus_Jakarta_Sans (основной текст)
+// const jakarta = Plus_Jakarta_Sans({ 
+//   subsets: ["latin"],
+//   variable: '--font-jakarta',
+// });
+
+// // Настраиваем Bebas Neue (заголовки)
+// const bebasNeue = Bebas_Neue({ 
+//   weight: ['400'],
+//   subsets: ["latin"],
+//   variable: '--font-bebas',
+// });
+
+// export default function RootLayout({
+//   children,
+// }: {
+//   children: React.ReactNode;
+// }) {
+//   return (
+//     <html lang="en" suppressHydrationWarning>
+//       <head />
+//      <body className={`bg-[#FCFCFC] ${jakarta.variable} ${bebasNeue.variable} font-sans`}>
+//         <Providers>
+//           <Header />
+//           {children}
+//           <Footer />
+//           <ScrollToTop />
+//         </Providers>
+//       </body>
+//     </html>
+//   );
+// }
 
 
 // "use client";

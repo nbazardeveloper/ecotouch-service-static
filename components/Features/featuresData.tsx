@@ -4,8 +4,8 @@ export type ServiceFeature = Feature & {
   category: "residential" | "commercial" | "both";
 };
 
-const featuresData: ServiceFeature[] = [
-  // --- ОБЩИЕ УСЛУГИ (Видны во всех вкладках) ---
+export const featuresData: ServiceFeature[] = [
+  // --- ОБЩИЕ УСЛУГИ (4 услуги) ---
   {
     id: 1,
     category: "both",
@@ -25,54 +25,52 @@ const featuresData: ServiceFeature[] = [
     category: "both",
     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>),
     title: "Soft Washing",
-    paragraph: "Gentle low-pressure cleaning for delicate roofs and siding materials to safely remove algae.",
+    paragraph: "Safe, low-pressure cleaning for delicate siding and roofs to remove algae and mold.",
   },
   {
     id: 4,
     category: "both",
     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>),
     title: "Efflorescence Removal",
-    paragraph: "Specialized removal of white salt deposits from brick and stone surfaces.",
+    paragraph: "Professional removal of white salt deposits from brick and stone surfaces.",
   },
-
-  // --- ТОЛЬКО RESIDENTIAL (Для дома) ---
+  // --- RESIDENTIAL (5 услуг) ---
   {
     id: 5,
     category: "residential",
     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>),
     title: "Gutter Cleaning",
-    paragraph: "Complete debris removal and downspout flushing to protect your home's foundation.",
+    paragraph: "Complete debris removal and downspout testing to protect your home's foundation.",
   },
   {
     id: 6,
     category: "residential",
     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3v10M12 21v-4M8 7l4-4 4 4"/></svg>),
     title: "Holiday Lighting",
-    paragraph: "Professional Christmas and holiday light installation, removal, and storage.",
+    paragraph: "Professional Christmas and holiday light installation, removal, and safe storage.",
   },
   {
     id: 7,
     category: "residential",
     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>),
     title: "Deck Staining",
-    paragraph: "Premium staining and sealing to protect and enhance your outdoor wooden structures.",
+    paragraph: "Premium restoration and protection for outdoor wooden decks and fences.",
   },
   {
     id: 8,
     category: "residential",
     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>),
     title: "Paver Sealing",
-    paragraph: "Enhance the color and durability of your patio pavers while preventing weed growth.",
+    paragraph: "Seal your patio pavers to enhance color and prevent weed growth between joints.",
   },
   {
     id: 9,
     category: "residential",
     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>),
     title: "Rust Removal",
-    paragraph: "Effective removal of stubborn rust stains from fertilizer or irrigation systems.",
+    paragraph: "Removal of stubborn irrigation and fertilizer rust stains from exterior surfaces.",
   },
-
-  // --- ТОЛЬКО COMMERCIAL (Для бизнеса) ---
+  // --- COMMERCIAL (3 услуги) ---
   {
     id: 10,
     category: "commercial",
@@ -85,18 +83,199 @@ const featuresData: ServiceFeature[] = [
     category: "commercial",
     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 12h2M12 11v2M12 2v2M4.93 4.93l1.41 1.41"/></svg>),
     title: "Graffiti Removal",
-    paragraph: "Quick and efficient removal of unwanted graffiti to protect your property's image.",
+    paragraph: "Fast and safe removal of unwanted graffiti without damaging the underlying surface.",
   },
   {
     id: 12,
     category: "commercial",
     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3h18v18H3zM9 3v18M3 9h18"/></svg>),
-    title: "Parking Garage Cleaning",
-    paragraph: "Industrial-scale washing for parking structures, removal of oil and tire marks.",
+    title: "Parking Garage Washing",
+    paragraph: "Large-scale cleaning for commercial parking structures, removing tire marks and oil.",
   },
 ];
 
-export default featuresData;
+
+
+
+
+
+// import { Feature } from "@/types/feature";
+
+// export type ServiceFeature = Feature & {
+//   category: "residential" | "commercial" | "both";
+// };
+
+// export const featuresData: ServiceFeature[] = [
+//   // --- ОБЩИЕ УСЛУГИ ---
+//   {
+//     id: 1,
+//     category: "both",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>),
+//     title: "Window Cleaning",
+//     paragraph: "Professional streak-free cleaning for all types of glass surfaces, ensuring maximum clarity.",
+//   },
+//   {
+//     id: 2,
+//     category: "both",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3-4-4-6.5c-1 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>),
+//     title: "Pressure Washing",
+//     paragraph: "Deep cleaning for driveways, patios, and sidewalks to restore their original look.",
+//   },
+//   {
+//     id: 3,
+//     category: "both",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>),
+//     title: "Soft Washing",
+//     paragraph: "Gentle low-pressure cleaning for delicate roofs and siding materials to safely remove algae.",
+//   },
+//   {
+//     id: 4,
+//     category: "both",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>),
+//     title: "Efflorescence Removal",
+//     paragraph: "Specialized removal of white salt deposits from brick and stone surfaces.",
+//   },
+//   // --- RESIDENTIAL ---
+//   {
+//     id: 5,
+//     category: "residential",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>),
+//     title: "Gutter Cleaning",
+//     paragraph: "Complete debris removal and downspout flushing to protect your home's foundation.",
+//   },
+//   {
+//     id: 6,
+//     category: "residential",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3v10M12 21v-4M8 7l4-4 4 4"/></svg>),
+//     title: "Holiday Lighting",
+//     paragraph: "Professional Christmas and holiday light installation, removal, and storage.",
+//   },
+//   {
+//     id: 7,
+//     category: "residential",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>),
+//     title: "Deck Staining",
+//     paragraph: "Premium staining and sealing to protect and enhance your outdoor wooden structures.",
+//   },
+//   // --- COMMERCIAL ---
+//   {
+//     id: 10,
+//     category: "commercial",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>),
+//     title: "Storefront Maintenance",
+//     paragraph: "Keep your business entryway inviting with regular window and sidewalk cleaning.",
+//   },
+//   {
+//     id: 11,
+//     category: "commercial",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 12h2M12 11v2M12 2v2M4.93 4.93l1.41 1.41"/></svg>),
+//     title: "Graffiti Removal",
+//     paragraph: "Quick and efficient removal of unwanted graffiti to protect your property's image.",
+//   }
+// ];
+
+
+
+
+// import { Feature } from "@/types/feature";
+
+// export type ServiceFeature = Feature & {
+//   category: "residential" | "commercial" | "both";
+// };
+
+// const featuresData: ServiceFeature[] = [
+//   // --- ОБЩИЕ УСЛУГИ (Видны во всех вкладках) ---
+//   {
+//     id: 1,
+//     category: "both",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>),
+//     title: "Window Cleaning",
+//     paragraph: "Professional streak-free cleaning for all types of glass surfaces, ensuring maximum clarity.",
+//   },
+//   {
+//     id: 2,
+//     category: "both",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3-4-4-6.5c-1 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>),
+//     title: "Pressure Washing",
+//     paragraph: "Deep cleaning for driveways, patios, and sidewalks to restore their original look.",
+//   },
+//   {
+//     id: 3,
+//     category: "both",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>),
+//     title: "Soft Washing",
+//     paragraph: "Gentle low-pressure cleaning for delicate roofs and siding materials to safely remove algae.",
+//   },
+//   {
+//     id: 4,
+//     category: "both",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>),
+//     title: "Efflorescence Removal",
+//     paragraph: "Specialized removal of white salt deposits from brick and stone surfaces.",
+//   },
+
+//   // --- ТОЛЬКО RESIDENTIAL (Для дома) ---
+//   {
+//     id: 5,
+//     category: "residential",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>),
+//     title: "Gutter Cleaning",
+//     paragraph: "Complete debris removal and downspout flushing to protect your home's foundation.",
+//   },
+//   {
+//     id: 6,
+//     category: "residential",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3v10M12 21v-4M8 7l4-4 4 4"/></svg>),
+//     title: "Holiday Lighting",
+//     paragraph: "Professional Christmas and holiday light installation, removal, and storage.",
+//   },
+//   {
+//     id: 7,
+//     category: "residential",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>),
+//     title: "Deck Staining",
+//     paragraph: "Premium staining and sealing to protect and enhance your outdoor wooden structures.",
+//   },
+//   {
+//     id: 8,
+//     category: "residential",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>),
+//     title: "Paver Sealing",
+//     paragraph: "Enhance the color and durability of your patio pavers while preventing weed growth.",
+//   },
+//   {
+//     id: 9,
+//     category: "residential",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>),
+//     title: "Rust Removal",
+//     paragraph: "Effective removal of stubborn rust stains from fertilizer or irrigation systems.",
+//   },
+
+//   // --- ТОЛЬКО COMMERCIAL (Для бизнеса) ---
+//   {
+//     id: 10,
+//     category: "commercial",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>),
+//     title: "Storefront Maintenance",
+//     paragraph: "Keep your business entryway inviting with regular window and sidewalk cleaning.",
+//   },
+//   {
+//     id: 11,
+//     category: "commercial",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 12h2M12 11v2M12 2v2M4.93 4.93l1.41 1.41"/></svg>),
+//     title: "Graffiti Removal",
+//     paragraph: "Quick and efficient removal of unwanted graffiti to protect your property's image.",
+//   },
+//   {
+//     id: 12,
+//     category: "commercial",
+//     icon: (<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3h18v18H3zM9 3v18M3 9h18"/></svg>),
+//     title: "Parking Garage Cleaning",
+//     paragraph: "Industrial-scale washing for parking structures, removal of oil and tire marks.",
+//   },
+// ];
+
+// export default featuresData;
 
 
 
