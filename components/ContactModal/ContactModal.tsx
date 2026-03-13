@@ -19,7 +19,7 @@ const ContactModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
     if (!isOpen) return;
 
     const initAutocomplete = () => {
-      if (!window.google || !autoCompleteRef.current) return;
+      if (!(window as any).google || !autoCompleteRef.current) return;
 
       const autocomplete = new (window as any).google.maps.places.Autocomplete(
         autoCompleteRef.current,
