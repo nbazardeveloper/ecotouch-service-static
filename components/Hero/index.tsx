@@ -63,7 +63,7 @@ const Hero = () => {
     if (!consent) return;
     setLoading(true);
     try {
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx51RNP3mRXn5ANom5k4vvgryWYebwVtnwDd4MG5kZ5tW_QKMKVyozHItGg-t_yn8VA/exec";
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzIu6FFv_f7oKy6kOTQeuuFxRniFcitb4aF7YuJkvif31vOgxTCgZLITMztoZM2idc/exec";
       await fetch(SCRIPT_URL, {
         method: "POST", mode: "no-cors",
         headers: { "Content-Type": "text/plain" },

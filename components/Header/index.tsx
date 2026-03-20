@@ -33,7 +33,7 @@ const Header = () => {
             Eco Friendly exterior care for Surrounding Chicago and all Suburbs area
           </span>
           <div className="hidden md:flex gap-6 items-center">
-            <span>🕒 Mon – Sat: 8:00 AM – 6:00 PM</span>
+            <span>🕒 Mon – Sat: 8:00 AM – 7:00 PM</span>
           </div>
         </div>
       </div>
@@ -70,7 +70,7 @@ const Header = () => {
               (224) 446-4506
             </a>
             <span className="text-white/40 text-[11px] tracking-widest uppercase">
-              Mon – Sat 8am – 6pm
+              Mon – Sat 8am – 7pm
             </span>
           </div>
 

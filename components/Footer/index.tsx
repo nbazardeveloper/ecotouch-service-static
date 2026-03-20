@@ -47,7 +47,7 @@ const Footer = () => {
                 />
               </Link>
               <div className="space-y-3 text-sm leading-relaxed text-white/70">
-                <p>3605 Street Dr 110B<br />Northbrook, IL 60062</p>
+                <p>1202 Williamsbury Dr,<br />Crystal Lake, IL 60012</p>
                 <p className="font-bold text-white text-base">(224) 446-4506</p>
                 <p className="italic">ecotouchservicecom@gmail.com</p>
               </div>
