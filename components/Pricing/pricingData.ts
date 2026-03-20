@@ -2,7 +2,7 @@ export type Price = {
   id: number;
   nickname: string;
   visits: string;
-  monthlyPrice: string; // Основная цена как в твоем примере
+  monthlyPrice: string;
   price1Story?: string;
   price2Story?: string;
   agreement: string;
@@ -13,67 +13,50 @@ export type Price = {
 const pricingData: Price[] = [
   {
     id: 1,
-    nickname: "Gutter Protection",
-    visits: "3 visits per year",
-    monthlyPrice: "35",
-    price1Story: "35",
-    price2Story: "53",
-    agreement: "(12 month agreement)",
+    nickname: "First Impression Special",
+    visits: "New Clients Only",
+    monthlyPrice: "0",
+    agreement: "",
     features: [
-      "Full gutter cleaning",
-      "Downspout flushing",
-      "Debris removal and disposal",
-      "Basic gutter inspection",
-      "Photo documentation",
-      "Priority seasonal scheduling",
-      "Minor repairs included",
+      "25% OFF your first EcoTouch service",
+      "Valid on any single service",
+      "No minimum spend required",
     ],
   },
   {
     id: 2,
-    nickname: "Essential Plan",
-    visits: "2 visits per year",
-    monthlyPrice: "77",
-    agreement: "(12 month agreement)",
+    nickname: "Neighbor Power",
+    visits: "Group Discount",
+    monthlyPrice: "0",
+    agreement: "",
     features: [
-      "Exterior window cleaning (2x annually)",
-      "Gutter cleaning (2x annually)",
-      "Exterior inspection report",
-      "Priority scheduling",
-      "5% preferred client discount on additional services",
+      "Book with 1 neighbor → 10% OFF",
+      "Book with 2 neighbors → 15% OFF",
+      "Book with 4 neighbors → 25% OFF",
     ],
   },
   {
     id: 3,
-    nickname: "Signature Plan",
-    visits: "3 visits per year",
-    monthlyPrice: "119",
+    nickname: "Home Care Club",
+    visits: "Annual Commitment",
+    monthlyPrice: "0",
     isPopular: true,
-    agreement: "(12 month agreement)",
+    agreement: "",
     features: [
-      "Interior and exterior window cleaning (1x annually)",
-      "Exterior window cleaning (2x annually)",
-      "Gutter cleaning (3x annually)",
-      "Screen and frame maintenance",
-      "Entryway or patio pressure washing (1x annually)",
-      "10% preferred client discount on additional services",
-      "Priority scheduling",
+      "Book 2 services/year → 15% OFF every visit",
+      "Book 3 services/year → 20% OFF every visit",
     ],
   },
   {
     id: 4,
-    nickname: "Premier Plan",
-    visits: "4 visits per year",
-    monthlyPrice: "259",
-    agreement: "(12 month agreement)",
+    nickname: "VIP Client Offer",
+    visits: "Returning Customers",
+    monthlyPrice: "0",
+    agreement: "",
     features: [
-      "Quarterly exterior window cleaning",
-      "Interior window cleaning (1x annually)",
-      "Gutter cleaning (3x annually)",
-      "Annual full house wash or pressure washing",
-      "Screen inspection and minor repair allowance",
-      "Priority emergency scheduling",
-      "15% preferred client discount on additional services",
+      "15% OFF any service",
+      "Valid for all returning customers",
+      "Stackable with seasonal promotions",
     ],
   },
 ];

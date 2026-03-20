@@ -3,7 +3,6 @@
 import SectionTitle from "../Common/SectionTitle";
 import SingleFeature from "../Features/SingleFeature";
 import whyChooseUsData from "./whyChooseUsData";
-import { motion } from "framer-motion";
 
 const WhyChooseUs = () => {
   return (
@@ -33,25 +32,16 @@ const WhyChooseUs = () => {
             </div>
           ))}
         </div>
-
-        {/* Изображение команды/авто */}
-        <motion.div
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0 },
-          }}
-          initial="hidden"
-          whileInView="visible"
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="relative mx-auto max-w-[1000px] overflow-hidden rounded-xl shadow-three"
-        >
-          <img
-            src="/images/why-choose-us/team-vans.jpg" // Замени на свой путь
-            alt="EcoTouch Service Team"
-            className="w-full h-auto object-cover"
-          />
-        </motion.div>
+{/* CTA кнопка */}
+        <div className="text-center">
+          <button
+            onClick={() => (window as any).openContactModal()}
+            className="rounded-full bg-primary px-12 py-5 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-opacity-90"
+          >
+            Book Online Now
+          </button>
+        </div>
+      
       </div>
     </section>
   );

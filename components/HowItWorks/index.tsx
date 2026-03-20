@@ -71,12 +71,12 @@ const HowItWorks = () => {
           viewport={{ once: true }}
           className="flex justify-center"
         >
-          <a
-            href="#contact"
-            className="rounded-full bg-primary px-10 py-4 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-opacity-90 hover:shadow-one"
+          <button
+            onClick={() => (window as any).openContactModal()}
+            className="rounded-full bg-primary px-12 py-5 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-opacity-90"
           >
             Book Online Now
-          </a>
+          </button>
         </motion.div>
       </div>
     </section>

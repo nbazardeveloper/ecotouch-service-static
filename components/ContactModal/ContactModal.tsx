@@ -1,20 +1,39 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 
-const ContactModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+const ContactModal = ({
+  isOpen,
+  onClose,
+  loyaltyProgram = "",
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  loyaltyProgram?: string;
+}) => {
   const [loading, setLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [consent, setConsent] = useState(false);
   const autoCompleteRef = useRef<HTMLInputElement>(null);
 
   const [formData, setFormData] = useState({
-    name: "", phone: "", email: "",
-    addressLine1: "", addressLine2: "",
-    city: "", state: "", zip: "",
-    typeOfCleaning: "Residential",
-    squareFootage: "", preferredDate: "", notes: "",
+    name: "",
+    phone: "",
+    email: "",
+    addressLine1: "",
+    notes: "",
+    loyaltyProgram: "",
   });
 
+  // Синхронизируем loyaltyProgram при открытии
+  useEffect(() => {
+    if (isOpen) {
+      setFormData((prev) => ({ ...prev, loyaltyProgram }));
+    }
+  }, [isOpen, loyaltyProgram]);
+
+  // Google Autocomplete
   useEffect(() => {
     if (!isOpen) return;
 
@@ -39,14 +58,11 @@ const ContactModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
         setFormData((prev) => ({
           ...prev,
           addressLine1: `${getC("street_number")} ${getC("route")}`.trim(),
-          city: getC("locality"),
-          state: getC("administrative_area_level_1"),
-          zip: getC("postal_code"),
         }));
       });
     };
 
-    if ((window as any).google)  {
+    if ((window as any).google) {
       initAutocomplete();
     } else {
       const interval = setInterval(() => {
@@ -59,34 +75,42 @@ const ContactModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
     }
   }, [isOpen]);
 
-  // Маска телефона (США)
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.replace(/[^\d]/g, "");
     let formatted = value;
-    if (value.length > 3 && value.length <= 6) formatted = `(${value.slice(0, 3)}) ${value.slice(3)}`;
-    else if (value.length > 6) formatted = `(${value.slice(0, 3)}) ${value.slice(3, 6)}-${value.slice(6, 10)}`;
+    if (value.length > 3 && value.length <= 6)
+      formatted = `(${value.slice(0, 3)}) ${value.slice(3)}`;
+    else if (value.length > 6)
+      formatted = `(${value.slice(0, 3)}) ${value.slice(3, 6)}-${value.slice(6, 10)}`;
     setFormData({ ...formData, phone: formatted });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!consent) return;
     setLoading(true);
     try {
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyS834w-9JGJepF9VWkx-bMk6lqYtaHIhbFukZ2_5fkygN4GadcylrihBhXcq7iHK3S/exec";
+      const SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbzCwPPBpRFgwe1LhkTUfiS22Nl3qV-1XE1tI9-YtT0DDkG8VO7DYijpeJl3IK1UupJK/exec";
       await fetch(SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "text/plain" },
         body: JSON.stringify(formData),
       });
-      setIsSubmitted(true);
-      setTimeout(() => { setIsSubmitted(false); onClose(); }, 3000);
+     setIsSubmitted(true);
+setFormData({ name: "", phone: "", email: "", addressLine1: "", notes: "", loyaltyProgram: "" });
+setConsent(false);
+setTimeout(() => { setIsSubmitted(false); onClose(); }, 3000);
     } catch {
-      alert("Error!");
+      alert("Error submitting form. Please try again.");
     } finally {
       setLoading(false);
     }
   };
+
+  const inputClass =
+    "w-full rounded-lg border border-stroke bg-gray-50 px-4 py-3 text-black outline-none focus:border-primary transition-colors";
 
   return (
     <AnimatePresence>
@@ -106,7 +130,10 @@ const ContactModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
             className="relative w-full max-w-[600px] rounded-2xl bg-white p-8 shadow-2xl overflow-y-auto max-h-[90vh]"
           >
-            <button onClick={onClose} className="absolute right-4 top-4 text-gray-400 hover:text-black transition-colors">
+            <button
+              onClick={onClose}
+              className="absolute right-4 top-4 text-gray-400 hover:text-black transition-colors"
+            >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M18 6L6 18M6 6l12 12" />
               </svg>
@@ -120,126 +147,113 @@ const ContactModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
                   </svg>
                 </div>
                 <h3 className="text-3xl font-bold text-black">Request Sent!</h3>
-                <p className="mt-2 text-lg text-gray-600">We'll contact you shortly to confirm details.</p>
+                <p className="mt-2 text-lg text-gray-600">
+                  We'll contact you shortly to confirm details.
+                </p>
               </div>
             ) : (
               <>
-                <h3 className="mb-6 text-2xl font-bold text-black text-center">Get a Free Quote</h3>
+                <h3 className="mb-2 text-2xl font-bold text-black text-center">
+                  Get a Free Quote
+                </h3>
+
+                {/* Показываем выбранную программу если есть */}
+                {loyaltyProgram && (
+                  <p className="mb-6 text-center text-sm font-semibold text-primary">
+                    Program: {loyaltyProgram}
+                  </p>
+                )}
 
                 <form onSubmit={handleSubmit} className="space-y-4 text-left">
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <input
-                      required
-                      type="text"
-                      placeholder="Full Name *"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full rounded-lg border border-stroke bg-gray-50 px-4 py-3 text-black outline-none focus:border-primary transition-colors"
-                    />
-                    <input
-                      required
-                      type="tel"
-                      placeholder="Phone Number *"
-                      value={formData.phone}
-                      onChange={handlePhoneChange}
-                      className="w-full rounded-lg border border-stroke bg-gray-50 px-4 py-3 text-black outline-none focus:border-primary transition-colors"
-                    />
-                  </div>
-
+                  <input
+                    required
+                    type="text"
+                    placeholder="Full Name *"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className={inputClass}
+                  />
+                  <input
+                    required
+                    type="tel"
+                    placeholder="Phone Number *"
+                    value={formData.phone}
+                    onChange={handlePhoneChange}
+                    className={inputClass}
+                  />
                   <input
                     required
                     type="email"
                     placeholder="Email Address *"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-lg border border-stroke bg-gray-50 px-4 py-3 text-black outline-none focus:border-primary transition-colors"
+                    className={inputClass}
                   />
-
-                  <div>
-                    <label className="mb-1 block text-xs font-bold text-gray-500 uppercase">Service Type</label>
-                    <select
-                      value={formData.typeOfCleaning}
-                      onChange={(e) => setFormData({ ...formData, typeOfCleaning: e.target.value })}
-                      className="w-full rounded-lg border border-stroke bg-gray-50 px-4 py-3 text-black outline-none cursor-pointer appearance-none focus:border-primary transition-colors"
-                    >
-                      <option value="Residential">Residential Cleaning</option>
-                      <option value="Commercial">Commercial Cleaning</option>
-                      <option value="Window Cleaning">Window Cleaning</option>
-                      <option value="Pressure Washing">Pressure Wash</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="mb-1 block text-xs font-bold text-gray-500 uppercase">Address Line 1</label>
-                    <input
-                      ref={autoCompleteRef}
-                      placeholder="Start typing your address..."
-                      className="w-full rounded-lg border border-stroke bg-gray-50 px-4 py-3 text-black focus:border-primary outline-none transition-colors"
-                    />
-                  </div>
-
                   <input
-                    placeholder="Apt, Suite, Unit (Line 2)"
-                    value={formData.addressLine2}
-                    onChange={(e) => setFormData({ ...formData, addressLine2: e.target.value })}
-                    className="w-full rounded-lg border border-stroke bg-gray-50 px-4 py-3 text-black outline-none focus:border-primary transition-colors"
+                    ref={autoCompleteRef}
+                    required
+                    type="text"
+                    placeholder="Service Address *"
+                    value={formData.addressLine1}
+                    onChange={(e) => setFormData({ ...formData, addressLine1: e.target.value })}
+                    className={inputClass}
                   />
-
-                  <div className="grid grid-cols-3 gap-2">
-                    <input
-                      placeholder="City"
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="rounded-lg border border-stroke bg-gray-50 px-3 py-3 text-black outline-none focus:border-primary transition-colors"
-                    />
-                    <input
-                      placeholder="State"
-                      value={formData.state}
-                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      className="rounded-lg border border-stroke bg-gray-50 px-3 py-3 text-black outline-none focus:border-primary transition-colors"
-                    />
-                    <input
-                      placeholder="ZIP"
-                      value={formData.zip}
-                      onChange={(e) => setFormData({ ...formData, zip: e.target.value })}
-                      className="rounded-lg border border-stroke bg-gray-50 px-3 py-3 text-black outline-none focus:border-primary transition-colors"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="mb-1 block text-xs font-bold text-gray-500 uppercase">Service Date</label>
-                      <input
-                        required
-                        type="date"
-                        value={formData.preferredDate}
-                        onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                        className="w-full rounded-lg border border-stroke bg-gray-50 px-4 py-3 text-black outline-none focus:border-primary transition-colors"
-                      />
-                    </div>
-                    <div>
-                      <label className="mb-1 block text-xs font-bold text-gray-500 uppercase">Square Footage</label>
-                      <input
-                        type="number"
-                        placeholder="2500"
-                        value={formData.squareFootage}
-                        onChange={(e) => setFormData({ ...formData, squareFootage: e.target.value })}
-                        className="w-full rounded-lg border border-stroke bg-gray-50 px-4 py-3 text-black outline-none focus:border-primary transition-colors"
-                      />
-                    </div>
-                  </div>
-
                   <textarea
                     rows={2}
-                    placeholder="Any special instructions or notes?"
+                    placeholder="Notes or special requests"
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    className="w-full rounded-lg border border-stroke bg-gray-50 px-4 py-3 text-black outline-none resize-none focus:border-primary transition-colors"
+                    className={`${inputClass} resize-none`}
                   />
+
+                  <p className="text-[11px] text-body-color italic border-l-2 border-primary/40 pl-3 leading-relaxed">
+                    *Please mention coupon when calling. Present coupon at time of service.
+                    Not valid with any other offer, or prior service.
+                  </p>
+
+                  <label className="flex items-start gap-2.5 cursor-pointer group">
+                    <div className="relative mt-[3px] shrink-0">
+                      <input
+                        type="checkbox"
+                        checked={consent}
+                        onChange={(e) => setConsent(e.target.checked)}
+                        className="sr-only"
+                      />
+                      <div
+                        className={`h-4 w-4 rounded border transition-all ${
+                          consent
+                            ? "bg-primary border-primary"
+                            : "border-stroke bg-gray-50 group-hover:border-primary"
+                        } flex items-center justify-center`}
+                      >
+                        {consent && (
+                          <svg width="9" height="9" viewBox="0 0 12 12" fill="none">
+                            <polyline
+                              points="2 6 5 9 10 3"
+                              stroke="white"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        )}
+                      </div>
+                    </div>
+                    <span className="text-[12px] text-body-color leading-relaxed">
+                      By submitting this form, I consent to be contacted about my inquiry. See our{" "}
+                      <Link
+                        href="/privacy-policy"
+                        className="text-primary underline underline-offset-2 hover:opacity-80 transition-colors"
+                      >
+                        Privacy Policy
+                      </Link>
+                      .
+                    </span>
+                  </label>
 
                   <button
                     type="submit"
-                    disabled={loading}
+                    disabled={loading || !consent}
                     className="mt-2 w-full rounded-full bg-primary py-4 font-bold text-white transition-all hover:bg-opacity-90 active:scale-95 disabled:bg-opacity-50 shadow-lg"
                   >
                     {loading ? "Sending Request..." : "Submit Request"}
@@ -255,4 +269,3 @@ const ContactModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
 };
 
 export default ContactModal;
-

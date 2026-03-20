@@ -4,55 +4,50 @@
 @tailwind components;
 @tailwind utilities;
 
-
-
+/*
+  IMPORTANT: Austin is a commercial font by Commercial Type.
+  Place your licensed font files in /public/fonts/ and
+  declare them via next/font/local in layout.tsx (see layout.tsx comments).
+  The --font-austin CSS variable is injected automatically by Next.js localFont.
+*/
+html {
+  scroll-behavior: smooth;
+}
 @layer base {
 
- body {
-    /* Подключаем Jakarta как основной шрифт */
+  body {
     font-family: var(--font-jakarta), sans-serif;
     @apply bg-[#FCFCFC] text-body-color leading-tight tracking-[-0.01em];
   }
 
   h1, h2, h3, h4, h5, h6 {
-    /* Подключаем Bebas для заголовков */
-    font-family: var(--font-bebas), cursive;
+    /* Austin font for all headings */
+    font-family: var(--font-austin), serif;
     @apply uppercase tracking-[0.05em] leading-[1.1];
   }
 
-  /* Унифицируем заголовки */
   h1 { @apply text-5xl md:text-7xl font-normal; }
   h2 { @apply text-4xl md:text-5xl mb-6 font-normal; }
   h3 { @apply text-2xl md:text-3xl mb-4 font-normal; }
 }
-  /* body {
-   
-   font-family: var(--font-jakarta), sans-serif;
-    @apply bg-[#FCFCFC] text-body-color;
-  }
-h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-bebas), cursive;
-    @apply uppercase tracking-wide;
-  }
-} */
 
 @layer components {
   .container {
     @apply mx-auto px-4 w-full;
   }
 
-  /* На десктопах ограничиваем ширину, чтобы контент не расплывался */
   @media (min-width: 1200px) {
     .container {
-      max-width: 1140px; /* Эффект "коробки" */
+      max-width: 1140px;
     }
   }
 
   @media (min-width: 1440px) {
     .container {
-      max-width: 1280px; /* Для очень больших экранов */
+      max-width: 1280px;
     }
   }
+
   input[type="checkbox"]:checked ~ label span svg {
     @apply inline-flex;
   }
@@ -71,20 +66,20 @@ h1, h2, h3, h4, h5, h6 {
 
   input#checkboxLabel:checked ~ .box span {
     @apply opacity-100;
-    
   }
 }
-/* Стили для карусели отзывов */
+
+/* Testimonials carousel */
 .testimonials-carousel .swiper-pagination-bullet {
-  background: #788293; /* body-color */
+  background: #788293;
   opacity: 0.5;
 }
 
 .testimonials-carousel .swiper-pagination-bullet-active {
-  background: #22C55E; /* primary color */
+  background: #00674F;
   opacity: 1;
   width: 12px;
-  border-radius: 6px; /* Эффект "пилюли" для активной точки */
+  border-radius: 6px;
   transition: all 0.3s ease;
 }
 
@@ -94,12 +89,10 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .btn-animate:hover {
-    /* Легкое движение вверх, как ты просила */
     transform: translateY(-2px);
   }
 
   .btn-animate:active {
-    /* Эффект физического нажатия (как у Call Now) */
     transform: scale(0.95);
   }
 }
