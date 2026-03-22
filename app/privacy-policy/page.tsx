@@ -1,6 +1,6 @@
 export default function PrivacyPolicy() {
   return (
-    <section className="pt-40 pb-32 bg-white">
+    <section className="pt-48 pb-32 bg-white">
       <div className="container max-w-[780px] mx-auto px-4">
 
         {/* Header */}
@@ -104,12 +104,27 @@ export default function PrivacyPolicy() {
               You can disable cookies in your browser settings at any time.
             </p>
           </div>
+<div className="border-t border-stroke" />
 
+<div>
+  <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">5</span>
+    Data Storage
+  </h2>
+  <p className="text-base leading-relaxed text-body-color">
+    When you submit a quote request or contact form, your information is securely stored in Google Sheets
+    for our internal use only. This allows our team to efficiently process and respond to your requests.
+    Google's data handling practices are governed by their Privacy Policy at{" "}
+    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">
+      policies.google.com/privacy
+    </a>.
+  </p>
+</div>
           <div className="border-t border-stroke" />
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">5</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">6</span>
               Data Retention
             </h2>
             <p className="text-base leading-relaxed text-body-color">
@@ -122,7 +137,7 @@ export default function PrivacyPolicy() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">6</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">7</span>
               Your Rights
             </h2>
             <p className="text-base leading-relaxed text-body-color">
@@ -134,7 +149,7 @@ export default function PrivacyPolicy() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">7</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">8</span>
               Changes to This Policy
             </h2>
             <p className="text-base leading-relaxed text-body-color">

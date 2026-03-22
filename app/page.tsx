@@ -8,6 +8,7 @@ import Hero from "@/components/Hero";
 import Pricing from "@/components/Pricing";
 import Testimonials from "@/components/Testimonials";
 import WhyChooseUs from "@/components/WhyChooseUs";
+
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -35,7 +36,9 @@ export default function Home() {
       <div id="locations">
         <Locations />
       </div>
-     
+     <div id="contact">
+        <Contact />
+      </div>
     </>
   );
 }

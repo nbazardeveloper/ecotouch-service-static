@@ -98,7 +98,7 @@ export default function ContactPage() {
       )}
 
       {/* Hero */}
-      <section className="relative bg-[#1E232E] pt-40 pb-20 overflow-hidden">
+      <section className="relative bg-[#1E232E] pt-48 pb-20 overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-20 left-10 h-64 w-64 rounded-full bg-primary blur-3xl" />
           <div className="absolute bottom-0 right-20 h-48 w-48 rounded-full bg-primary blur-3xl" />

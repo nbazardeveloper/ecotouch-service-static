@@ -58,6 +58,16 @@ const pricingData: Price[] = [
       "Valid for all returning customers",
       "Stackable with seasonal promotions",
     ],
+  },{
+    id: 5,
+    nickname: "Special Offer",
+    visits: "Bundle & Save",
+    monthlyPrice: "0",
+    agreement: "",
+    features: [
+      "Book a House Washing Service",
+      "Receive 50% OFF Exterior Window Cleaning",
+    ],
   },
 ];
 

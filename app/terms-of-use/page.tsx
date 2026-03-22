@@ -1,6 +1,6 @@
 export default function TermsOfUse() {
   return (
-    <section className="pt-40 pb-32 bg-white">
+    <section className="pt-48 pb-32 bg-white">
       <div className="container max-w-[780px] mx-auto px-4">
 
         {/* Header */}

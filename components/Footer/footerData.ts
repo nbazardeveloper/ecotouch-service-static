@@ -19,8 +19,7 @@ export const footerLinks = {
     { title: "Home", href: "/#hero" },
     { title: "Reviews", href: "/#testimonials" },
     { title: "Service Plans", href: "/#pricing" },
-    { title: "Coupons", href: "/coupons" },
-    { title: "FAQ", href: "/faq" },
+    { title: "Why Us", href: "/#why-choose-us" },
     { title: "Contact", href: "/contact" },
   ]
 };
