@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "build:prod": "NEXT_PUBLIC_BASE_PATH=/startup-nextjs next build",
-    "start": "next start",
+    "start": "next start -p ${PORT:-8080}",
     "lint": "next lint",
     "export": "next build && next export",
     "deploy": "npm run build:prod && touch dist/.nojekyll"
