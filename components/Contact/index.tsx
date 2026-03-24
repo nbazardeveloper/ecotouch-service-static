@@ -106,7 +106,7 @@ const Contact = () => {
         </svg>
       ),
       label: "Address",
-      value: "3605 Street Dr 110B, Northbrook, IL 60062",
+      value: "1202 Williamsbury Dr,Crystal Lake, IL 60012",
       href: null,
       extra: (
         <a

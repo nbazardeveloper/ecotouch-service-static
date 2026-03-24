@@ -43,7 +43,7 @@ export const featuresData: ServiceFeature[] = [
   {
     id: 5,
     icon: (
-      <Image src="/images/services/paversealing.webp" alt="Graffiti Removal" width={64} height={64} />
+      <Image src="/images/services/graffitiremoval.webp" alt="Graffiti Removal" width={64} height={64} />
     ),
     title: "Graffiti Removal",
     paragraph:
@@ -52,7 +52,7 @@ export const featuresData: ServiceFeature[] = [
   {
     id: 6,
     icon: (
-      <Image src="/images/services/rustremoval.webp" alt="Solar Panel Cleaning" width={64} height={64} />
+      <Image src="/images/services/solarpanelcleaning.webp" alt="Solar Panel Cleaning" width={64} height={64} />
     ),
     title: "Solar Panel Cleaning",
     paragraph:
@@ -61,7 +61,7 @@ export const featuresData: ServiceFeature[] = [
   {
     id: 7,
     icon: (
-      <Image src="/images/services/windowcleaning.webp" alt="Screen Replacement" width={64} height={64} />
+      <Image src="/images/services/screenreplacement.webp" alt="Screen Replacement" width={64} height={64} />
     ),
     title: "Screen Replacement",
     paragraph:

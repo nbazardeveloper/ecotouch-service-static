@@ -14,7 +14,10 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "EcoTouchService - Professional Cleaning Services in Chicago",
   description: "EcoTouchService offers top-notch window cleaning, gutter cleaning, pressure washing, and more in Chicago. Our eco-friendly solutions ensure a spotless shine while caring for the environment. Contact us today for a free quote and experience the difference of our professional services.",
-  // other metadata
+  icons: {
+    icon: "/images/favicon.png",
+  
+  },
 };
 
 export default function Home() { 
