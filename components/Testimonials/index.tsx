@@ -15,7 +15,7 @@ const Testimonials = () => {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <section className="relative z-10 bg-gray-light/20 py-16 md:py-20 lg:py-28">
+    <section id="testimonials" className="relative z-10 bg-gray-light/20 py-16 md:py-20 lg:py-28">
       <div className="container">
         <SectionTitle
           title="What Our Customers Say"

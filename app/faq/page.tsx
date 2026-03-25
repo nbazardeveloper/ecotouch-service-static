@@ -13,7 +13,7 @@ const faqs = [
   {
     category: "General",
     items: [
-      { q: "What areas do you serve?", a: "We serve Chicago's North Side and 30+ suburbs including Northbrook, Evanston, Highland Park, Winnetka, Wilmette, Glenview, Lake Forest, Deerfield, Glencoe, Kenilworth, Lincolnshire, and Buffalo Grove. Call us at (224) 446-4506 to confirm your area." },
+      { q: "What areas do you serve?", a: "We serve Chicago and 30+ suburbs including Northbrook, Evanston, Highland Park, Winnetka, Wilmette, Glenview, Lake Forest, Deerfield, Glencoe, Kenilworth, Lincolnshire, and Buffalo Grove. Call us at (224) 446-4506 to confirm your area." },
       { q: "Are you licensed and insured?", a: "Yes. EcoTouch Service is fully licensed and insured in the state of Illinois. We carry general liability insurance and workers' compensation coverage on every job." },
       { q: "Do you offer a satisfaction guarantee?", a: "Every job comes with a 2-week satisfaction guarantee. If anything does not meet your expectations, we will return and fix it at no additional charge — no questions asked." },
       { q: "How do I get a quote?", a: "Fill out the free quote form on our website or call us at (224) 446-4506. We respond within 2 hours and can usually schedule a visit within the same week." },

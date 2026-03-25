@@ -292,7 +292,7 @@ const servicesData: Service[] = [
   {
     id: 8,
     slug: "gutter-guards-installation",
-    title: "Gutter guards installation",
+    title: "Gutter Guards Installation",
     shortDescription: "New gutter system installation for lasting protection. Seamless gutters custom-fitted to your home.",
     fullDescription: "We install seamless aluminum and copper gutters custom-fabricated on-site for a perfect fit. Our installations include proper slope calculation, secure fastening, and downspout placement to ensure optimal water drainage away from your foundation.",
     metaTitle: "Gutter Guards Installation | Chicago | EcoTouch",
