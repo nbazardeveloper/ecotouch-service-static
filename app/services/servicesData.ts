@@ -291,14 +291,14 @@ const servicesData: Service[] = [
 
   {
     id: 8,
-    slug: "gutter-installation",
-    title: "Gutter Installation",
+    slug: "gutter-guards-installation",
+    title: "Gutter guards installation",
     shortDescription: "New gutter system installation for lasting protection. Seamless gutters custom-fitted to your home.",
     fullDescription: "We install seamless aluminum and copper gutters custom-fabricated on-site for a perfect fit. Our installations include proper slope calculation, secure fastening, and downspout placement to ensure optimal water drainage away from your foundation.",
-    metaTitle: "Gutter Installation Services | Chicago North Shore | EcoTouch",
-    metaDescription: "Professional seamless gutter installation in Chicago and suburbs. Aluminum and copper options. Custom fabricated on-site. Free estimates.",
-    heroImage: "/images/services/gutter-installation/hero.jpg",
-    icon: "/images/services/gutter-installation/icon.svg",
+    metaTitle: "Gutter Guards Installation | Chicago | EcoTouch",
+    metaDescription: "Professional gutter guards installation in Chicago and suburbs. Aluminum and copper options. Custom fabricated on-site. Free estimates.",
+    heroImage: "/images/services/gutter-guards-installation/hero.jpg",
+    icon: "/images/services/gutter-guards-installation/icon.svg",
     
     features: [
       "Seamless gutters custom-fabricated on-site",

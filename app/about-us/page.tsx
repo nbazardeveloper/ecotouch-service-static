@@ -42,7 +42,7 @@ export default function AboutPage() {
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="mb-6">About EcoTouch Service</h1>
             <p className="text-lg font-medium leading-relaxed text-body-color md:text-xl">
-              Chicago's eco-friendly exterior cleaning experts. Family-run, fully licensed,
+              Chicago's eco-friendly exterior cleaning experts. Fully licensed,
               5-star rated — serving the North Shore and 30+ suburbs.
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function AboutPage() {
                 we bring the right tools and a commitment to getting it done right.
               </p>
               <p className="text-base font-medium leading-relaxed text-body-color">
-                Our service area covers Chicago North Side and more than 30 suburbs including
+                Our service area covers Chicago and more than 30 suburbs including
                 Northbrook, Winnetka, Wilmette, Glenview, Lake Forest, Deerfield, Glencoe,
                 Kenilworth, Lincolnshire, Buffalo Grove, and many more.
               </p>
@@ -131,7 +131,7 @@ export default function AboutPage() {
         <div className="container">
           <SectionTitle
             title="Our Services"
-            paragraph="A full range of exterior cleaning and maintenance for residential and commercial properties across Chicago and the North Shore."
+            paragraph="A full range of exterior cleaning and maintenance for residential and commercial properties across Chicago and the Surrounding Suburbs."
           />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
             {[
@@ -161,7 +161,7 @@ export default function AboutPage() {
             paragraph="Based in Crystal Lake, IL, we proudly serve homeowners and businesses across the entire greater Chicago area."
           />
           <p className="text-center text-base font-medium text-body-color max-w-3xl mx-auto">
-            Chicago (North Side), Northbrook, Highland Park, Winnetka, Wilmette, Glenview,
+            Chicago, Northbrook, Highland Park, Winnetka, Wilmette, Glenview,
             Evanston, Lake Forest, Deerfield, Glencoe, Kenilworth, Lincolnshire, Buffalo Grove,
             Barrington, Vernon Hills, Libertyville, Palatine, Arlington Heights, Schaumburg, and more.
           </p>

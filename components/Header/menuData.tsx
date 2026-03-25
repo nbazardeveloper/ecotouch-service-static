@@ -88,8 +88,8 @@ const menuData: any[] = [
         path: "/services/holiday-lighting",
       },
       {
-        title: "Gutter Installation",
-        path: "/services/gutter-installation",
+        title: "Gutter Guards Installation",
+        path: "/services/gutter-guards-installation",
       },
     ],
   },
