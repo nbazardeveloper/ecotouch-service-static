@@ -2,15 +2,18 @@
 
 import SectionTitle from "../Common/SectionTitle";
 import SingleTestimonial from "./SingleTestimonial";
-import testimonialsData from "./testimonialsData"; // Импорт базы данных
-import { motion } from "framer-motion";
+import testimonialsData from "./testimonialsData";
+import { motion, AnimatePresence } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
+import { useState } from "react";
 
 import "swiper/css";
 import "swiper/css/pagination";
 
 const Testimonials = () => {
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <section className="relative z-10 bg-gray-light/20 py-16 md:py-20 lg:py-28">
       <div className="container">
@@ -43,26 +46,45 @@ const Testimonials = () => {
           </Swiper>
         </div>
 
-        {/* Ссылки и Кнопка под каруселью */}
+        {/* Expanded grid — shown when "Read all reviews" is clicked */}
+        <AnimatePresence>
+          {expanded && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+              className="overflow-hidden mb-10"
+            >
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {testimonialsData.map((testimonial) => (
+                  <SingleTestimonial key={testimonial.id} testimonial={testimonial} />
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Links and Button under carousel */}
         <div className="flex flex-col items-center gap-6">
-          <a
-            href="/reviews"
+          <button
+            onClick={() => setExpanded((prev) => !prev)}
             className="text-base font-semibold text-primary hover:text-black transition duration-300 underline underline-offset-4"
           >
-            Read all reviews →
-          </a>
+            {expanded ? "Hide reviews ↑" : "Read all reviews →"}
+          </button>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="mt-4"
           >
             <button
-            onClick={() => (window as any).openContactModal()}
-            className="rounded-full bg-primary px-12 py-5 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-opacity-90"
-          >
-            Book Online Now
-          </button>
+              onClick={() => (window as any).openContactModal()}
+              className="rounded-full bg-primary px-12 py-5 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-opacity-90"
+            >
+              Book Online Now
+            </button>
           </motion.div>
         </div>
       </div>

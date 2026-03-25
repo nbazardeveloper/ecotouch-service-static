@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Feature } from "@/types/feature";
 
-export type ServiceFeature = Omit<Feature, "category">;
+export type ServiceFeature = Omit<Feature, "category"> & { path?: string };
 
 export const featuresData: ServiceFeature[] = [
   {
@@ -12,6 +12,7 @@ export const featuresData: ServiceFeature[] = [
     title: "Windows Services",
     paragraph:
       "Professional streak-free cleaning for all types of glass surfaces, ensuring maximum clarity and a spotless finish every time.",
+    path: "/services/window-cleaning",
   },
   {
     id: 2,
@@ -21,6 +22,7 @@ export const featuresData: ServiceFeature[] = [
     title: "Gutter Services",
     paragraph:
       "Complete debris removal, downspout flushing, and gutter inspection to protect your home's foundation and prevent water damage.",
+    path: "/services/gutter-services",
   },
   {
     id: 3,
@@ -30,6 +32,7 @@ export const featuresData: ServiceFeature[] = [
     title: "Pressure & Soft Washing",
     paragraph:
       "High-pressure deep cleaning for driveways and patios, plus gentle low-pressure soft washing for delicate siding and roofs.",
+    path: "/services/pressure-soft-washing",
   },
   {
     id: 4,
@@ -39,6 +42,7 @@ export const featuresData: ServiceFeature[] = [
     title: "Deck & Fence Maintenance",
     paragraph:
       "Premium cleaning, staining, and sealing to restore and protect your outdoor wooden decks, fences, and pergolas.",
+    path: "/services/deck-fence-maintenance",
   },
   {
     id: 5,
@@ -48,6 +52,7 @@ export const featuresData: ServiceFeature[] = [
     title: "Graffiti Removal",
     paragraph:
       "Fast and safe removal of unwanted graffiti from any exterior surface without damage to the underlying material.",
+    path: "/services/graffiti-removal",
   },
   {
     id: 6,
@@ -57,6 +62,7 @@ export const featuresData: ServiceFeature[] = [
     title: "Solar Panel Cleaning",
     paragraph:
       "Specialized cleaning to remove dust, pollen, and debris from solar panels, maximizing energy output and system efficiency.",
+    path: "/services/solar-panel-cleaning",
   },
   {
     id: 7,
@@ -66,6 +72,7 @@ export const featuresData: ServiceFeature[] = [
     title: "Screen Replacement",
     paragraph:
       "Window and door screen repair and full replacement to keep your home protected, ventilated, and looking its best.",
+    path: "/services/screen-replacement",
   },
   {
     id: 8,
@@ -75,5 +82,6 @@ export const featuresData: ServiceFeature[] = [
     title: "Holiday & Permanent Lighting",
     paragraph:
       "Professional Christmas and holiday light installation, safe removal, and storage — plus permanent outdoor lighting solutions.",
+    path: "/services/holiday-lighting",
   },
 ];

@@ -12,13 +12,16 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "EcoTouchService - Professional Cleaning Services in Chicago",
-  description: "EcoTouchService offers top-notch window cleaning, gutter cleaning, pressure washing, and more in Chicago. Our eco-friendly solutions ensure a spotless shine while caring for the environment. Contact us today for a free quote and experience the difference of our professional services.",
-  icons: {
-    icon: "/images/favicon.png",
-  
+  title: "EcoTouch Service | Exterior Cleaning Chicago & Surrounding Suburbs",
+  description: "Professional eco-friendly exterior cleaning in Chicago & surrounding suburbs. Window cleaning, gutter services, pressure washing & more. Licensed & insured. Free quote!",
+  keywords: "window cleaning Chicago, gutter cleaning Chicago, pressure washing Chicago, exterior cleaning Chicago suburbs",
+  alternates: {
+    canonical: "https://ecotouchservice.com",
   },
+  robots: { index: true, follow: true },
+  icons: { icon: "/images/favicon.png" },
 };
+
 
 export default function Home() { 
   return (

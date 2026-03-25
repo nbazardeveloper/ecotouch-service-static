@@ -105,6 +105,19 @@ const menuData: any[] = [
     path: "/#pricing",
     newTab: false,
   },
+  // ── ADDED: About Us & FAQ ──
+  {
+    id: 8,
+    title: "About Us",
+    path: "/about-us",
+    newTab: false,
+  },
+  {
+    id: 9,
+    title: "FAQ",
+    path: "/faq",
+    newTab: false,
+  },
   // --- Icon items (right side of nav strip) ---
   {
     id: 5,
@@ -142,6 +155,7 @@ const menuData: any[] = [
       </svg>
     ),
   },
+  
 ];
 
 export default menuData;

@@ -130,7 +130,7 @@ const Contact = () => {
         </svg>
       ),
       label: "Working Hours",
-      value: "Mon – Sat: 8:00 AM – 6:00 PM",
+      value: "Mon – Sat: 8:00 AM – 7:00 PM",
       href: null,
     },
   ];

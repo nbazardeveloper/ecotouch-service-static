@@ -3,10 +3,10 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ContactModal from "@/components/ContactModal/ContactModal";
 import { featuresData, ServiceFeature } from "./featuresData";
+import SingleFeature from "./SingleFeature";
 
 /**
- * Features Component — no residential/commercial split
- * Cards flip to emerald on hover
+ * Features Component — cards link to individual service pages via path in featuresData
  */
 
 const SectionTitle = ({ title, paragraph, center, width }: any) => (
@@ -23,46 +23,6 @@ const SectionTitle = ({ title, paragraph, center, width }: any) => (
     <p className="text-base font-medium leading-relaxed text-body-color md:text-lg">
       {paragraph}
     </p>
-  </motion.div>
-);
-
-const SingleFeature = ({ feature }: { feature: ServiceFeature }) => (
-  <motion.div
-    layout
-    initial={{ opacity: 0, scale: 0.9, y: 20 }}
-    animate={{ opacity: 1, scale: 1, y: 0 }}
-    exit={{ opacity: 0, scale: 0.9, y: 10 }}
-    transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-    className="w-full h-full"
-  >
-    {/* 
-      Hover effect: entire card transitions to emerald (#00674F = primary).
-      Text and icon colours invert via group-hover utilities.
-    */}
-    <div className="group h-full rounded-xl bg-white p-8 shadow-one hover:shadow-two duration-300 text-center border border-stroke/50 flex flex-col hover:bg-primary transition-colors">
-
-      {/* Icon wrapper — on hover: white bg tint + white icon */}
-      <div className="mx-auto mb-8 flex h-[100px] w-[100px] items-center justify-center rounded-2xl bg-primary bg-opacity-10">
-        {feature.icon}
-      </div>
-
-      {/* Title */}
-      <h3 className="mb-4 text-xl font-bold text-black transition-colors duration-300 group-hover:text-white">
-        {feature.title}
-      </h3>
-
-      {/* Paragraph */}
-      <p className="text-base font-medium leading-relaxed text-body-color flex-grow transition-colors duration-300 group-hover:text-white group-hover:text-opacity-80">
-        {feature.paragraph}
-      </p>
-
-      {/* CTA link */}
-      <div className="mt-6">
-        <span className="text-sm font-bold uppercase tracking-wider text-primary transition-colors duration-300 group-hover:text-white group-hover:text-opacity-90">
-          Learn More →
-        </span>
-      </div>
-    </div>
   </motion.div>
 );
 
