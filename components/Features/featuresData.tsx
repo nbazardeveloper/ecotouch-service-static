@@ -7,7 +7,7 @@ export const featuresData: ServiceFeature[] = [
   {
     id: 1,
     icon: (
-      <Image src="/images/services/windowcleaning.webp" alt="Window Cleaning" width={64} height={64} />
+      <Image src="/images/services/windowcleaning.webp" alt="Window Cleaning" width={64} height={64} className="h-16 w-16" />
     ),
     title: "Windows Services",
     paragraph:
@@ -17,7 +17,7 @@ export const featuresData: ServiceFeature[] = [
   {
     id: 2,
     icon: (
-      <Image src="/images/services/guttercleaning.webp" alt="Gutter Services" width={64} height={64} />
+      <Image src="/images/services/guttercleaning.webp" alt="Gutter Services" width={64} height={64} className="h-16 w-16" />
     ),
     title: "Gutter Services",
     paragraph:
@@ -27,7 +27,7 @@ export const featuresData: ServiceFeature[] = [
   {
     id: 3,
     icon: (
-      <Image src="/images/services/pressurewashing.webp" alt="Pressure & Soft Washing" width={64} height={64} />
+      <Image src="/images/services/pressurewashing.webp" alt="Pressure & Soft Washing" width={64} height={64} className="h-16 w-16" />
     ),
     title: "Pressure & Soft Washing",
     paragraph:
@@ -37,7 +37,7 @@ export const featuresData: ServiceFeature[] = [
   {
     id: 4,
     icon: (
-      <Image src="/images/services/deckstaining.webp" alt="Deck & Fence Maintenance" width={64} height={64} />
+      <Image src="/images/services/deckstaining.webp" alt="Deck & Fence Maintenance" width={64} height={64} className="h-16 w-16" />
     ),
     title: "Deck & Fence Maintenance",
     paragraph:
@@ -47,7 +47,7 @@ export const featuresData: ServiceFeature[] = [
   {
     id: 5,
     icon: (
-      <Image src="/images/services/graffitiremoval.webp" alt="Graffiti Removal" width={64} height={64} />
+      <Image src="/images/services/graffitiremoval.webp" alt="Graffiti Removal" width={64} height={64} className="h-16 w-16" />
     ),
     title: "Graffiti Removal",
     paragraph:
@@ -57,7 +57,7 @@ export const featuresData: ServiceFeature[] = [
   {
     id: 6,
     icon: (
-      <Image src="/images/services/solarpanelcleaning.webp" alt="Solar Panel Cleaning" width={64} height={64} />
+      <Image src="/images/services/solarpanelcleaning.webp" alt="Solar Panel Cleaning" width={64} height={64} className="h-16 w-16" />
     ),
     title: "Solar Panel Cleaning",
     paragraph:
@@ -67,7 +67,7 @@ export const featuresData: ServiceFeature[] = [
   {
     id: 7,
     icon: (
-      <Image src="/images/services/screenreplacement.webp" alt="Screen Replacement" width={64} height={64} />
+      <Image src="/images/services/screenreplacement.webp" alt="Screen Replacement" width={64} height={64} className="h-16 w-16" />
     ),
     title: "Screen Replacement",
     paragraph:
@@ -77,7 +77,7 @@ export const featuresData: ServiceFeature[] = [
   {
     id: 8,
     icon: (
-      <Image src="/images/services/holidaylighting.webp" alt="Holiday & Permanent Lighting" width={40} height={40} />
+      <Image src="/images/services/holidaylighting.webp" alt="Holiday & Permanent Lighting" width={40} height={40} className="h-10 w-10" />
     ),
     title: "Holiday & Permanent Lighting",
     paragraph:

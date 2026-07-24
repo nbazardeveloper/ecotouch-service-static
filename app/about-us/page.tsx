@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "About Us | EcoTouch Service – Exterior Cleaning Chicago",
   description: "Learn about EcoTouch Service — Chicago's trusted eco-friendly exterior cleaning company. Licensed, insured, 5-star rated. Serving Chicago & 30+ suburbs.",
   keywords: "about EcoTouch Service, exterior cleaning company Chicago, eco-friendly cleaning Chicago, window cleaning company Chicago North Shore, licensed insured cleaning service Illinois",
-  alternates: { canonical: "https://ecotouchservice.com/about" },
+  alternates: { canonical: "https://ecotouchservice.com/about-us" },
   robots: { index: true, follow: true },
 };
 
@@ -177,7 +177,7 @@ export default function AboutPage() {
             We respond within 2 hours, Monday through Saturday.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:+12244464506" className="rounded-full bg-white px-10 py-4 text-base font-bold text-primary hover:bg-opacity-90 transition-all duration-300 btn-animate">
+            <a href="tel:+12244464506" className="rounded-full bg-white px-10 py-4 text-base font-bold text-primary hover:bg-white/90 transition-all duration-300 btn-animate">
               Call (224) 446-4506
             </a>
             <Link href="/contact" className="rounded-full border-2 border-white px-10 py-4 text-base font-bold text-white hover:bg-white hover:text-primary transition-all duration-300 btn-animate">

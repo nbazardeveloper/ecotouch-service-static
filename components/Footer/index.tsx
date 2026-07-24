@@ -39,11 +39,12 @@ const Footer = () => {
             <div className="max-w-[270px]">
               <Link href="/" className="mb-8 inline-block">
                 <Image
-                  src="/images/logo/logo-white.png" 
+                  src="/images/logo/logo-white.png"
                   alt="logo"
                   width={200}
                   height={50}
                   priority
+                  className="h-auto w-full"
                 />
               </Link>
               <div className="space-y-3 text-sm leading-relaxed text-white/70 mb-6">

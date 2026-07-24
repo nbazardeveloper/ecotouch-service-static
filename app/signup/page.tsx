@@ -137,7 +137,7 @@ const SignupPage = () => {
                           id="checkboxLabel"
                           className="sr-only"
                         />
-                        <div className="box mr-4 mt-1 flex h-5 w-5 items-center justify-center rounded border border-body-color border-opacity-20 dark:border-white dark:border-opacity-10">
+                        <div className="box mr-4 mt-1 flex h-5 w-5 items-center justify-center rounded border border-body-color/20 dark:border-white/10">
                           <span className="opacity-0">
                             <svg
                               width="11"
@@ -196,7 +196,7 @@ const SignupPage = () => {
           >
             <mask
               id="mask0_95:1005"
-              style={{ maskType: "alpha" }}
+              className="svg-mask-alpha"
               maskUnits="userSpaceOnUse"
               x="0"
               y="0"

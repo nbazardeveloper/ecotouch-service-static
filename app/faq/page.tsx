@@ -128,7 +128,7 @@ export default function FAQPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="tel:+12244464506"
-              className="rounded-full bg-white px-10 py-4 text-base font-bold text-primary hover:bg-opacity-90 transition-all duration-300 btn-animate"
+              className="rounded-full bg-white px-10 py-4 text-base font-bold text-primary hover:bg-white/90 transition-all duration-300 btn-animate"
             >
               Call (224) 446-4506
             </a>

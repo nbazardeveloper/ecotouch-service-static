@@ -1,27 +1,23 @@
+/* 1. External URLs MUST go absolutely first */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* 2. Then Tailwind can inject its framework */
+@import "tailwindcss";
 
-/*
-  IMPORTANT: Austin is a commercial font by Commercial Type.
-  Place your licensed font files in /public/fonts/ and
-  declare them via next/font/local in layout.tsx (see layout.tsx comments).
-  The --font-austin CSS variable is injected automatically by Next.js localFont.
-*/
+/* 3. Then config */
+@config "../tailwind.config.js";
+
 html {
   scroll-behavior: smooth;
 }
-@layer base {
 
+@layer base {
   body {
     font-family: var(--font-jakarta), sans-serif;
     @apply bg-[#FCFCFC] text-body-color leading-tight tracking-[-0.01em];
   }
 
   h1, h2, h3, h4, h5, h6 {
-    /* Austin font for all headings */
     font-family: var(--font-austin), serif;
     @apply uppercase tracking-[0.05em] leading-[1.1];
   }
@@ -29,6 +25,14 @@ html {
   h1 { @apply text-5xl md:text-7xl font-normal; }
   h2 { @apply text-4xl md:text-5xl mb-6 font-normal; }
   h3 { @apply text-2xl md:text-3xl mb-4 font-normal; }
+
+  /* Tailwind v4 no longer sets cursor: pointer on <button> by default
+     (matches the native browser default). Restoring it globally so every
+     clickable button shows a hand cursor, instead of adding cursor-pointer
+     to dozens of individual buttons across the site. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 @layer components {
@@ -36,67 +40,10 @@ html {
     @apply mx-auto px-4 w-full;
   }
 
-  @media (min-width: 1200px) {
-    .container {
-      max-width: 1140px;
-    }
+  /* Decorative SVG <mask> elements (signin/signup/error hero backgrounds)
+     use mask-type: alpha — not a Tailwind utility, so it lives here instead
+     of as a repeated inline style. */
+  .svg-mask-alpha {
+    mask-type: alpha;
   }
-
-  @media (min-width: 1440px) {
-    .container {
-      max-width: 1280px;
-    }
-  }
-
-  input[type="checkbox"]:checked ~ label span svg {
-    @apply inline-flex;
-  }
-
-  .sticky .header-logo {
-    @apply py-5 lg:py-2;
-  }
-
-  .sticky .menu-scroll.active {
-    @apply opacity-70;
-  }
-
-  input#togglePlan:checked ~ .dot {
-    @apply translate-x-full;
-  }
-
-  input#checkboxLabel:checked ~ .box span {
-    @apply opacity-100;
-  }
-}
-
-/* Testimonials carousel */
-.testimonials-carousel .swiper-pagination-bullet {
-  background: #788293;
-  opacity: 0.5;
-}
-
-.testimonials-carousel .swiper-pagination-bullet-active {
-  background: #00674F;
-  opacity: 1;
-  width: 12px;
-  border-radius: 6px;
-  transition: all 0.3s ease;
-}
-
-@layer components {
-  .btn-animate {
-    @apply transition-all duration-300 ease-in-out;
-  }
-
-  .btn-animate:hover {
-    transform: translateY(-2px);
-  }
-
-  .btn-animate:active {
-    transform: scale(0.95);
-  }
-}
-
-.pac-container {
-  z-index: 999999 !important;
 }

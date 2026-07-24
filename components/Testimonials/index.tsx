@@ -21,8 +21,6 @@ const Testimonials = () => {
           title="What Our Customers Say"
           paragraph="Join hundreds of satisfied homeowners in Chicago's North Shore who trust EcoTouch for their exterior care."
           center
-          width="665px"
-          mb="80px"
         />
 
         <div className="mb-12 testimonials-carousel">
@@ -81,7 +79,7 @@ const Testimonials = () => {
           >
             <button
               onClick={() => (window as any).openContactModal()}
-              className="rounded-full bg-primary px-12 py-5 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-opacity-90"
+              className="rounded-full bg-primary px-12 py-5 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-primary/90"
             >
               Book Online Now
             </button>

@@ -33,18 +33,12 @@ export default function Home() {
       </div>
       <WhyChooseUs />
       <HowItWorks />
-      <div id="testimonials">
-        <Testimonials />
-      </div>
-     <div id="pricing">
-        <Pricing />
-      </div>
+      <Testimonials />
+      <Pricing />
       <div id="locations">
         <Locations />
       </div>
-     <div id="contact">
-        <Contact />
-      </div>
+      <Contact />
     </>
   );
 }

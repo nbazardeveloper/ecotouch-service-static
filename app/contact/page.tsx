@@ -209,15 +209,15 @@ export default function ContactPage() {
                 </div>
 
                 <input
-                  required type="email" placeholder="Email Address *"
+                  type="email" placeholder="Email Address"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className={inputClass}
                 />
 
                 <input
-                  ref={autoCompleteRef} required type="text"
-                  placeholder="Service Address *"
+                  ref={autoCompleteRef} type="text"
+                  placeholder="Service Address"
                   value={formData.addressLine1}
                   onChange={(e) => setFormData({ ...formData, addressLine1: e.target.value })}
                   className={inputClass}
@@ -262,7 +262,7 @@ export default function ContactPage() {
 
                 <button
                   type="submit" disabled={loading || !consent}
-                  className="w-full rounded-full bg-primary py-4 text-[14px] font-bold text-white transition-all hover:bg-opacity-90 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
+                  className="w-full rounded-full bg-primary py-4 text-[14px] font-bold text-white transition-all hover:bg-primary/90 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
                 >
                   {loading ? "Sending…" : "Submit Request →"}
                 </button>

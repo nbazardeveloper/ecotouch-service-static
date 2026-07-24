@@ -45,7 +45,7 @@ const ErrorPage = () => {
                     />
                     <mask
                       id="mask0_116:1137"
-                      style={{ maskType: "alpha" }}
+                      className="svg-mask-alpha"
                       maskUnits="userSpaceOnUse"
                       x="159"
                       y="13"

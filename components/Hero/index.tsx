@@ -232,14 +232,14 @@ const Hero = () => {
                   className={inputClass}
                 />
                 <input
-                  required type="email" placeholder="Email Address *"
+                  type="email" placeholder="Email Address"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className={inputClass}
                 />
                 <input
-                  ref={autoCompleteRef} required type="text"
-                  placeholder="Service Address *"
+                  ref={autoCompleteRef} type="text"
+                  placeholder="Service Address"
                   value={formData.address}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                   className={inputClass}
@@ -278,7 +278,7 @@ const Hero = () => {
 
                 <button
                   type="submit" disabled={loading || !consent}
-                  className="w-full rounded-full bg-primary py-3 text-[14px] font-bold text-white transition-all hover:bg-opacity-90 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
+                  className="w-full rounded-full bg-primary py-3 text-[14px] font-bold text-white transition-all hover:bg-primary/90 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
                 >
                   {loading ? "Sending…" : "Get My Free Quote →"}
                 </button>

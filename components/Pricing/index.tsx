@@ -16,8 +16,6 @@ const [selectedProgram, setSelectedProgram] = useState("");
           title="Loyalty Program"
           paragraph="Exclusive savings for our valued customers. The more you book, the more you save."
           center
-          width="665px"
-          mb="80px"
         />
 
         <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
@@ -59,7 +57,7 @@ const [selectedProgram, setSelectedProgram] = useState("");
                onClick={() => { setSelectedProgram(offer.nickname); setIsModalOpen(true); }}
                 className={`w-full rounded-full py-4 px-6 text-sm font-bold transition duration-300 ${
                   offer.isPopular
-                    ? "bg-primary text-white hover:bg-opacity-90"
+                    ? "bg-primary text-white hover:bg-primary/90"
                     : "border-2 border-primary text-primary hover:bg-primary hover:text-white"
                 }`}
               >

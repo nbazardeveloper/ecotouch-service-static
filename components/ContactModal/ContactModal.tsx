@@ -181,18 +181,16 @@ setTimeout(() => { setIsSubmitted(false); onClose(); }, 3000);
                     className={inputClass}
                   />
                   <input
-                    required
                     type="email"
-                    placeholder="Email Address *"
+                    placeholder="Email Address"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className={inputClass}
                   />
                   <input
                     ref={autoCompleteRef}
-                    required
                     type="text"
-                    placeholder="Service Address *"
+                    placeholder="Service Address"
                     value={formData.addressLine1}
                     onChange={(e) => setFormData({ ...formData, addressLine1: e.target.value })}
                     className={inputClass}
@@ -253,7 +251,7 @@ setTimeout(() => { setIsSubmitted(false); onClose(); }, 3000);
                   <button
                     type="submit"
                     disabled={loading || !consent}
-                    className="mt-2 w-full rounded-full bg-primary py-4 font-bold text-white transition-all hover:bg-opacity-90 active:scale-95 disabled:bg-opacity-50 shadow-lg"
+                    className="mt-2 w-full rounded-full bg-primary py-4 font-bold text-white transition-all hover:bg-primary/90 active:scale-95 disabled:bg-primary/50 shadow-lg"
                   >
                     {loading ? "Sending Request..." : "Submit Request"}
                   </button>

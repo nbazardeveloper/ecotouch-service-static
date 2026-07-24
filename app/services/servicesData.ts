@@ -309,7 +309,7 @@ const servicesData: Service[] = [
       "Gutter guard options available",
     ],
     beforeAfterImages: [
-      { before: "/images/services/gutter-installation/before-after-1.jpg", after: "/images/services/gutter-installation/before-after-1.jpg", label: "New Installation" },
+      { before: "/images/services/gutter-guards-installation/before-after-1.jpg", after: "/images/services/gutter-guards-installation/before-after-1.jpg", label: "New Installation" },
     ],
   },
 

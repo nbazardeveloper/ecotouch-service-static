@@ -2,8 +2,21 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
+import fs from "fs";
+import path from "path";
 import servicesData from "../servicesData";
 import ServicesCTA from "@/components/Services/ServicesCTA";
+
+// Some services in servicesData.ts reference images (heroImage, before/after)
+// that don't exist yet in /public. Checking existence server-side avoids
+// shipping broken <img> requests to every visitor.
+function imageExists(publicPath: string): boolean {
+  try {
+    return fs.existsSync(path.join(process.cwd(), "public", publicPath));
+  } catch {
+    return false;
+  }
+}
 
 export async function generateStaticParams() {
   return servicesData.map((service) => ({ slug: service.slug }));
@@ -25,6 +38,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!service) notFound();
   if (!service) return null;
 
+  const heroImageOk = !!service.heroImage && imageExists(service.heroImage);
+
   return (
     <>
       {/* ── HERO ── */}
@@ -34,7 +49,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="absolute bottom-0 right-10 h-60 w-60 rounded-full bg-primary blur-3xl" />
         </div>
 
-        {service.heroImage && (
+        {heroImageOk && (
           <div className="absolute inset-0">
             <Image src={service.heroImage} alt={service.title} fill className="object-cover opacity-20" priority />
             <div className="absolute inset-0 bg-gradient-to-r from-[#1E232E]/95 via-[#1E232E]/80 to-[#1E232E]/60" />
@@ -204,7 +219,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <p className="mb-8 text-white/80 text-base max-w-[480px] mx-auto leading-relaxed">
             Get a free no-obligation estimate for {service.title.toLowerCase()} at your property.
           </p>
-          <ServicesCTA />
+          <ServicesCTA inverted />
         </div>
       </section>
 

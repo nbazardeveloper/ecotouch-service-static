@@ -9,7 +9,7 @@ const SingleFeature = ({ feature }: { feature: ServiceFeature }) => {
   const cardContent = (
     <div className="group h-full rounded-xl bg-white p-8 shadow-one hover:shadow-two duration-300 dark:bg-dark text-center border border-stroke/50 flex flex-col hover:bg-primary transition-colors cursor-pointer">
       {/* Icon */}
-      <div className="mx-auto mb-8 flex h-[70px] w-[70px] items-center justify-center rounded-2xl bg-primary bg-opacity-10 text-primary transition-all duration-300 group-hover:bg-white/20">
+      <div className="mx-auto mb-8 flex h-[70px] w-[70px] items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-white/20">
         {icon}
       </div>
 

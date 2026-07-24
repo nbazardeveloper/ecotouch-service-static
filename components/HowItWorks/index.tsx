@@ -29,8 +29,6 @@ const HowItWorks = () => {
           title="How It Works"
           paragraph="Three simple steps to a cleaner, brighter home. No stress, no hidden fees, just professional results."
           center
-          width="665px"
-          mb="80px"
         />
 
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3 mb-20">
@@ -73,7 +71,7 @@ const HowItWorks = () => {
         >
           <button
             onClick={() => (window as any).openContactModal()}
-            className="rounded-full bg-primary px-12 py-5 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-opacity-90"
+            className="rounded-full bg-primary px-12 py-5 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-primary/90"
           >
             Book Online Now
           </button>

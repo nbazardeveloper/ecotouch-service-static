@@ -9,13 +9,12 @@ import SingleFeature from "./SingleFeature";
  * Features Component — cards link to individual service pages via path in featuresData
  */
 
-const SectionTitle = ({ title, paragraph, center, width }: any) => (
+const SectionTitle = ({ title, paragraph, center }: any) => (
   <motion.div
     initial={{ opacity: 0, y: -20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    className={`mb-12 ${center ? "text-center mx-auto" : ""}`}
-    style={{ maxWidth: width }}
+    className={`mb-12 max-w-[640px] ${center ? "text-center mx-auto" : ""}`}
   >
     <h2 className="mb-4 text-3xl font-bold text-black sm:text-4xl md:text-[45px]">
       {title}
@@ -40,7 +39,6 @@ const Features = () => {
           title="Our Professional Services"
           paragraph="Expert exterior cleaning solutions for homes and businesses across the Chicago North Shore. Quality you can see, protection you can trust."
           center
-          width="640px"
         />
 
         {/* Service cards grid */}
@@ -98,7 +96,7 @@ const Features = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsModalOpen(true)}
-            className="rounded-full bg-primary px-12 py-5 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-opacity-90"
+            className="rounded-full bg-primary px-12 py-5 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-primary/90"
           >
             Get a Free Estimate
           </motion.button>
