@@ -1,10 +1,12 @@
 "use client";
 
+import { openContactModal } from "@/lib/contactModal";
+
 export default function ServicesCTA({ inverted = false }: { inverted?: boolean }) {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4">
       <button
-        onClick={() => (window as any).openContactModal()}
+        onClick={openContactModal}
         className={
           inverted
             ? "rounded-full bg-white px-8 py-3 text-[14px] font-bold text-primary hover:bg-gray-100 transition-all shadow-lg"

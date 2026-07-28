@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { openContactModal } from "@/lib/contactModal";
 import { footerLinks } from "./footerData";
 
 const Footer = () => {
@@ -14,7 +15,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative z-10 bg-[#1A1A1A] pt-0">
+    <footer className="relative z-10 bg-[#1E232E] pt-0">
       {/* 1. Верхняя CTA плашка */}
       <div className="bg-primary py-4 md:py-3">
         <div className="container flex flex-wrap items-center justify-between gap-6">
@@ -22,7 +23,7 @@ const Footer = () => {
             Ready to get started? <span className="ml-4 font-normal text-white/90">(224) 446-4506</span>
           </h3>
            <button
-            onClick={() => (window as any).openContactModal()}
+            onClick={openContactModal}
             className="rounded-full bg-white px-9 py-4 text-base font-bold text-primary shadow-lg btn-animate hover:bg-gray-100 transition-all duration-300"
           >
             Book Online Now
@@ -39,7 +40,7 @@ const Footer = () => {
             <div className="max-w-[270px]">
               <Link href="/" className="mb-8 inline-block">
                 <Image
-                  src="/images/logo/logo-white.png"
+                  src="/images/logo/logo-white.webp"
                   alt="logo"
                   width={200}
                   height={50}

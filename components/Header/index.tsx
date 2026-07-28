@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { openContactModal } from "@/lib/contactModal";
 import menuData from "./menuData";
 
 const Header = () => {
@@ -71,7 +72,7 @@ const Header = () => {
             <div className="w-36 md:w-48 shrink-0">
               <Link href="/">
                 <Image
-                  src="/images/logo/logo.png"
+                  src="/images/logo/logo.webp"
                   alt="logo"
                   width={200}
                   height={50}
@@ -111,7 +112,7 @@ const Header = () => {
               </a>
               <button
                 className="rounded-full bg-primary px-7 py-2.5 text-[13px] font-bold text-white hover:bg-white hover:text-primary btn-animate transition-colors"
-                onClick={() => (window as any).openContactModal()}
+                onClick={openContactModal}
               >
                 Book Online
               </button>
@@ -307,7 +308,7 @@ const Header = () => {
           {/* Book Online — мобильная кнопка */}
           <li className="px-6 py-4 border-b border-white/5">
             <button
-              onClick={() => { setNavbarOpen(false); (window as any).openContactModal(); }}
+              onClick={() => { setNavbarOpen(false); openContactModal(); }}
               className="w-full rounded-full bg-primary py-3 text-[14px] font-bold text-white text-center"
             >
               Book Online

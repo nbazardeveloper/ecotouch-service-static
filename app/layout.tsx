@@ -6,7 +6,6 @@ import { Plus_Jakarta_Sans, Cormorant } from "next/font/google";
 import { Providers } from "./providers";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import ScrollToTop from "@/components/ScrollToTop";
 import ContactModal from "@/components/ContactModal/ContactModal";
 
 import SchemaMarkup from "@/components/SchemaMarkup";
@@ -34,7 +33,7 @@ export default function RootLayout({
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   if (typeof window !== "undefined") {
-    (window as any).openContactModal = () => setIsModalOpen(true);
+    window.openContactModal = () => setIsModalOpen(true);
   }
 
   return (
@@ -55,7 +54,7 @@ export default function RootLayout({
         <meta property="og:url" content="https://ecotouchservice.com/" />
         <meta property="og:title" content="EcoTouch Service | Exterior Cleaning Chicago & Suburbs" />
         <meta property="og:description" content="Professional eco-friendly exterior cleaning in Chicago & North Shore suburbs. Window cleaning, gutter services, pressure washing & more. Free quote!" />
-        <meta property="og:image" content="https://ecotouchservice.com/images/hero/cleaning-bg.jpg" />
+        <meta property="og:image" content="https://ecotouchservice.com/images/hero/cleaning-bg.webp" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:site_name" content="EcoTouch Service" />
  
@@ -63,7 +62,7 @@ export default function RootLayout({
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="EcoTouch Service | Exterior Cleaning Chicago & Suburbs" />
         <meta name="twitter:description" content="Professional eco-friendly exterior cleaning in Chicago & North Shore. Free quote within 2 hours!" />
-        <meta name="twitter:image" content="https://ecotouchservice.com/images/hero/cleaning-bg.jpg" />
+        <meta name="twitter:image" content="https://ecotouchservice.com/images/hero/cleaning-bg.webp" />
          {/* ── Schema JSON-LD (компонент) ────────────────────────── */}
         <SchemaMarkup />
 
@@ -80,7 +79,6 @@ export default function RootLayout({
           <Header />
           {children}
           <Footer />
-          <ScrollToTop />
           <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
         </Providers>
       </body>

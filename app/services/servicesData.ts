@@ -55,8 +55,8 @@ const servicesData: Service[] = [
       { title: "Hard Water Stain Removal", description: "Removal of mineral deposits and hard water stains.", slug: "hard-water-stain" },
     ],
     beforeAfterImages: [
-      { before: "/images/services/window-cleaning/before-1.jpg", after: "/images/services/window-cleaning/after-1.jpg", label: "Residential Windows" },
-      { before: "/images/services/window-cleaning/before-2.jpg", after: "/images/services/window-cleaning/after-2.jpg", label: "Hard Water Stains" },
+      { before: "/images/services/window-cleaning/before-1.webp", after: "/images/services/window-cleaning/after-1.webp", label: "Residential Windows" },
+      { before: "/images/services/window-cleaning/before-2.webp", after: "/images/services/window-cleaning/after-2.webp", label: "Hard Water Stains" },
     ],
   },
 
@@ -89,8 +89,8 @@ const servicesData: Service[] = [
       { title: "Bird Spikes Installation", description: "Deterrent spikes to prevent future nesting.", slug: "bird-spikes" },
     ],
     beforeAfterImages: [
-      { before: "/images/services/gutter-services/before-1.jpg", after: "/images/services/gutter-services/after-1.jpg", label: "Clogged Gutters" },
-      // { before: "/images/services/gutter-services/before-2.jpg", after: "/images/services/gutter-services/after-2.jpg", label: "Gutter Repair" },
+      { before: "/images/services/gutter-services/before-1.webp", after: "/images/services/gutter-services/after-1.webp", label: "Clogged Gutters" },
+      // { before: "/images/services/gutter-services/before-2.webp", after: "/images/services/gutter-services/after-2.webp", label: "Gutter Repair" },
     ],
   },
 
@@ -119,12 +119,12 @@ const servicesData: Service[] = [
       { title: "Deck & Fence Washing", description: "Prep washing before staining or sealing.", slug: "deck-fence-washing" },
     ],
     beforeAfterImages: [
-      { before: "/images/services/pressure-soft-washing/before-1.jpg", after: "/images/services/pressure-soft-washing/after-1.jpg", label: "Driveway" },
-      { before: "/images/services/pressure-soft-washing/before-2.jpg", after: "/images/services/pressure-soft-washing/after-2.jpg", label: "House Siding" },
-       { before: "/images/services/pressure-soft-washing/before-3.jpg", after: "/images/services/pressure-soft-washing/after-3.jpg", label: "Driveway" },
-      { before: "/images/services/pressure-soft-washing/before-4.jpg", after: "/images/services/pressure-soft-washing/after-4.jpg", label: "House Siding" },
-       { before: "/images/services/pressure-soft-washing/before-5.jpg", after: "/images/services/pressure-soft-washing/after-5.jpg", label: "Driveway" },
-      { before: "/images/services/pressure-soft-washing/before-6.jpg", after: "/images/services/pressure-soft-washing/after-6.jpg", label: "House Siding" },
+      { before: "/images/services/pressure-soft-washing/before-1.webp", after: "/images/services/pressure-soft-washing/after-1.webp", label: "Driveway" },
+      { before: "/images/services/pressure-soft-washing/before-2.webp", after: "/images/services/pressure-soft-washing/after-2.webp", label: "House Siding" },
+       { before: "/images/services/pressure-soft-washing/before-3.webp", after: "/images/services/pressure-soft-washing/after-3.webp", label: "Driveway" },
+      { before: "/images/services/pressure-soft-washing/before-4.webp", after: "/images/services/pressure-soft-washing/after-4.webp", label: "House Siding" },
+       { before: "/images/services/pressure-soft-washing/before-5.webp", after: "/images/services/pressure-soft-washing/after-5.webp", label: "Driveway" },
+      { before: "/images/services/pressure-soft-washing/before-6.webp", after: "/images/services/pressure-soft-washing/after-6.webp", label: "House Siding" },
     ],
   },
 
@@ -170,10 +170,10 @@ const servicesData: Service[] = [
       },
     ],
     beforeAfterImages: [
-      { before: "/images/services/deck-fence-maintenance/before-1.jpg", after: "/images/services/deck-fence-maintenance/after-1.jpg", label: "Deck Staining" },
-      { before: "/images/services/deck-fence-maintenance/before-2.jpg", after: "/images/services/deck-fence-maintenance/after-2.jpg", label: "Deck Staining" },
-      { before: "/images/services/deck-fence-maintenance/before-3.jpg", after: "/images/services/deck-fence-maintenance/after-3.jpg", label: "Deck Staining" },
-      { before: "/images/services/deck-fence-maintenance/before-4.jpg", after: "/images/services/deck-fence-maintenance/after-4.jpg", label: "Deck Staining" },
+      { before: "/images/services/deck-fence-maintenance/before-1.webp", after: "/images/services/deck-fence-maintenance/after-1.webp", label: "Deck Staining" },
+      { before: "/images/services/deck-fence-maintenance/before-2.webp", after: "/images/services/deck-fence-maintenance/after-2.webp", label: "Deck Staining" },
+      { before: "/images/services/deck-fence-maintenance/before-3.webp", after: "/images/services/deck-fence-maintenance/after-3.webp", label: "Deck Staining" },
+      { before: "/images/services/deck-fence-maintenance/before-4.webp", after: "/images/services/deck-fence-maintenance/after-4.webp", label: "Deck Staining" },
     ],
   },
 
@@ -214,9 +214,9 @@ const servicesData: Service[] = [
       },
     ],
     beforeAfterImages: [
-      { before: "/images/services/graffiti-removal/before-1.jpg", after: "/images/services/graffiti-removal/after-1.jpg", label: "Graffiti Removal" },
-      { before: "/images/services/graffiti-removal/before-2.jpg", after: "/images/services/graffiti-removal/after-2.jpg", label: "Graffiti Removal" },
-       { before: "/images/services/graffiti-removal/before-3.jpg", after: "/images/services/graffiti-removal/after-3.jpg", label: "Graffiti Removal" },
+      { before: "/images/services/graffiti-removal/before-1.webp", after: "/images/services/graffiti-removal/after-1.webp", label: "Graffiti Removal" },
+      { before: "/images/services/graffiti-removal/before-2.webp", after: "/images/services/graffiti-removal/after-2.webp", label: "Graffiti Removal" },
+       { before: "/images/services/graffiti-removal/before-3.webp", after: "/images/services/graffiti-removal/after-3.webp", label: "Graffiti Removal" },
     ],
   },
 
@@ -238,7 +238,7 @@ const servicesData: Service[] = [
       "Maintains Optimal Performance: keeps panels running at near-peak capacity, especially in dry, non-rainy seasons",
     ],
     beforeAfterImages: [
-      { before: "/images/services/solar-panel-cleaning/before-1.jpg", after: "/images/services/solar-panel-cleaning/after-1.jpg", label: "Solar Panels" },
+      { before: "/images/services/solar-panel-cleaning/before-1.webp", after: "/images/services/solar-panel-cleaning/after-1.webp", label: "Solar Panels" },
     ],
   },
 
@@ -284,8 +284,8 @@ const servicesData: Service[] = [
       },
     ],
     beforeAfterImages: [
-      { before: "/images/services/holiday-lighting/after-1.jpg", after: "/images/services/holiday-lighting/after-2.jpg", label: "Holiday Display" },
-      { before: "/images/services/holiday-lighting/after-3.jpg", after: "/images/services/holiday-lighting/after-4.jpg", label: "Holiday Display" },
+      { before: "/images/services/holiday-lighting/after-1.webp", after: "/images/services/holiday-lighting/after-2.webp", label: "Holiday Display" },
+      { before: "/images/services/holiday-lighting/after-3.webp", after: "/images/services/holiday-lighting/after-4.webp", label: "Holiday Display" },
     ],
   },
 
@@ -309,7 +309,7 @@ const servicesData: Service[] = [
       "Gutter guard options available",
     ],
     beforeAfterImages: [
-      { before: "/images/services/gutter-guards-installation/before-after-1.jpg", after: "/images/services/gutter-guards-installation/before-after-1.jpg", label: "New Installation" },
+      { before: "/images/services/gutter-guards-installation/before-after-1.webp", after: "/images/services/gutter-guards-installation/before-after-1.webp", label: "New Installation" },
     ],
   },
 
@@ -333,8 +333,8 @@ const servicesData: Service[] = [
       "All window and door types",
     ],
     beforeAfterImages: [
-      { before: "/images/services/screen-replacement/before-1.jpg", after: "/images/services/screen-replacement/after-1.jpg", label: "Screen Replacement" },
-      { before: "/images/services/screen-replacement/before-2.jpg", after: "/images/services/screen-replacement/after-2.jpg", label: "Screen Replacement" },
+      { before: "/images/services/screen-replacement/before-1.webp", after: "/images/services/screen-replacement/after-1.webp", label: "Screen Replacement" },
+      { before: "/images/services/screen-replacement/before-2.webp", after: "/images/services/screen-replacement/after-2.webp", label: "Screen Replacement" },
     ],
   },
 ];

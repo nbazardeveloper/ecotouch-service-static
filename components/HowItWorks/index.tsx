@@ -2,6 +2,7 @@
 
 import SectionTitle from "../Common/SectionTitle";
 import { motion } from "framer-motion";
+import { openContactModal } from "@/lib/contactModal";
 
 const steps = [
   {
@@ -70,7 +71,7 @@ const HowItWorks = () => {
           className="flex justify-center"
         >
           <button
-            onClick={() => (window as any).openContactModal()}
+            onClick={openContactModal}
             className="rounded-full bg-primary px-12 py-5 text-base font-bold text-white shadow-signUp transition duration-300 hover:bg-primary/90"
           >
             Book Online Now

@@ -7,7 +7,7 @@ export default function SchemaMarkup() {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "name": "EcoTouch Service",
-    "image": "https://ecotouchservice.com/images/logo/logo.png",
+    "image": "https://ecotouchservice.com/images/logo/logo.webp",
     "url": "https://ecotouchservice.com",
     "telephone": "+12244464506",
     "email": "ecotouchservicecom@gmail.com",
