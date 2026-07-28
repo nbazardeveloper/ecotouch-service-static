@@ -9,7 +9,7 @@ export default function PrivacyPolicy() {
             Legal
           </span>
           <h1 className="text-4xl font-bold text-black mb-3">Privacy Policy</h1>
-          <p className="text-sm text-body-color">Last updated: March 20, 2025</p>
+          <p className="text-sm text-body-color">Last updated: July 27, 2026</p>
         </div>
 
         {/* Intro */}
@@ -36,6 +36,7 @@ export default function PrivacyPolicy() {
                 "Email address",
                 "Service address",
                 "Notes or special requests you provide",
+                "Photos you choose to upload with your request",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-base text-body-color">
                   <span className="mt-2 flex h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
@@ -61,7 +62,7 @@ export default function PrivacyPolicy() {
             <ul className="space-y-2 pl-4">
               {[
                 "Respond to quote requests and schedule services",
-                "Send appointment confirmations and reminders",
+                "Send appointment confirmations, estimates, invoices, and service updates by email, phone, or SMS text message",
                 "Follow up after service completion",
                 "Occasionally inform you of promotions or seasonal offers (you may opt out at any time)",
               ].map((item) => (
@@ -81,14 +82,15 @@ export default function PrivacyPolicy() {
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">3</span>
-              Google Maps & Autocomplete
+              SMS & Text Messaging
             </h2>
             <p className="text-base leading-relaxed text-body-color">
-              Our quote form uses Google Maps Places API to assist with address entry. By using this feature,
-              you also agree to Google's Privacy Policy at{" "}
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">
-                policies.google.com/privacy
-              </a>.
+              If you check the SMS consent box on our quote form, you agree to receive transactional
+              conversational/alert text messages from EcoTouch Service (sent via our booking platform,
+              ServiceWizard) about appointments, estimates, invoices, service updates, and customer support.
+              Message frequency varies, and message and data rates may apply. Reply STOP at any time to
+              unsubscribe, or HELP for assistance. Consent to receive texts is never required to purchase a
+              service from us.
             </p>
           </div>
 
@@ -112,11 +114,13 @@ export default function PrivacyPolicy() {
     Data Storage
   </h2>
   <p className="text-base leading-relaxed text-body-color">
-    When you submit a quote request or contact form, your information is securely stored in Google Sheets
-    for our internal use only. This allows our team to efficiently process and respond to your requests.
-    Google's data handling practices are governed by their Privacy Policy at{" "}
-    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">
-      policies.google.com/privacy
+    When you submit a quote request or contact form, your information is sent directly to and securely
+    stored in our customer relationship management (CRM) platform, ServiceWizard, for our internal use only.
+    This allows our team to track your request, follow up, schedule service, and manage your account. We do
+    not store this information on our own servers. ServiceWizard's data handling practices are governed by
+    their Privacy Policy at{" "}
+    <a href="https://servicewizardapp.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">
+      servicewizardapp.com/privacy
     </a>.
   </p>
 </div>

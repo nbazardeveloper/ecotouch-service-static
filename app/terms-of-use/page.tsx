@@ -9,7 +9,7 @@ export default function TermsOfUse() {
             Legal
           </span>
           <h1 className="text-4xl font-bold text-black mb-3">Terms of Use</h1>
-          <p className="text-sm text-body-color">Last updated: March 20, 2025</p>
+          <p className="text-sm text-body-color">Last updated: July 27, 2026</p>
         </div>
 
         {/* Intro */}
@@ -110,11 +110,19 @@ export default function TermsOfUse() {
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">6</span>
-              Third-Party Links
+              Third-Party Links & Services
             </h2>
             <p className="text-base leading-relaxed text-body-color">
-              Our site may contain links to third-party websites. We are not responsible for the content
-              or privacy practices of those sites.
+              Our quote and contact forms are hosted by our booking and CRM platform, ServiceWizard, and
+              submitting a form means you also agree to ServiceWizard's{" "}
+              <a href="https://servicewizardapp.com/terms" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">
+                Terms & Conditions
+              </a>{" "}
+              and{" "}
+              <a href="https://servicewizardapp.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity">
+                Privacy Policy
+              </a>. Our site may also contain links to other third-party websites; we are not responsible for
+              the content or privacy practices of those sites.
             </p>
           </div>
 

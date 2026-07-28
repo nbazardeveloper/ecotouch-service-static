@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Script from "next/script";
 import { Plus_Jakarta_Sans, Cormorant } from "next/font/google";
 import { Providers } from "./providers";
 import Footer from "@/components/Footer";
@@ -11,9 +10,7 @@ import ContactModal from "@/components/ContactModal/ContactModal";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import "../styles/index.css";
 
-const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-
-const jakarta = Plus_Jakarta_Sans({ 
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: '--font-jakarta',
 });
@@ -65,14 +62,6 @@ export default function RootLayout({
         <meta name="twitter:image" content="https://ecotouchservice.com/images/hero/cleaning-bg.webp" />
          {/* ── Schema JSON-LD (компонент) ────────────────────────── */}
         <SchemaMarkup />
-
-        {/* ── Google Maps (Places Autocomplete for address fields) ── */}
-        {GOOGLE_MAPS_API_KEY && (
-          <Script
-            src={`https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places&loading=async`}
-            strategy="afterInteractive"
-          />
-        )}
       </head>
       <body className={`bg-[#FCFCFC] ${jakarta.variable} ${cormorant.variable} font-sans`}>
         <Providers>
