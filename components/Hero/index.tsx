@@ -49,6 +49,12 @@ const Hero = () => {
               </span>
             </div>
 
+            <div className="flex items-center gap-4 justify-center lg:justify-start mb-4 flex-wrap">
+              {["✓ Licensed & Insured", "★ 5-Star Rated", "🌿 Eco-Friendly"].map((t, i) => (
+                <span key={i} className="text-[11px] text-white/70 font-medium tracking-wide">{t}</span>
+              ))}
+            </div>
+
             <h1 className="mb-4 text-3xl sm:text-5xl lg:text-[52px] leading-[1.05] drop-shadow-md">
               Eco-Friendly<br />
               Exterior Care<br />
@@ -60,12 +66,6 @@ const Hero = () => {
               Where quality becomes visible. Professional cleaning services
               that protect your home and the environment.
             </p>
-
-            <div className="flex items-center gap-4 justify-center lg:justify-start mb-5 flex-wrap">
-              {["✓ Licensed & Insured", "★ 5-Star Rated", "🌿 Eco-Friendly"].map((t, i) => (
-                <span key={i} className="text-[11px] text-white/30 font-medium tracking-wide">{t}</span>
-              ))}
-            </div>
 
             <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
               {offers.map((offer, i) => (
