@@ -25,7 +25,7 @@ export default function ContactPage() {
       {/* Main content */}
       <section className="py-20 bg-gray-light/30">
         <div className="container">
-          <div className="flex flex-col lg:flex-row gap-12 items-start">
+          <div className="flex flex-col lg:flex-row gap-12 items-stretch lg:items-start">
 
             {/* LEFT — Info */}
             <div className="w-full lg:w-[380px] shrink-0 space-y-6">
@@ -50,7 +50,7 @@ export default function ContactPage() {
             </div>
 
             {/* RIGHT — Form */}
-            <div className="flex-1 rounded-2xl bg-[#1E232E] p-4 md:p-6 border border-white/10 shadow-one">
+            <div className="w-full flex-1 rounded-2xl bg-[#1E232E] p-4 md:p-6 border border-white/10 shadow-one mx-auto">
               <iframe
                 src="https://app.servicewizardapp.com/embed/form/W5lZaWDRLk9ohITzqIwf"
                 width="100%"
