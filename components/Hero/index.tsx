@@ -111,9 +111,7 @@ const Hero = () => {
 
               <iframe
                 src="https://app.servicewizardapp.com/embed/form/UF5iNeh9Oiv0N0tdgL1X"
-                width="100%"
-                height="560"
-                className="rounded-xl border-0"
+                className="w-full h-[820px] md:h-[560px] rounded-xl border-0"
                 title="Get Your Free Quote"
               />
             </div>
