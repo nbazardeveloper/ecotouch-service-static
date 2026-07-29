@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Script from "next/script";
 import { Plus_Jakarta_Sans, Cormorant } from "next/font/google";
 import { Providers } from "./providers";
 import Footer from "@/components/Footer";
@@ -64,6 +65,19 @@ export default function RootLayout({
         <SchemaMarkup />
       </head>
       <body className={`bg-[#FCFCFC] ${jakarta.variable} ${cormorant.variable} font-sans`}>
+        {/* ── Google Ads Tag (gtag.js) ────────────────────────── */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18312346180"
+          strategy="afterInteractive"
+        />
+        <Script id="google-ads-gtag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-18312346180');
+          `}
+        </Script>
         <Providers>
           <Header />
           {children}
