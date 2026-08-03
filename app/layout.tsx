@@ -65,7 +65,7 @@ export default function RootLayout({
         <SchemaMarkup />
       </head>
       <body className={`bg-[#FCFCFC] ${jakarta.variable} ${cormorant.variable} font-sans`}>
-        {/* ── Google Ads Tag (gtag.js) ────────────────────────── */}
+        {/* ── Google Ads + Analytics Tag (gtag.js) ──────────────── */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-18312346180"
           strategy="afterInteractive"
@@ -76,6 +76,7 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'AW-18312346180');
+            gtag('config', 'G-ZT1QMN4WFJ');
           `}
         </Script>
         <Providers>
