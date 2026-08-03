@@ -6,6 +6,8 @@ import fs from "fs";
 import path from "path";
 import servicesData from "../servicesData";
 import ServicesCTA from "@/components/Services/ServicesCTA";
+import ServiceArea from "@/components/Services/ServiceArea";
+import { locations } from "@/lib/locations";
 
 // Some services in servicesData.ts reference images (heroImage, before/after)
 // that don't exist yet in /public. Checking existence server-side avoids
@@ -72,9 +74,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h1 className="mb-5 text-4xl font-bold text-white sm:text-5xl md:text-[52px] leading-tight">
               {service.title}
             </h1>
-            <p className="mb-8 text-lg text-white/65 leading-relaxed max-w-[540px]">
+            <p className="mb-4 text-lg text-white/65 leading-relaxed max-w-[540px]">
               {service.shortDescription}
             </p>
+            <div className="mb-8 inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-2">
+              <span className="text-base">📍</span>
+              <span className="text-sm font-bold text-white">
+                Serving Chicago & {locations.length}+ North Shore/NW Suburbs
+              </span>
+            </div>
             <div className="flex flex-wrap items-center gap-4">
               {service.startingPrice && (
                 <div className="rounded-full bg-white/10 border border-white/20 px-5 py-2.5">
@@ -87,6 +95,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+
+      {/* ── SERVICE AREA (immediately confirms local coverage for search/PPC visitors) ── */}
+      <ServiceArea />
 
       {/* ── ABOUT + FEATURES ── */}
       <section className="py-16 bg-gray-light/40">

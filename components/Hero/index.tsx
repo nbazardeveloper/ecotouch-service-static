@@ -13,7 +13,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative z-10 flex min-h-screen items-center justify-center overflow-hidden bg-black pt-[160px] pb-8 md:pt-[180px] md:pb-14"
+      className="relative z-10 flex min-h-screen [@media(max-height:820px)]:min-h-fit items-center justify-center overflow-hidden bg-black pt-[160px] pb-8 md:pt-[180px] md:pb-14 [@media(max-height:820px)]:pt-[120px] [@media(max-height:820px)]:pb-8"
     >
       {/* BACKGROUND */}
       <div className="absolute inset-0 z-0">
@@ -98,7 +98,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45 }}
           >
-            <div className="rounded-2xl border border-white/10 bg-[#1E232E] p-3 md:p-4 shadow-2xl">
+            <div className="rounded-2xl border border-white/10 bg-[#1E232E] p-3 md:p-4 shadow-2xl overflow-hidden">
               <div className="mb-3 text-center">
                 <span className="inline-block bg-primary text-white text-[10px] font-bold tracking-[0.12em] uppercase px-3 py-1 rounded mb-2">
                   Free Estimate
@@ -111,7 +111,7 @@ const Hero = () => {
 
               <iframe
                 src="https://app.servicewizardapp.com/embed/form/UF5iNeh9Oiv0N0tdgL1X"
-                className="w-full h-[820px] md:h-[560px] rounded-xl border-0"
+                className="w-full h-[clamp(420px,68vh,820px)] md:h-[clamp(420px,58vh,560px)] rounded-xl border-0"
                 title="Get Your Free Quote"
               />
             </div>
