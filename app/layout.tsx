@@ -7,6 +7,7 @@ import { Providers } from "./providers";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ContactModal from "@/components/ContactModal/ContactModal";
+import CookieConsent from "@/components/CookieConsent";
 
 import SchemaMarkup from "@/components/SchemaMarkup";
 import "../styles/index.css";
@@ -65,6 +66,25 @@ export default function RootLayout({
         <SchemaMarkup />
       </head>
       <body className={`bg-[#FCFCFC] ${jakarta.variable} ${cormorant.variable} font-sans`}>
+        {/* ── Consent Mode defaults ────────────────────────────────
+            Must run before gtag.js loads and before any 'config' call.
+            Everything starts denied; CookieConsent (rendered below)
+            reads the visitor's saved choice and calls gtag('consent',
+            'update', ...) accordingly — either from a stored decision
+            or once they click Accept/Decline on the banner. */}
+        <Script id="consent-default" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              'ad_storage': 'denied',
+              'ad_user_data': 'denied',
+              'ad_personalization': 'denied',
+              'analytics_storage': 'denied',
+              'wait_for_update': 500
+            });
+          `}
+        </Script>
         {/* ── Google Ads + Analytics Tag (gtag.js) ──────────────── */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-18312346180"
@@ -107,6 +127,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+          <CookieConsent />
         </Providers>
       </body>
     </html>
