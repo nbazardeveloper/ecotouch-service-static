@@ -1,4 +1,7 @@
+"use client";
+
 import { contactItems } from "./contactData";
+import { trackPhoneClick } from "@/lib/gtagEvents";
 
 const Contact = () => {
   return (
@@ -30,7 +33,11 @@ const Contact = () => {
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-white/40 mb-1">{item.label}</p>
                   {item.href ? (
-                    <a href={item.href} className="text-sm font-semibold text-white hover:text-primary transition-colors">
+                    <a
+                      href={item.href}
+                      onClick={item.href.startsWith("tel:") ? trackPhoneClick : undefined}
+                      className="text-sm font-semibold text-white hover:text-primary transition-colors"
+                    >
                       {item.value}
                     </a>
                   ) : (

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { openContactModal } from "@/lib/contactModal";
+import { trackPhoneClick } from "@/lib/gtagEvents";
 import menuData from "./menuData";
 
 const Header = () => {
@@ -90,6 +91,7 @@ const Header = () => {
             </span>
             <a
               href="tel:+12244464506"
+              onClick={trackPhoneClick}
               className="text-white font-bold text-[22px] tracking-tight leading-none hover:text-primary transition-colors"
             >
               (224) 446-4506
@@ -106,6 +108,7 @@ const Header = () => {
             <div className="hidden lg:flex items-center gap-3">
               <a
                 href="tel:+12244464506"
+                onClick={trackPhoneClick}
                 className="rounded-full border border-white/25 bg-transparent px-6 py-2.5 text-[13px] font-bold text-white hover:border-primary hover:text-primary btn-animate transition-colors"
               >
                 Call Now
@@ -122,6 +125,7 @@ const Header = () => {
             <div className="flex items-center gap-3 lg:hidden">
               <a
                 href="tel:+12244464506"
+                onClick={trackPhoneClick}
                 className="rounded-full bg-primary px-5 py-2.5 text-[13px] font-black text-white shadow-md btn-animate"
               >
                 Call Now

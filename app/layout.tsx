@@ -79,6 +79,29 @@ export default function RootLayout({
             gtag('config', 'G-ZT1QMN4WFJ');
           `}
         </Script>
+        {/* ── Capture gclid from Google Ads clicks ──────────────── */}
+        {/* Saves gclid (+ click timestamp) from the URL into localStorage
+            and a cookie for 90 days, so it survives across pages and can
+            later be attached to the quote form / lead payload for
+            offline conversion import in Google Ads. */}
+        <Script id="gclid-capture" strategy="afterInteractive">
+          {`
+            (function () {
+              try {
+                var params = new URLSearchParams(window.location.search);
+                var gclid = params.get('gclid');
+                if (gclid) {
+                  var payload = JSON.stringify({ gclid: gclid, ts: Date.now() });
+                  localStorage.setItem('ecotouch_gclid', payload);
+                  var maxAge = 60 * 60 * 24 * 90; // 90 days
+                  document.cookie = 'ecotouch_gclid=' + encodeURIComponent(gclid) + '; path=/; max-age=' + maxAge + '; SameSite=Lax';
+                }
+              } catch (e) {
+                // localStorage/cookies unavailable (privacy mode etc.) — fail silently
+              }
+            })();
+          `}
+        </Script>
         <Providers>
           <Header />
           {children}

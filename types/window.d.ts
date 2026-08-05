@@ -8,5 +8,6 @@ export {};
 declare global {
   interface Window {
     openContactModal?: () => void;
+    gtag?: (...args: any[]) => void;
   }
 }

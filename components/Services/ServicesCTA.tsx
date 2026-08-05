@@ -1,6 +1,7 @@
 "use client";
 
 import { openContactModal } from "@/lib/contactModal";
+import { trackPhoneClick } from "@/lib/gtagEvents";
 
 export default function ServicesCTA({ inverted = false }: { inverted?: boolean }) {
   return (
@@ -17,6 +18,7 @@ export default function ServicesCTA({ inverted = false }: { inverted?: boolean }
       </button>
       <a
         href="tel:+12244464506"
+        onClick={trackPhoneClick}
         className={
           inverted
             ? "rounded-full border border-white/50 px-8 py-3 text-[14px] font-bold text-white hover:bg-white/10 hover:border-white transition-colors"
