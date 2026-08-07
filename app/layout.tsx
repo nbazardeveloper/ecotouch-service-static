@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ContactModal from "@/components/ContactModal/ContactModal";
 import CookieConsent from "@/components/CookieConsent";
+import HashScrollHandler from "@/components/Common/HashScrollHandler";
 
 import SchemaMarkup from "@/components/SchemaMarkup";
 import "../styles/index.css";
@@ -123,6 +124,7 @@ export default function RootLayout({
           `}
         </Script>
         <Providers>
+          <HashScrollHandler />
           <Header />
           {children}
           <Footer />

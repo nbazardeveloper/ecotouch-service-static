@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import SectionTitle from "../Common/SectionTitle";
 import whyChooseUsData from "./whyChooseUsData";
 import { openContactModal } from "@/lib/contactModal";
@@ -19,10 +20,11 @@ const WhyChooseUs = () => {
           {/* Фото — отдельная карточка сбоку */}
           <div className="w-full lg:w-[540px] shrink-0">
             <div className="relative aspect-[4/5] lg:aspect-[3/4] overflow-hidden rounded-3xl shadow-one">
-              <img
+              <Image
                 src="/images/hero/whyUs.webp"
                 alt="Beautifully maintained home exterior"
-                className="h-full w-full object-cover"
+                fill
+                className="object-cover"
               />
             </div>
           </div>

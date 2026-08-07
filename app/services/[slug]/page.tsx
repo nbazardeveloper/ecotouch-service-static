@@ -5,6 +5,8 @@ import { Metadata } from "next";
 import fs from "fs";
 import path from "path";
 import servicesData from "../servicesData";
+import blogData from "@/app/blog/blogData";
+import { getFaqSectionForService } from "@/app/faq/faqData";
 import ServicesCTA from "@/components/Services/ServicesCTA";
 import ServiceArea from "@/components/Services/ServiceArea";
 import { locations } from "@/lib/locations";
@@ -41,9 +43,29 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!service) return null;
 
   const heroImageOk = !!service.heroImage && imageExists(service.heroImage);
+  const relatedPost = blogData.find((p) => p.relatedServiceSlug === service.slug);
+  const faqSection = getFaqSectionForService(service.slug);
+  const faqSchema = faqSection
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqSection.items.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      }
+    : null;
 
   return (
     <>
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+
       {/* ── HERO ── */}
       <section className="relative bg-[#1E232E] pt-44 pb-24 overflow-hidden">
         <div className="absolute inset-0 opacity-10 pointer-events-none">
@@ -130,13 +152,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             {/* RIGHT — всё в одном flex-col контейнере */}
             <div className="flex flex-col gap-6">
 
-              {/* Our Work */}
+              {/* Our Work — before/after comparison, or a plain photo showcase
+                  for services (like Holiday Lighting) where there's no real
+                  "before" state to compare against. */}
               {service.beforeAfterImages && service.beforeAfterImages.length > 0 && (
                 <div>
                   <span className="inline-block mb-1 text-sm font-bold uppercase tracking-widest text-primary">
                     Our Work
                   </span>
-                  <h3 className="mb-4 text-xl font-bold text-black">Before & After</h3>
+                  <h3 className="mb-4 text-xl font-bold text-black">
+                    {service.photoGalleryOnly ? "See Our Work" : "Before & After"}
+                  </h3>
                   <div className="flex flex-col gap-4">
                     {service.beforeAfterImages.map((pair, i) => (
                       <div key={i} className="overflow-hidden rounded-2xl border border-stroke shadow-one">
@@ -147,18 +173,61 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                         )}
                         <div className="grid grid-cols-2">
                           <div className="relative h-[180px]">
-                            <Image src={pair.before} alt="Before" fill className="object-cover" />
-                            <span className="absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-bold text-white">Before</span>
+                            <Image
+                              src={pair.before}
+                              alt={service.photoGalleryOnly ? service.title : "Before"}
+                              fill
+                              className="object-cover"
+                            />
+                            {!service.photoGalleryOnly && (
+                              <span className="absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-bold text-white">Before</span>
+                            )}
                           </div>
                           <div className="relative h-[180px]">
-                            <Image src={pair.after} alt="After" fill className="object-cover" />
-                            <span className="absolute top-2 right-2 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white">After</span>
+                            <Image
+                              src={pair.after}
+                              alt={service.photoGalleryOnly ? service.title : "After"}
+                              fill
+                              className="object-cover"
+                            />
+                            {!service.photoGalleryOnly && (
+                              <span className="absolute top-2 right-2 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white">After</span>
+                            )}
                           </div>
                         </div>
                       </div>
                     ))}
                   </div>
+                  {!service.photoGalleryOnly && (
+                    <Link
+                      href="/gallery"
+                      className="mt-3 inline-block text-sm font-bold text-primary hover:underline"
+                    >
+                      See the full before &amp; after gallery →
+                    </Link>
+                  )}
                 </div>
+              )}
+
+              {/* Related blog guide, if we've written one for this service */}
+              {relatedPost && (
+                <Link
+                  href={`/blog/${relatedPost.slug}`}
+                  className="group flex items-start gap-4 rounded-2xl border-2 border-stroke bg-white p-6 hover:border-primary transition-all duration-300"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary text-lg">
+                    📖
+                  </span>
+                  <div>
+                    <p className="mb-1 text-xs font-bold uppercase tracking-wider text-primary">
+                      Free Guide
+                    </p>
+                    <p className="mb-1 text-base font-bold text-black group-hover:text-primary transition-colors leading-snug">
+                      {relatedPost.title}
+                    </p>
+                    <p className="text-sm text-body-color leading-relaxed">{relatedPost.excerpt}</p>
+                  </div>
+                </Link>
               )}
 
               {/* Why Choose EcoTouch */}
@@ -216,6 +285,41 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── FAQ (only rendered where we have real, non-duplicated Q&A for this service) ── */}
+      {faqSection && (
+        <section className="py-16 bg-gray-light/40">
+          <div className="container">
+            <div className="max-w-3xl mx-auto">
+              <div className="text-center mb-12">
+                <span className="inline-block mb-3 text-sm font-bold uppercase tracking-widest text-primary">
+                  Questions
+                </span>
+                <h2 className="text-3xl font-bold text-black sm:text-4xl">
+                  {service.title} — Frequently Asked Questions
+                </h2>
+              </div>
+              <div className="space-y-6">
+                {faqSection.items.map((item) => (
+                  <div
+                    key={item.q}
+                    className="rounded-xl bg-white border border-stroke/50 p-8 hover:border-primary hover:shadow-one transition-all duration-300"
+                  >
+                    <h3 className="mb-3 text-lg font-bold text-black">{item.q}</h3>
+                    <p className="text-base font-medium leading-relaxed text-body-color">{item.a}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-8 text-center text-sm text-body-color">
+                More questions?{" "}
+                <Link href="/faq" className="font-bold text-primary hover:underline">
+                  See our full FAQ →
+                </Link>
+              </p>
             </div>
           </div>
         </section>

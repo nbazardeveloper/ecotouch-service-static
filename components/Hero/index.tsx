@@ -1,8 +1,38 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
+const IFRAME_HEIGHT_CLASSES =
+  "w-full h-[clamp(420px,68vh,820px)] md:h-[clamp(420px,58vh,560px)] rounded-xl";
+
 const Hero = () => {
+  // The quote form is a heavy third-party iframe (ServiceWizardApp) and it's
+  // the very first thing rendered above the fold. Loading it immediately
+  // competes for bandwidth with the hero image and fonts, which are more
+  // critical for perceived speed / LCP. Deferring it until the page has
+  // finished its own load (plus a short buffer) keeps the initial paint
+  // fast while still getting the form in front of the visitor within a
+  // second or two — a skeleton placeholder holds the exact same height so
+  // there's no layout shift when it swaps in.
+  const [showForm, setShowForm] = useState(false);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const reveal = () => {
+      timer = setTimeout(() => setShowForm(true), 400);
+    };
+    if (document.readyState === "complete") {
+      reveal();
+    } else {
+      window.addEventListener("load", reveal, { once: true });
+    }
+    return () => {
+      window.removeEventListener("load", reveal);
+      clearTimeout(timer);
+    };
+  }, []);
+
   const offers = [
     { badge: "25%", label: "First Visit" },
     { badge: "25%", label: "Neighbor Deal" },
@@ -22,12 +52,14 @@ const Hero = () => {
           initial={{ scale: 1.1, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.5, ease: "easeOut" }}
-          className="h-full w-full"
+          className="relative h-full w-full"
         >
-          <img
+          <Image
             src="/images/hero/cleaning-bg.webp"
             alt="Exterior cleaning"
-            className="h-full w-full object-cover opacity-50"
+            fill
+            priority
+            className="object-cover opacity-50"
           />
         </motion.div>
       </div>
@@ -93,11 +125,24 @@ const Hero = () => {
 
           {/* RIGHT: Form */}
           <motion.div
-            className="w-full lg:w-[440px] shrink-0 max-w-[530px] mx-auto lg:mx-0"
+            className="relative w-full lg:w-[440px] shrink-0 max-w-[530px] mx-auto lg:mx-0"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45 }}
           >
+            {/* Eye-catching first-visit discount badge — the strongest, no-conditions offer */}
+            <motion.a
+              href="#pricing"
+              className="absolute -top-3 -right-3 sm:-top-5 sm:-right-5 z-20 flex h-16 w-16 sm:h-24 sm:w-24 rotate-6 flex-col items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-yellow-400 to-orange-500 shadow-2xl hover:rotate-0 transition-transform"
+              animate={{ scale: [1, 1.08, 1] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <span className="text-base sm:text-2xl font-extrabold leading-none text-black">25%</span>
+              <span className="mt-0.5 text-center text-[7px] sm:text-[9px] font-bold leading-tight text-black">
+                OFF YOUR<br />FIRST VISIT
+              </span>
+            </motion.a>
+
             <div className="rounded-2xl border border-white/10 bg-[#1E232E] p-3 md:p-4 shadow-2xl overflow-hidden">
               <div className="mb-3 text-center">
                 <span className="inline-block bg-primary text-white text-[10px] font-bold tracking-[0.12em] uppercase px-3 py-1 rounded mb-2">
@@ -109,11 +154,21 @@ const Hero = () => {
                 <p className="text-white/50 text-[11px] mt-0.5">Response within 2 hours</p>
               </div>
 
-              <iframe
-                src="https://app.servicewizardapp.com/embed/form/UF5iNeh9Oiv0N0tdgL1X"
-                className="w-full h-[clamp(420px,68vh,820px)] md:h-[clamp(420px,58vh,560px)] rounded-xl border-0"
-                title="Get Your Free Quote"
-              />
+              {showForm ? (
+                <iframe
+                  src="https://app.servicewizardapp.com/embed/form/UF5iNeh9Oiv0N0tdgL1X"
+                  className={`${IFRAME_HEIGHT_CLASSES} border-0`}
+                  title="Get Your Free Quote"
+                />
+              ) : (
+                <div className={`${IFRAME_HEIGHT_CLASSES} flex flex-col gap-3 bg-white/5 p-4 animate-pulse`}>
+                  <div className="h-9 rounded-lg bg-white/10" />
+                  <div className="h-9 rounded-lg bg-white/10" />
+                  <div className="h-9 rounded-lg bg-white/10" />
+                  <div className="h-24 rounded-lg bg-white/10" />
+                  <div className="mt-auto h-11 rounded-lg bg-primary/30" />
+                </div>
+              )}
             </div>
           </motion.div>
 

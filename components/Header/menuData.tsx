@@ -101,7 +101,7 @@ const menuData: any[] = [
   },
   {
     id: 4,
-    title: "Loyalty Program",
+    title: "Special Offers",
     path: "/#pricing",
     newTab: false,
   },
@@ -116,6 +116,18 @@ const menuData: any[] = [
     id: 9,
     title: "FAQ",
     path: "/faq",
+    newTab: false,
+  },
+  {
+    id: 10,
+    title: "Blog",
+    path: "/blog",
+    newTab: false,
+  },
+  {
+    id: 11,
+    title: "Gallery",
+    path: "/gallery",
     newTab: false,
   },
   // --- Icon items (right side of nav strip) ---

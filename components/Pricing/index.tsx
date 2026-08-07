@@ -13,8 +13,8 @@ const [selectedProgram, setSelectedProgram] = useState("");
     <section id="pricing" className="relative z-10 py-16 md:py-20 lg:py-28 bg-white">
       <div className="container">
         <SectionTitle
-          title="Loyalty Program"
-          paragraph="Exclusive savings for our valued customers. The more you book, the more you save."
+          title="Special Offers & Discounts"
+          paragraph="Real savings, not fine print — up to 50% off. Pick the offer that fits and book in a couple clicks."
           center
         />
 
@@ -29,6 +29,16 @@ const [selectedProgram, setSelectedProgram] = useState("");
               }`}
             >
               {/* Most Popular — удалён */}
+
+              {/* Headline discount — the number is the hook, everything else is context */}
+              <div className="mx-auto mb-5 flex h-20 w-20 flex-col items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/70 text-white shadow-lg">
+                <span className="text-2xl font-extrabold leading-none">{offer.headlineDiscount}</span>
+                {offer.headlineSuffix && (
+                  <span className="text-[10px] font-bold tracking-wide leading-none mt-0.5">
+                    {offer.headlineSuffix}
+                  </span>
+                )}
+              </div>
 
               <div className="mb-8 text-center border-b border-stroke pb-8">
                 <h3 className="mb-2 text-2xl font-bold text-black">

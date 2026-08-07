@@ -52,13 +52,13 @@ export default function SchemaMarkup() {
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Solar Panel Cleaning" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Holiday Lighting" } }
       ]
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "bestRating": "5",
-      "ratingCount": "47"
     }
+    // aggregateRating removed: it was hardcoded (5.0 / 47 reviews) with no
+    // verifiable source (no linked Google/Yelp reviews). Google's structured
+    // data guidelines treat unverifiable self-serving ratings as spam and can
+    // deny rich results or trigger a manual action. Re-add this once real
+    // reviews are pulled in from Google Business Profile / another verifiable
+    // source, with the numbers computed from actual review data.
   };
 
   const faqSchema = {

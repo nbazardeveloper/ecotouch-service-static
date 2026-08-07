@@ -1,0 +1,240 @@
+export type BlogSection = {
+  heading: string;
+  paragraphs: string[];
+};
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  excerpt: string;
+  publishDate: string; // ISO
+  readTime: string;
+  category: string;
+  relatedServiceSlug: string;
+  coverImage: string;
+  keywords: string[];
+  sections: BlogSection[];
+};
+
+const blogData: BlogPost[] = [
+  {
+    slug: "best-way-to-clean-windows-without-streaks",
+    title: "What's the Best Way to Clean Windows Without Streaks?",
+    metaTitle: "Best Way to Clean Windows Without Streaks | EcoTouch Service",
+    metaDescription:
+      "Streak-free windows aren't about the product — they're about method and water. Here's what actually works, and when it's worth calling a pro in Chicago.",
+    excerpt:
+      "Streaks almost never come from a bad cleaner — they come from hard water, the wrong cloth, or cleaning in direct sun. Here's what actually gets glass spotless.",
+    publishDate: "2026-05-12",
+    readTime: "5 min read",
+    category: "Window Cleaning",
+    relatedServiceSlug: "window-cleaning",
+    coverImage: "/images/services/windowcleaning.webp",
+    keywords: [
+      "what is the best way to clean windows",
+      "best product to clean windows",
+      "streak free windows",
+      "best method for washing windows",
+      "window cleaner solution",
+    ],
+    sections: [
+      {
+        heading: "Streaks are a water problem, not a product problem",
+        paragraphs: [
+          "Most people assume streaky windows mean they bought the wrong spray. In practice, the biggest cause is Chicago's hard water. Tap water carries dissolved minerals that dry on the glass as a thin white film — no amount of extra spraying fixes that, because you're just adding more mineral-loaded water to the surface.",
+          "Professional window cleaners get around this with purified or deionized water systems that leave zero mineral residue behind. That's also why a window can look perfectly clean right after washing and then show streaks a few hours later, once the water fully evaporates and the leftover minerals become visible.",
+        ],
+      },
+      {
+        heading: "The method that actually works",
+        paragraphs: [
+          "Work in the shade, not direct sun — sunlight dries the cleaning solution too fast, before you've had a chance to squeegee it off evenly, which is what causes those arc-shaped streaks. Use a squeegee rather than paper towels or newspaper for anything larger than a small pane; a rubber blade pulls water off in one continuous sheet instead of smearing it around.",
+          "Microfiber cloths are the safest way to dry the edges and corners the squeegee can't reach. Avoid ammonia-based glass cleaners on tinted or newer low-E windows — they can degrade the coating over time. A simple mix of warm water with a few drops of dish soap, applied and then squeegeed, outperforms most commercial sprays.",
+        ],
+      },
+      {
+        heading: "When it's worth hiring a professional",
+        paragraphs: [
+          "Second-story windows, storm windows that need to be removed and cleaned separately, and hard water stains that have built up over multiple seasons are where DIY starts to break down. Hard water etching in particular can't be wiped away — it needs a mineral-deposit remover applied correctly, or the glass can end up permanently hazy.",
+          "We clean residential and commercial windows across Chicago and the North Shore suburbs using purified-water systems specifically to avoid the streaking problem at the source, and we offer dedicated hard water stain removal for windows that DIY methods haven't been able to fix.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-to-clean-gutters-two-story-house-safely",
+    title: "How to Clean Gutters on a Two-Story House Safely (Or When to Call a Pro)",
+    metaTitle: "How to Clean Gutters on a Two-Story House Safely | EcoTouch Service",
+    metaDescription:
+      "Cleaning second-story gutters yourself is one of the most common causes of fall-related home injuries. Here's what the job actually requires, and why most homeowners hire it out.",
+    excerpt:
+      "Second-story gutters are one of the top causes of fall injuries around the house. Here's what's actually involved, and where the real risk is.",
+    publishDate: "2026-04-03",
+    readTime: "6 min read",
+    category: "Gutter Cleaning",
+    relatedServiceSlug: "gutter-services",
+    coverImage: "/images/services/guttercleaning.webp",
+    keywords: [
+      "how do you clean gutters on a two story house",
+      "gutter clean out near me",
+      "gutter downspout cleanout",
+      "who cleans gutters near me",
+    ],
+    sections: [
+      {
+        heading: "Why two-story gutters are a different job than single-story",
+        paragraphs: [
+          "A single-story gutter is a 6–8 foot ladder job. A two-story gutter is a 20+ foot extension ladder job, usually set up against a surface you can't always see clearly from the ground, often over landscaping, downspouts, or hardscaping that makes a fall far more dangerous. The math on risk changes completely once you're working two stories up with both hands off the ladder to scoop debris.",
+          "Ladder-related falls are consistently among the most common causes of serious home-maintenance injuries in the fall and spring gutter-cleaning seasons — and gutters are one of the few home tasks where the person doing the work is, by definition, working at height, off-balance, reaching sideways.",
+        ],
+      },
+      {
+        heading: "If you're doing it yourself anyway",
+        paragraphs: [
+          "Use a stabilizer or standoff attachment on the ladder so it doesn't rest directly against the gutter edge, which can bend aluminum gutters or make the ladder unstable on an uneven lip. Never lean or reach — move the ladder instead. Have a second person holding the base at all times; a huge share of ladder accidents happen when no one is spotting.",
+          "Clear debris by hand into a bucket rather than tossing it down, and flush each downspout afterward with a hose to confirm it's actually draining — a gutter can look clear and still have a clogged downspout underneath, which defeats the whole purpose of cleaning it.",
+        ],
+      },
+      {
+        heading: "What a professional gutter cleaning actually includes",
+        paragraphs: [
+          "We fully clear debris from both the gutters and the downspouts, flush the drain lines to confirm proper flow, and do a visual inspection for sagging, separated seams, or early rust — problems that are much cheaper to catch early than after a section fails during a storm. Most Chicago homes need this twice a year: once in late spring after seed pods drop, and once in late fall after leaves come down.",
+          "If your home is surrounded by mature trees, or you've noticed water spilling over the edge during rain, it's worth having someone take a look before it turns into fascia or foundation damage.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-long-does-it-take-to-pressure-wash-a-house-or-deck",
+    title: "How Long Does It Take to Pressure Wash a House or Deck?",
+    metaTitle: "How Long Does It Take to Pressure Wash a House or Deck? | EcoTouch Service",
+    metaDescription:
+      "Pressure washing timelines depend on surface, buildup, and technique. Here's a realistic breakdown for houses, driveways, and decks around Chicago.",
+    excerpt:
+      "A driveway and a full house wash are not the same job. Here's a realistic timeline breakdown, and why rushing a pressure wash usually costs more later.",
+    publishDate: "2026-06-18",
+    readTime: "5 min read",
+    category: "Pressure & Soft Washing",
+    relatedServiceSlug: "pressure-soft-washing",
+    coverImage: "/images/services/pressurewashing.webp",
+    keywords: [
+      "how long does it take to power wash a deck",
+      "how often should you power wash a house",
+      "cost to pressure wash house",
+      "how much does a power wash cost",
+    ],
+    sections: [
+      {
+        heading: "Typical timelines by surface",
+        paragraphs: [
+          "A standard driveway or sidewalk usually takes 30–90 minutes depending on square footage and how much oil, mildew, or built-up grime has to be broken down first. A full house exterior wash (siding, trim, and foundation) typically runs 2–4 hours for an average single-family home, longer if there's two stories or significant algae growth on north-facing walls that get less sun.",
+          "A deck is usually the quickest single surface — 1–2 hours for cleaning — but the full process, including drying time before staining or sealing, stretches the project over 2–3 days, not 2–3 hours. That gap between 'cleaned' and 'ready to seal' is where most DIY timelines go wrong.",
+        ],
+      },
+      {
+        heading: "Why the drying window matters more than the washing itself",
+        paragraphs: [
+          "Wood needs to fully dry — not surface-dry, but dry all the way through the fibers — before stain or sealant is applied, otherwise the coating traps moisture underneath and fails within a season. In Chicago's humidity, that's typically 24–48 hours minimum in warm, dry weather, and can stretch to 72+ hours if it's cloudy or the deck doesn't get direct sun.",
+          "Pressure washing too aggressively can also gouge softer woods like cedar or pine, which then need a light sanding before staining — another step that gets skipped when people are trying to compress the timeline into a single weekend.",
+        ],
+      },
+      {
+        heading: "What determines the final cost",
+        paragraphs: [
+          "Square footage is the baseline, but the real cost driver is condition: a driveway with years of oil staining or a deck with heavy mildew takes meaningfully longer than routine seasonal maintenance, because it requires pre-treatment before the pressure washing itself does any good. Homes that get washed annually are consistently cheaper to maintain than ones that wait 3–4 years between cleanings.",
+          "We handle house washing, driveway and sidewalk cleaning, and deck and fence prep washing across Chicago and the North Shore — happy to give you a straight estimate based on your specific surfaces and condition rather than a generic per-square-foot number.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-long-after-pressure-washing-can-you-stain-a-deck",
+    title: "How Long After Pressure Washing Should You Wait to Stain a Deck?",
+    metaTitle: "How Long After Pressure Washing to Stain a Deck? | EcoTouch Service",
+    metaDescription:
+      "Staining too early after pressure washing is one of the most common reasons deck stain fails within a year. Here's the real drying timeline and what affects it.",
+    excerpt:
+      "Staining before the wood is fully dry is the #1 reason deck stain peels within a year. Here's the real timeline — and how to tell when your deck is actually ready.",
+    publishDate: "2026-07-02",
+    readTime: "4 min read",
+    category: "Deck & Fence Maintenance",
+    relatedServiceSlug: "deck-fence-maintenance",
+    coverImage: "/images/services/deckstaining.webp",
+    keywords: [
+      "how long after pressure washing a deck can you seal it",
+      "deck staining cost calculator",
+      "best deck cleaner",
+      "restore a deck stain near me",
+    ],
+    sections: [
+      {
+        heading: "The short answer: 24–72 hours, weather dependent",
+        paragraphs: [
+          "In warm, sunny, low-humidity conditions, a deck can be dry enough to stain in about 24 hours. In typical Chicago spring or fall conditions — cooler, more humid, less direct sun — plan on 48–72 hours. If it rains during that window, the clock effectively restarts, because the wood needs to fully release the moisture it absorbed both from the wash and the rain.",
+          "This is the single most skipped step in DIY deck projects, and it's also the most common reason stain peels, bubbles, or looks blotchy within the first year — trapped moisture underneath the coating has nowhere to go, so it pushes the stain back off the surface as it evaporates.",
+        ],
+      },
+      {
+        heading: "How to actually tell if the wood is ready",
+        paragraphs: [
+          "Sprinkle a few drops of water on the deck boards. If the water beads up and sits on the surface, the wood is still too wet (or still has old sealant on it) — wait longer. If the water soaks in within a few seconds, the wood is dry and porous enough to accept new stain properly.",
+          "Boards in shaded areas, near the house foundation, or between deck boards where airflow is limited will always dry slower than open, sun-exposed sections — check multiple spots, not just one, before starting.",
+        ],
+      },
+      {
+        heading: "What a proper deck refresh includes",
+        paragraphs: [
+          "Washing is only the first step. A full refresh includes cleaning, appropriate dry time, light sanding on any raised grain or rough spots, and then a stain or sealant matched to the wood type and sun exposure. Skipping any one of those steps is why so many DIY deck projects need to be redone within 12–18 months instead of lasting the 2–3 years a properly done job should hold up.",
+          "We handle the full cycle — pressure washing, dry-time management, and staining or sealing — for decks and fences across the Chicago area, so the timing isn't left to guesswork.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "do-solar-panels-need-professional-cleaning",
+    title: "Do Solar Panels Really Need Professional Cleaning?",
+    metaTitle: "Do Solar Panels Need Professional Cleaning? | EcoTouch Service",
+    metaDescription:
+      "Dust and pollen can cut solar panel output by up to 30%. Here's what actually causes the loss, and why DIY cleaning risks voiding your panel warranty.",
+    excerpt:
+      "A dusty panel can lose up to 30% of its output — and rinsing it with a garden hose from the ground barely touches the problem. Here's what actually helps.",
+    publishDate: "2026-03-20",
+    readTime: "4 min read",
+    category: "Solar Panel Cleaning",
+    relatedServiceSlug: "solar-panel-cleaning",
+    coverImage: "/images/services/solarpanelcleaning.webp",
+    keywords: [
+      "what do you use to clean a solar panel",
+      "cleaning solar panels business",
+      "solar panel cleaning near me",
+      "clean the solar power panel",
+    ],
+    sections: [
+      {
+        heading: "Yes — and the efficiency loss is bigger than most people expect",
+        paragraphs: [
+          "Dust, pollen, bird droppings, and general airborne grime build up on solar panels the same way they build up on a car windshield — gradually enough that you don't notice it day to day, but the cumulative effect on output is significant. Depending on buildup and local conditions, dirty panels can lose anywhere from a few percent up to around 30% of their potential output, especially after a high-pollen spring or a dry stretch with no rain to naturally rinse the surface.",
+          "Panels are also tilted at a fixed angle, so rain doesn't clean them evenly the way it would a flat surface — grime tends to collect more heavily along the lower edge, where water runoff deposits sediment as it drains off.",
+        ],
+      },
+      {
+        heading: "Why a garden hose from the ground isn't enough",
+        paragraphs: [
+          "Spraying panels from the ground with a regular hose mostly just moves dust around rather than actually lifting it off, and it does nothing for the mineral deposits that form as water dries on the glass in the sun — the same hard-water film problem that affects windows. It also doesn't reach panels on a steep or high roof section safely, which is most of them.",
+          "Using the wrong equipment is also a real risk: high-pressure washers can crack panel glass or damage the seals around the frame, which isn't just costly to fix — it can void the manufacturer's warranty entirely.",
+        ],
+      },
+      {
+        heading: "What a proper cleaning does differently",
+        paragraphs: [
+          "Professional solar panel cleaning uses a soft-bristle, non-abrasive method with purified water — the same deionized-water principle used in professional window cleaning — so panels dry completely clear with no mineral spotting left behind to block sunlight. No pressure washers, no harsh chemicals, and no risk to the panel seals or warranty.",
+          "For most homes, cleaning once or twice a year — typically after high-pollen season and again before winter — is enough to keep output close to the panel's rated capacity. We offer solar panel cleaning across Chicago and the North Shore suburbs as part of our exterior cleaning services.",
+        ],
+      },
+    ],
+  },
+];
+
+export default blogData;

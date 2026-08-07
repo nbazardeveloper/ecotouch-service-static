@@ -24,6 +24,7 @@ const Header = () => {
 
   return (
     <div
+      id="site-header"
       className={`left-0 top-0 z-[9999] w-full transition-all duration-300 ${
         sticky ? "fixed shadow-lg" : "absolute"
       }`}
