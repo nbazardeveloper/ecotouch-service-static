@@ -40,6 +40,26 @@ html {
     @apply mx-auto px-4 w-full;
   }
 
+  /* Micro-interaction ("pulse"/"breathing" CTA) — a soft repeating glow
+     that reads as "click me" without being an obnoxious bounce. Used on
+     primary CTA buttons across the site. This class was already applied
+     to several buttons (Header, ServicesCTA, sticky CTA) but had no CSS
+     backing it — this is what actually makes it do something. Hover
+     pauses the pulse and gives a definite little "press me" scale-up. */
+  @keyframes btn-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 103, 79, 0.45); }
+    50% { box-shadow: 0 0 0 9px rgba(0, 103, 79, 0); }
+  }
+
+  .btn-animate {
+    animation: btn-pulse 2.2s ease-out infinite;
+  }
+
+  .btn-animate:hover {
+    animation-play-state: paused;
+    transform: scale(1.05);
+  }
+
   /* Decorative SVG <mask> elements (signin/signup/error hero backgrounds)
      use mask-type: alpha — not a Tailwind utility, so it lives here instead
      of as a repeated inline style. */

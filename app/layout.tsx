@@ -7,7 +7,6 @@ import { Providers } from "./providers";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ContactModal from "@/components/ContactModal/ContactModal";
-import CookieConsent from "@/components/CookieConsent";
 import HashScrollHandler from "@/components/Common/HashScrollHandler";
 
 import SchemaMarkup from "@/components/SchemaMarkup";
@@ -68,21 +67,25 @@ export default function RootLayout({
       </head>
       <body className={`bg-[#FCFCFC] ${jakarta.variable} ${cormorant.variable} font-sans`}>
         {/* ── Consent Mode defaults ────────────────────────────────
-            Must run before gtag.js loads and before any 'config' call.
-            Everything starts denied; CookieConsent (rendered below)
-            reads the visitor's saved choice and calls gtag('consent',
-            'update', ...) accordingly — either from a stored decision
-            or once they click Accept/Decline on the banner. */}
+            Cookie banner removed on request. Since visitors are no
+            longer asked, defaults are set to 'granted' so Google Ads /
+            Analytics tracking (gclid capture, conversions, remarketing)
+            keeps working fully instead of silently degrading to
+            Google's "modeled" (denied) measurement forever.
+            NOTE: this assumes US-only traffic under CCPA, which — unlike
+            GDPR — doesn't require an opt-in banner before setting
+            analytics/ad cookies. If you ever run EU traffic or want to
+            be safe either way, put the banner back and revert this to
+            'denied' + wait_for_update. */}
         <Script id="consent-default" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('consent', 'default', {
-              'ad_storage': 'denied',
-              'ad_user_data': 'denied',
-              'ad_personalization': 'denied',
-              'analytics_storage': 'denied',
-              'wait_for_update': 500
+              'ad_storage': 'granted',
+              'ad_user_data': 'granted',
+              'ad_personalization': 'granted',
+              'analytics_storage': 'granted'
             });
           `}
         </Script>
@@ -129,7 +132,6 @@ export default function RootLayout({
           {children}
           <Footer />
           <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-          <CookieConsent />
         </Providers>
       </body>
     </html>

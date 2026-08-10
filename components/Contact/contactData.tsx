@@ -7,6 +7,14 @@ import type { JSX } from "react";
 export const DIRECTIONS_URL =
   "https://www.google.com/maps/dir//1202+Williamsbury+Dr,+Crystal+Lake,+IL+60012/@42.2675872,-88.2780665,17z/data=!4m17!1m8!3m7!1s0x880f73a8aba97cdd:0x5e8d1e3788ed95af!2s1202+Williamsbury+Dr,+Crystal+Lake,+IL+60012!3b1!8m2!3d42.2675872!4d-88.2754916!16s%2Fg%2F11t4x79ck1!4m7!1m0!1m5!1m1!1s0x880f73a8aba97cdd:0x5e8d1e3788ed95af!2m2!1d-88.2754916!2d42.2675872?authuser=0&entry=ttu";
 
+// Public link to the EcoTouch Service Google Maps listing (business
+// profile — reviews, photos, hours). Used for "Find us on Google" /
+// "See our reviews" links across the site. Unlike a personal Google Ads
+// dashboard URL, this one is public and safe to link from the site —
+// anyone can open it, logged in or not.
+export const GOOGLE_BUSINESS_URL =
+  "https://www.google.com/maps/place/EcoTouch+Service/@42.2675911,-88.2780719,956m/data=!3m1!1e3!4m8!3m7!1s0x281ee8faf8855dfd:0x39336087ea18d7a9!8m2!3d42.2675872!4d-88.2754916!9m1!1b1!16s%2Fg%2F11z2v_g2pk";
+
 export type ContactItem = {
   icon: JSX.Element;
   label: string;

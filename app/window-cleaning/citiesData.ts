@@ -1,0 +1,93 @@
+// Pilot batch of dedicated city landing pages for window cleaning —
+// modeled on the programmatic local-page approach competitors use (one
+// page per city instead of a single shared "service area" list), but kept
+// small on purpose: 7 towns close to the Crystal Lake home base, each with
+// a genuinely distinct blurb instead of a template with the name swapped.
+// Expand this list only once these pages are actually indexed/ranking —
+// see LANDING-PAGE-PLAN.md for the reasoning on doorway-page risk.
+
+export type CityPage = {
+  slug: string;
+  name: string;
+  county: string;
+  driveTimeFromHQ: string;
+  blurb: string;
+  landmark: string;
+};
+
+export const citiesData: CityPage[] = [
+  {
+    slug: "crystal-lake",
+    name: "Crystal Lake",
+    county: "McHenry County",
+    driveTimeFromHQ: "Home base",
+    blurb:
+      "Crystal Lake is home base for EcoTouch — most of our crew's day starts and ends here. From the lakefront homes near Main Beach to the neighborhoods off Route 14, we know which houses get hard water spotting off the lake and which ones just need a seasonal refresh.",
+    landmark: "Crystal Lake & Main Beach",
+  },
+  {
+    slug: "mchenry",
+    name: "McHenry",
+    county: "McHenry County",
+    driveTimeFromHQ: "~15 min from our Crystal Lake base",
+    blurb:
+      "McHenry's riverside homes along the Fox River see a lot of pollen and boat-traffic dust in the warmer months, and mineral buildup near the dam area. We adjust our approach for river-adjacent properties versus the subdivisions further from the water.",
+    landmark: "Fox River & McHenry Dam",
+  },
+  {
+    slug: "algonquin",
+    name: "Algonquin",
+    county: "McHenry / Kane County",
+    driveTimeFromHQ: "~15 min from our Crystal Lake base",
+    blurb:
+      "Algonquin's mix of older homes near the historic downtown and newer construction along the Fox River bluffs means window sizes and access vary a lot block to block — something our estimators account for when quoting.",
+    landmark: "Historic Downtown Algonquin",
+  },
+  {
+    slug: "cary",
+    name: "Cary",
+    county: "McHenry County",
+    driveTimeFromHQ: "~10 min from our Crystal Lake base",
+    blurb:
+      "Cary is one of our most-serviced towns simply because it's next door — quiet, tree-lined streets close to the Fox River, with a lot of two-story homes where interior second-floor windows are the main reason people call us instead of doing it themselves.",
+    landmark: "Fox River Grove border",
+  },
+  {
+    slug: "woodstock",
+    name: "Woodstock",
+    county: "McHenry County",
+    driveTimeFromHQ: "~15 min from our Crystal Lake base",
+    blurb:
+      "Woodstock's historic square — yes, the Groundhog Day movie square — is surrounded by older homes with original wood-frame windows that need a gentler touch than newer vinyl frames. We're familiar with both.",
+    landmark: "Historic Woodstock Square",
+  },
+  {
+    slug: "lake-in-the-hills",
+    name: "Lake in the Hills",
+    county: "McHenry County",
+    driveTimeFromHQ: "~15 min from our Crystal Lake base",
+    blurb:
+      "Lake in the Hills homes around Woods Creek Lake tend to have larger picture windows facing the water — great views, but they show streaks fast. It's one of the services we get asked about most in this town.",
+    landmark: "Woods Creek Lake",
+  },
+  {
+    slug: "huntley",
+    name: "Huntley",
+    county: "McHenry / Kane County",
+    driveTimeFromHQ: "~20 min from our Crystal Lake base",
+    blurb:
+      "Huntley has grown fast over the last decade — a lot of newer-construction homes in subdivisions near the outlet mall, plus the Sun City retirement community, where clients often ask for exterior-only service.",
+    landmark: "Chicago Premium Outlets area",
+  },
+  {
+    slug: "barrington",
+    name: "Barrington",
+    county: "Cook / Lake County",
+    driveTimeFromHQ: "~20 min from our Crystal Lake base",
+    blurb:
+      "Barrington's larger estate-style properties usually mean more glass per house — bay windows, sunrooms, larger panes — so quotes here tend to be scoped a bit differently than a standard subdivision home.",
+    landmark: "Barrington Hills estates",
+  },
+];
+
+export default citiesData;

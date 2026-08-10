@@ -3,20 +3,40 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { openContactModal } from "@/lib/contactModal";
 import { trackPhoneClick } from "@/lib/gtagEvents";
 import menuData from "./menuData";
+
+// Rotating promos for the top info bar — pulled from the real offers in
+// components/Pricing/pricingData.ts, condensed to one punchy line each.
+const TOP_BAR_PROMOS = [
+  "🎉 25% OFF Your First Service — New Customers Only",
+  "👥 Book With a Neighbor — Save Up to 25%",
+  "🏡 Home Care Club — Up to 20% OFF Every Visit",
+  "🪟 Book House Washing — Get 50% OFF Window Cleaning",
+];
+
+const PROMO_ROTATE_MS = 3800;
 
 const Header = () => {
   const [navbarOpen, setNavbarOpen] = useState(false);
   const [sticky, setSticky] = useState(false);
   const [openIndex, setOpenIndex] = useState(-1);
+  const [promoIndex, setPromoIndex] = useState(0);
   const usePathName = usePathname();
 
   useEffect(() => {
     const handleSticky = () => setSticky(window.scrollY >= 40);
     window.addEventListener("scroll", handleSticky);
     return () => window.removeEventListener("scroll", handleSticky);
+  }, []);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setPromoIndex((i) => (i + 1) % TOP_BAR_PROMOS.length);
+    }, PROMO_ROTATE_MS);
+    return () => clearInterval(id);
   }, []);
 
   const mainItems = menuData.filter((item) => !item.isIcon);
@@ -32,9 +52,20 @@ const Header = () => {
     {/* ── ROW 1: TOP INFO BAR ── */}
       <div className="bg-primary py-2 text-white text-[13px]">
         <div className="container flex justify-center md:justify-between items-center">
-          <span className="font-semibold tracking-wide text-center md:text-left">
-            Eco Friendly exterior care for Surrounding Chicago and all Suburbs area
-          </span>
+          <div className="relative h-[18px] w-full max-w-[420px] overflow-hidden md:w-auto">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={promoIndex}
+                initial={{ y: 14, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -14, opacity: 0 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                className="absolute inset-x-0 block font-semibold tracking-wide text-center md:text-left"
+              >
+                {TOP_BAR_PROMOS[promoIndex]}
+              </motion.span>
+            </AnimatePresence>
+          </div>
           <div className="hidden md:flex gap-6 items-center">
             <span>🕒 Mon – Sat: 8:00 AM – 7:00 PM</span>
             <div className="flex items-center gap-3 border-l border-white/30 pl-6">
