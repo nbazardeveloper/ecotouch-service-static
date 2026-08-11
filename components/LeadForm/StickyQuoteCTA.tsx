@@ -4,13 +4,20 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { trackPhoneClick } from "@/lib/gtagEvents";
 
+export type StickyQuoteCTAProps = {
+  /** Bold headline shown on desktop, e.g. "25% OFF your first gutter cleaning". */
+  headline?: string;
+};
+
 /**
- * Floating bottom CTA bar for the window-cleaning landing page. Shows once
- * the visitor has scrolled past the hero, hides again once the quote form
- * itself scrolls into view (no point stacking a CTA on top of the form
- * it's supposed to point at).
+ * Floating bottom CTA bar for service landing pages. Shows once the visitor
+ * has scrolled past the hero, hides again once the quote form itself scrolls
+ * into view (no point stacking a CTA on top of the form it's supposed to
+ * point at).
  */
-export default function StickyQuoteCTA() {
+export default function StickyQuoteCTA({
+  headline = "25% OFF your first service",
+}: StickyQuoteCTAProps) {
   const [pastHero, setPastHero] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
 
@@ -46,7 +53,7 @@ export default function StickyQuoteCTA() {
         >
           <div className="container flex items-center justify-between gap-3">
             <div className="hidden sm:block">
-              <p className="text-sm font-bold text-white leading-tight">25% OFF your first window cleaning</p>
+              <p className="text-sm font-bold text-white leading-tight">{headline}</p>
               <p className="text-xs text-white/50">Free quote — we respond within 2 hours</p>
             </div>
             <div className="flex w-full items-center gap-3 sm:w-auto">

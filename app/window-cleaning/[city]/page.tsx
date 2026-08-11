@@ -9,7 +9,7 @@ import testimonialsData from "@/components/Testimonials/testimonialsData";
 import GoogleReviewsBadge from "@/components/Common/GoogleReviewsBadge";
 import faqData from "@/app/faq/faqData";
 import citiesData from "../citiesData";
-import WindowCleaningLeadForm from "@/components/LeadForm/WindowCleaningLeadForm";
+import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
 import StickyQuoteCTA from "@/components/LeadForm/StickyQuoteCTA";
 
 const service = servicesData.find((s) => s.slug === "window-cleaning")!;
@@ -331,13 +331,17 @@ export default async function CityWindowCleaningPage({
             </div>
 
             <div className="rounded-2xl bg-white/5 border border-white/10 p-6 md:p-8">
-              <WindowCleaningLeadForm />
+              <QuoteLeadForm
+                service="Window Cleaning"
+                source={`window-cleaning-${cityData.slug}-landing`}
+                thankYouPath="/window-cleaning-chicago/thank-you"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      <StickyQuoteCTA />
+      <StickyQuoteCTA headline="25% OFF your first window cleaning" />
     </>
   );
 }

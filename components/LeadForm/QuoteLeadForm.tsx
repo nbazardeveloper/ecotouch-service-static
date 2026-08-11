@@ -30,7 +30,23 @@ function readStoredGclid(): string | null {
   }
 }
 
-export default function WindowCleaningLeadForm() {
+export type QuoteLeadFormProps = {
+  /** Human-readable service name sent in the lead payload and GA4 event, e.g. "Gutter Cleaning". */
+  service: string;
+  /** Short tag identifying which landing page the lead came from, e.g. "gutter-cleaning-chicago-landing". */
+  source: string;
+  /** Path to redirect to after a successful submit, e.g. "/gutter-cleaning-chicago/thank-you". */
+  thankYouPath: string;
+  /** Phone number shown in the fallback error message. Defaults to the main line. */
+  phoneDisplay?: string;
+};
+
+export default function QuoteLeadForm({
+  service,
+  source,
+  thankYouPath,
+  phoneDisplay = "(224) 446-4506",
+}: QuoteLeadFormProps) {
   const router = useRouter();
   const [form, setForm] = useState<FormState>(initialState);
   const [gclid, setGclid] = useState<string | null>(null);
@@ -59,8 +75,8 @@ export default function WindowCleaningLeadForm() {
 
     const payload = {
       ...form,
-      service: "Window Cleaning",
-      source: "window-cleaning-chicago-landing",
+      service,
+      source,
       gclid,
       pageUrl: typeof window !== "undefined" ? window.location.href : "",
       submittedAt: new Date().toISOString(),
@@ -75,12 +91,12 @@ export default function WindowCleaningLeadForm() {
 
       if (!res.ok) throw new Error("Request failed");
 
-      trackFormSubmit("Window Cleaning");
-      router.push("/window-cleaning-chicago/thank-you");
+      trackFormSubmit(service);
+      router.push(thankYouPath);
     } catch {
       setStatus("error");
       setError(
-        "Something went wrong sending your request. Please call us at (224) 446-4506 instead."
+        `Something went wrong sending your request. Please call us at ${phoneDisplay} instead.`
       );
     }
   }

@@ -204,6 +204,19 @@ const Footer = () => {
              <Link href="/terms-of-use" className="hover:text-primary transition-colors">Terms of Use</Link>
           </div>
         </div>
+
+        {/* Разработчик сайта */}
+        <p className="mt-4 text-center md:text-left text-xs text-white/25">
+          Site by{" "}
+          <a
+            href="https://nousframe.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-primary transition-colors"
+          >
+            nousframe.com
+          </a>
+        </p>
       </div>
     </footer>
   );
