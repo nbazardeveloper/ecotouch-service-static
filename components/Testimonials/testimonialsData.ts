@@ -1,51 +1,39 @@
 import { Testimonial } from "@/types/testimonial";
 
+// Real reviews pulled from EcoTouch Service's Google Business listing
+// (Google Maps). "designation" uses "Google Review" instead of a city,
+// since Google doesn't expose a reviewer's hometown — inventing one would
+// be dishonest given the site's "no surprises" positioning.
 const testimonialsData: Testimonial[] = [
   {
     id: 1,
-    name: "Sarah Montgomery",
-    designation: "Wilmette",
-    content: "Absolutely thrilled with the window cleaning! The team was professional, on time, and my windows haven't been this clear in years. Love the eco-friendly approach.",
+    name: "Kayla F.",
+    designation: "Google Review · Local Guide",
+    content: "They cleaned out our gutters & solar panels on our roof. The crew was professional, showed up on time, and left everything spotless when they were done. I would highly recommend them!!!",
     image: "",
     star: 5,
   },
   {
     id: 2,
-    name: "David Lawson",
-    designation: "Evanston",
-    content: "We used EcoTouch for a full soft-wash of our siding. The results are night and day. They were careful with our landscaping and the communication was top-notch.",
+    name: "Tatiana Penner",
+    designation: "Google Review",
+    content: "We had a great experience with EcoTouch! Mike and Ivan did an amazing job power washing our house and cleaning the windows. They were on time, professional, friendly, and paid attention to every detail. Our home looks so clean, and we're very happy with the results. Highly recommend the EcoTouch team!",
     image: "",
     star: 5,
   },
   {
     id: 3,
-    name: "Jennifer K.",
-    designation: "Winnetka",
-    content: "The best exterior cleaning service in the North Shore. Transparent pricing and no surprises. It's rare to find a team this dedicated to quality.",
+    name: "Nazgul Bazarbaeva",
+    designation: "Google Review",
+    content: "Needed my driveway done before a party and they squeezed me in. Showed up on time, did a great driveway cleaning, and the patio looks awesome too. Professional team, fair price, and zero issues. It's crazy how much a professional pressure washing makes a house pop. Highly recommend.",
     image: "",
     star: 5,
   },
   {
     id: 4,
-    name: "Robert Glass",
-    designation: "Glencoe",
-    content: "Professional gutter cleaning that actually lasts. They showed me before and after photos and left the area around the house spotless. Very impressed!",
-    image: "",
-    star: 5,
-  },
-  {
-    id: 5,
-    name: "Michael Chen",
-    designation: "Highland Park",
-    content: "The soft-wash technique they use is brilliant. It removed all the mold from my North-facing wall without damaging the paint. Safe for my kids and pets too.",
-    image: "",
-    star: 5,
-  },
-  {
-    id: 6,
-    name: "Emily R.",
-    designation: "Lake Forest",
-    content: "Stellar service from start to finish. Requesting a quote was easy, and the crew was incredibly polite. My deck looks brand new again!",
+    name: "Marcela Daniel",
+    designation: "Google Review",
+    content: "I had Eco Touch soft wash my house, and I couldn't be happier with the results! They removed all the dirt, algae, and stains without damaging the siding. The team was professional, punctual, and paid attention to every detail.",
     image: "",
     star: 5,
   },

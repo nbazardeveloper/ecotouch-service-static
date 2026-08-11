@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Script from "next/script";
-import { Plus_Jakarta_Sans, Cormorant } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Providers } from "./providers";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -17,9 +18,16 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
 });
 
-const cormorant = Cormorant({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Self-hosted instead of next/font/google: the Google Fonts CDN URLs that
+// next/font/google had pinned for Cormorant went stale (404 at build time —
+// Google rotated the file hashes), which broke every Railway build with
+// "Module not found" once the build cache was empty. Self-hosting removes
+// the network dependency at build time entirely. File is the variable-font
+// woff2 that Google's own CSS API currently serves for weights 400–700,
+// latin subset (matches what the site actually uses).
+const cormorant = localFont({
+  src: "../public/fonts/cormorant/cormorant-variable.woff2",
+  weight: "400 700",
   variable: "--font-austin",
   display: "swap",
 });
