@@ -31,3 +31,10 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# local push-debugging artifacts (not part of the project)
+push.bundle
+push-small.bundle
+push-small.bundle.part-*
+push_debug.log
+tiny-test.txt
