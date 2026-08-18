@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
           {/* Section */}
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">1</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">1</span>
               Information We Collect
             </h2>
             <p className="text-base leading-relaxed text-body-color mb-3">
@@ -53,7 +53,7 @@ export default function PrivacyPolicy() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">2</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">2</span>
               How We Use Your Information
             </h2>
             <p className="text-base leading-relaxed text-body-color mb-3">
@@ -81,7 +81,7 @@ export default function PrivacyPolicy() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">3</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">3</span>
               SMS & Text Messaging
             </h2>
             <p className="text-base leading-relaxed text-body-color">
@@ -98,7 +98,7 @@ export default function PrivacyPolicy() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">4</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">4</span>
               Cookies
             </h2>
             <p className="text-base leading-relaxed text-body-color">
@@ -110,7 +110,7 @@ export default function PrivacyPolicy() {
 
 <div>
   <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">5</span>
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">5</span>
     Data Storage
   </h2>
   <p className="text-base leading-relaxed text-body-color">
@@ -128,7 +128,7 @@ export default function PrivacyPolicy() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">6</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">6</span>
               Data Retention
             </h2>
             <p className="text-base leading-relaxed text-body-color">
@@ -141,7 +141,7 @@ export default function PrivacyPolicy() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">7</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">7</span>
               Your Rights
             </h2>
             <p className="text-base leading-relaxed text-body-color">
@@ -153,7 +153,7 @@ export default function PrivacyPolicy() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">8</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">8</span>
               Changes to This Policy
             </h2>
             <p className="text-base leading-relaxed text-body-color">

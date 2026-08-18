@@ -75,8 +75,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         {heroImageOk && (
           <div className="absolute inset-0">
-            <Image src={service.heroImage} alt={service.title} fill className="object-cover opacity-20" priority />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#1E232E]/95 via-[#1E232E]/80 to-[#1E232E]/60" />
+            <Image src={service.heroImage} alt={service.title} fill className="object-cover" priority />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#1E232E] from-10% via-[#1E232E]/70 via-45% to-transparent" />
           </div>
         )}
 
@@ -99,11 +99,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p className="mb-4 text-lg text-white/65 leading-relaxed max-w-[540px]">
               {service.shortDescription}
             </p>
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-2">
-              <span className="text-base">📍</span>
-              <span className="text-sm font-bold text-white">
-                Serving Chicago & {locations.length}+ North Shore/NW Suburbs
-              </span>
+            <div className="mb-8 flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-2">
+                <span className="text-base">📍</span>
+                <span className="text-sm font-bold text-white">
+                  Serving Chicago & {locations.length}+ Suburbs
+                </span>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-2">
+                <span className="text-base">🏆</span>
+                <span className="text-sm font-bold text-white">
+                  8+ Years, 5,000+ Jobs Done
+                </span>
+              </div>
             </div>
             <div className="flex flex-wrap items-center gap-4">
               {service.startingPrice && (
@@ -235,6 +243,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <h3 className="mb-6 text-xl font-bold">Why Choose EcoTouch?</h3>
                 <div className="space-y-5">
                   {[
+                    { icon: "🏆", title: "8+ Years, 5,000+ Jobs Done", text: "A track record you can verify, across Chicago and the surrounding suburbs." },
                     { icon: "🛡️", title: "2-Week Guarantee", text: "Not satisfied? We come back and fix it free." },
                     { icon: "🌿", title: "Eco-Friendly", text: "Biodegradable solutions safe for your family and pets." },
                     { icon: "⭐", title: "5-Star Rated", text: "five-star reviews from homeowners." },

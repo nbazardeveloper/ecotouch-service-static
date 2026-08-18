@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import GoogleReviewsBadge from "@/components/Common/GoogleReviewsBadge";
 
 const IFRAME_HEIGHT_CLASSES =
   "w-full h-[clamp(420px,68vh,820px)] md:h-[clamp(420px,58vh,560px)] rounded-xl";
@@ -32,13 +33,6 @@ const Hero = () => {
       clearTimeout(timer);
     };
   }, []);
-
-  const offers = [
-    { badge: "25%", label: "First Visit" },
-    { badge: "25%", label: "Neighbor Deal" },
-    { badge: "20%", label: "Home Care Club" },
-    { badge: "50%", label: "Window Combo" },
-  ];
 
   return (
     <section
@@ -81,46 +75,29 @@ const Hero = () => {
               </span>
             </div>
 
-            <div className="flex items-center gap-4 justify-center lg:justify-start mb-4 flex-wrap">
-              {["✓ Licensed & Insured", "★ 5-Star Rated", "🌿 Eco-Friendly"].map((t, i) => (
-                <span key={i} className="text-[11px] text-white/70 font-medium tracking-wide">{t}</span>
-              ))}
-            </div>
-
             <h1 className="mb-4 text-3xl sm:text-5xl lg:text-[52px] leading-[1.05] drop-shadow-md">
-              Eco-Friendly<br />
-              Exterior Care<br />
-              <span className="text-emerald-400">Chicago</span><br />
-              &amp; Surrounding Suburbs
+              Window, Gutter &amp; Exterior<br />
+              Cleaning That Makes<br />
+              <span className="text-emerald-400">Your Home Shine</span>
             </h1>
 
-            <p className="mb-5 max-w-[460px] mx-auto lg:mx-0 text-[14px] text-white leading-relaxed">
-              Where quality becomes visible. Professional cleaning services
-              that protect your home and the environment.
+            <p className="mb-5 max-w-[460px] lg:max-w-[520px] mx-auto lg:mx-0 text-[14px] lg:text-lg text-white leading-relaxed">
+              Eco-friendly, streak-free results from a team Chicago homeowners
+              have trusted for 8+ years and 5,000+ completed jobs.
             </p>
 
-            <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
-              {offers.map((offer, i) => (
-                <a
-                  key={i}
-                  href="#pricing"
-                  className="flex items-center gap-2 rounded-full bg-black/40 border border-white/15 hover:border-primary/60 hover:bg-primary/10 px-3 py-1.5 transition-all group"
-                >
-                  <span className="rounded-full bg-primary text-white text-[10px] font-bold px-2 py-0.5 leading-none group-hover:bg-yellow-400 group-hover:text-black transition-colors">
-                    {offer.badge}
-                  </span>
-                  <span className="text-[11px] text-white/65 font-medium group-hover:text-white transition-colors">
-                    {offer.label}
-                  </span>
-                </a>
-              ))}
-              <a
-                href="#pricing"
-                className="flex items-center px-3 py-1.5 text-[11px] text-white hover:text-primary underline underline-offset-2 transition-colors"
-              >
-                All offers →
-              </a>
+            {/* Real, computed Google rating — same badge used on every
+                landing page, so it reads as consistent social proof. */}
+            <div className="mb-6 flex justify-center lg:justify-start">
+              <GoogleReviewsBadge />
             </div>
+
+            <a
+              href="#pricing"
+              className="btn-animate inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-[15px] font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30"
+            >
+              Get My Free Quote — 25% Off First Service →
+            </a>
           </motion.div>
 
           {/* RIGHT: Form */}

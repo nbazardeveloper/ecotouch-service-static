@@ -37,7 +37,7 @@ const servicesData: Service[] = [
     fullDescription: "When it comes to your home or business, clean windows make a huge difference. At our company, we focus on quality, reliability, and professional service.\n\nWe use professional equipment and safe cleaning methods to leave your windows spotless, streak-free, and shining. Our team pays attention to every detail and treats your property with care.\n\nClean windows improve the appearance of your property, bring more natural light inside, and help maintain the value of your home or business.",
     metaTitle: "Professional Window Cleaning Services | Chicago North Shore | EcoTouch",
     metaDescription: "Expert window cleaning services in Chicago and surrounding suburbs. Residential & commercial. Streak-free results guaranteed. Get a free quote today.",
-    heroImage: "/images/services/windowcleaning.webp",
+    heroImage: "/images/hero/landing-windows.webp",
     icon: "/images/services/window-cleaning/icon.svg",
     startingPrice: "$149", // ESTIMATE — verify against real pricing before launch
   
@@ -77,7 +77,7 @@ const servicesData: Service[] = [
     fullDescription: "Your gutters play a critical role in protecting your home from water damage. When gutters become clogged with leaves, dirt, and debris, water can overflow and cause serious problems for your roof, siding, foundation, and landscaping.\n\nOur professional gutter cleaning service ensures your gutters and downspouts are completely clear and working properly.\n\nRegular gutter cleaning is one of the easiest and most affordable ways to protect your property. Our team provides thorough, safe, and reliable gutter cleaning so your home stays protected year-round.",
     metaTitle: "Gutter Cleaning & Repair Services | Chicago North Shore | EcoTouch",
     metaDescription: "Professional gutter cleaning, repair, and installation in Chicago and surrounding suburbs. Protect your home from water damage. Free estimates.",
-    heroImage: "/images/services/guttercleaning.webp",
+    heroImage: "/images/hero/GutterCleaning.webp",
     icon: "/images/services/gutter-services/icon.svg",
     startingPrice: "$129", // ESTIMATE — verify against real pricing before launch
    
@@ -112,7 +112,7 @@ const servicesData: Service[] = [
     fullDescription: "We focus on efficiency, quality, and professional results. Our goal is to restore the clean and fresh appearance of your property quickly and safely.\n\nOur team uses professional pressure washing and soft washing equipment to remove dirt, algae, mold, mildew, and stains from exterior surfaces.\n\nAfter professional pressure washing, your property will look significantly cleaner and newer. Professional exterior cleaning helps protect your property and keeps it looking fresh for a long time.",
     metaTitle: "Pressure Washing & Soft Washing Services | Chicago | EcoTouch",
     metaDescription: "Professional pressure washing and soft washing in Chicago suburbs. Driveways, siding, roofs, decks. Eco-friendly solutions. Free estimates.",
-    heroImage: "/images/services/pressurewashing.webp",
+    heroImage: "/images/hero/PressureSoftWashing.webp",
     icon: "/images/services/pressure-soft-washing/icon.svg",
     startingPrice: "$199", // ESTIMATE — verify against real pricing before launch
    
@@ -147,7 +147,7 @@ const servicesData: Service[] = [
     fullDescription: "Your deck and fence are some of the first things people notice about your home. Over time, sun, rain, snow, and moisture can cause wood to fade, crack, rot, and lose its strength. Without proper maintenance, small problems quickly turn into expensive repairs.\n\nOur professional deck and fence services restore the beauty of your outdoor space while protecting your wood from long-term damage. We use proven methods, professional equipment, and high-quality products to deliver long-lasting results.\n\nYour deck and fence deserve professional care. Let us help you keep them strong, beautiful, and protected year after year.",
     metaTitle: "Deck & Fence Maintenance, Staining & Repair | Chicago | EcoTouch",
     metaDescription: "Professional deck and fence repair, staining, painting, and sealing in Chicago suburbs. Restore your outdoor spaces. Free estimates.",
-    heroImage: "/images/services/deckstaining.webp",
+    heroImage: "/images/hero/DeckFenceMaintenance.webp",
     icon: "/images/services/deck-fence-maintenance/icon.svg",
     startingPrice: "$299", // ESTIMATE — verify against real pricing before launch
   
@@ -197,9 +197,9 @@ const servicesData: Service[] = [
     fullDescription: "Unwanted graffiti can quickly damage the appearance and reputation of your property. Whether it appears on a commercial building, storefront, parking garage, or residential complex, graffiti creates a negative impression and can make a location look neglected or unsafe.\n\nOur team uses specialized cleaning solutions and professional-grade pressure washing equipment designed to remove paint, markers, and other graffiti materials without damaging the underlying surface.\n\nWe carefully adjust our cleaning method depending on the surface type. Our goal is not just to remove graffiti — but to restore the clean, professional image of your property.\n\nWhen needed, we can also provide anti-graffiti protective coatings that make future graffiti much easier to remove.",
     metaTitle: "Graffiti Removal Services | Chicago & Suburbs | EcoTouch",
     metaDescription: "Professional graffiti removal in Chicago and surrounding suburbs. Brick, concrete, metal surfaces. Anti-graffiti coatings available. Fast response.",
-    heroImage: "/images/services/graffitiremoval.webp",
+    heroImage: "/images/hero/GraffitiRemoval.webp",
     icon: "/images/services/graffiti-removal/icon.svg",
-    startingPrice: "$149", // ESTIMATE — verify against real pricing before launch
+    startingPrice: "$299",
   
     features: [
       "Surfaces: Brick, Concrete, Stone, Metal, Glass, Painted surfaces, Stucco and siding",
@@ -241,9 +241,9 @@ const servicesData: Service[] = [
     fullDescription: "Dust, bird droppings, and pollen buildup significantly reduce solar panel efficiency. Our purified water cleaning system removes all contaminants without chemicals, leaving panels spotless and maximizing energy production.",
     metaTitle: "Solar Panel Cleaning Services | Chicago North Shore | EcoTouch",
     metaDescription: "Professional solar panel cleaning in Chicago and suburbs. Increase efficiency by up to 30%. Purified water, no chemicals. Free estimates.",
-    heroImage: "/images/services/solarpanelcleaning.webp",
+    heroImage: "/images/hero/SolarPanelCleaning.webp",
     icon: "/images/services/solar-panel-cleaning/icon.svg",
-    startingPrice: "$149", // ESTIMATE — verify against real pricing before launch
+    startingPrice: "$99",
   
     features: [
       "Increased Power Output: cleaning can lead to a 26% increase in power for dirty panels",
@@ -264,7 +264,7 @@ const servicesData: Service[] = [
     fullDescription: "We provide professional installation of holiday and permanent outdoor lighting for residential and commercial properties. Our team handles the entire process — from design and installation to maintenance and seasonal removal.\n\nOur goal is to create clean, elegant, and safe lighting displays that enhance the appearance of your home or business.",
     metaTitle: "Holiday & Permanent Lighting Installation | Chicago | EcoTouch",
     metaDescription: "Professional holiday lighting installation and takedown in Chicago suburbs. Custom designs, permanent lighting solutions. Free estimates.",
-    heroImage: "/images/services/holidaylighting.webp",
+    heroImage: "/images/hero/HolidayPermanentLighting.webp",
     icon: "/images/services/holiday-lighting/icon.svg",
     startingPrice: "$299", // ESTIMATE — verify against real pricing before launch
     // No genuine "before" state for a new lights install — both photos in

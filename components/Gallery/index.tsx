@@ -13,10 +13,14 @@ import SectionTitle from "@/components/Common/SectionTitle";
 export default function Gallery({
   limit,
   showViewAllLink = false,
+  showTitle = true,
 }: {
   /** Max number of before/after pairs to show (across all services). Omit for all. */
   limit?: number;
   showViewAllLink?: boolean;
+  /** Set false when the page already has its own hero/heading right above
+   *  this section (e.g. /gallery) — avoids repeating the same title twice. */
+  showTitle?: boolean;
 }) {
   // Skip photoGalleryOnly services (e.g. Holiday Lighting) — this gallery is
   // framed as a before/after comparison, and those services genuinely don't
@@ -36,11 +40,13 @@ export default function Gallery({
   return (
     <section id="gallery" className="py-16 md:py-20 lg:py-28 bg-[#F9FAFB]">
       <div className="container">
-        <SectionTitle
-          center
-          title="Our Work — Before & After"
-          paragraph="Real results from real jobs across Chicago and the North Shore suburbs. No stock photos — every pair below is one of our own projects."
-        />
+        {showTitle && (
+          <SectionTitle
+            center
+            title="Our Work — Before & After"
+            paragraph="Real results from real jobs across Chicago and the surrounding suburbs. No stock photos — every pair below is one of our own projects."
+          />
+        )}
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 max-w-5xl mx-auto">
           {pairs.map((pair, i) => (

@@ -6,9 +6,12 @@ import Contact from "@/components/Contact";
 import Features from "@/components/Features";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
+import HeroStatsBar from "@/components/Common/HeroStatsBar";
 import Pricing from "@/components/Pricing";
 import Testimonials from "@/components/Testimonials";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import HomeFaq from "@/components/Faq/HomeFaq";
+import StickyQuoteCTA from "@/components/LeadForm/StickyQuoteCTA";
 
 import { Metadata } from "next";
 
@@ -29,6 +32,7 @@ export default function Home() {
     <>
       <ScrollUp />
       <Hero />
+      <HeroStatsBar />
       <div id="services">
         <Features />
       </div>
@@ -37,10 +41,16 @@ export default function Home() {
       <HowItWorks />
       <Testimonials />
       <Pricing />
+      <HomeFaq />
       <div id="locations">
         <Locations />
       </div>
       <Contact />
+      <StickyQuoteCTA
+        headline="25% OFF your first service"
+        hideTargetId="contact"
+        ctaAction="modal"
+      />
     </>
   );
 }

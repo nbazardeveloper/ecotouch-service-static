@@ -37,7 +37,7 @@ const Features = () => {
       <div className="container">
         <SectionTitle
           title="Our Professional Services"
-          paragraph="Expert exterior cleaning solutions for homes and businesses across the Chicago North Shore. Quality you can see, protection you can trust."
+          paragraph="Expert exterior cleaning solutions for homes and businesses across Chicago and the surrounding suburbs. Quality you can see, protection you can trust."
           center
         />
 
@@ -103,7 +103,12 @@ const Features = () => {
         </motion.div>
       </div>
 
-      <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <ContactModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        service="Free Estimate"
+        source="homepage-services-cta"
+      />
     </section>
   );
 };

@@ -30,7 +30,7 @@ export default function PressureWashingChicagoPage() {
     <ServiceLandingPage
       serviceSlug="pressure-soft-washing"
       pageTitle="Professional Pressure & Soft Washing in Chicago"
-      heroSubtitle="Restore the clean, fresh appearance of your driveway, siding, deck, and roof. Eco-friendly pressure and soft washing for homes and businesses across Cook, Will & McHenry counties."
+      heroSubtitle="Restore the clean, fresh appearance of your driveway, siding, deck, and roof. Eco-friendly pressure and soft washing for homes and businesses across Chicago and the surrounding suburbs."
       faqItems={faqItems}
       faqHeading="Pressure & Soft Washing — FAQ"
       leadServiceName="Pressure & Soft Washing"

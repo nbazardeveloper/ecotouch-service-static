@@ -8,7 +8,7 @@ const steps = [
   {
     id: "01",
     title: "Request a Quote",
-    description: "Fill out our quick online form or call us. We’ll provide a transparent, no-obligation estimate for your North Shore home.",
+    description: "Fill out our quick online form or call us. We’ll provide a transparent, no-obligation estimate for your Chicago-area home.",
   },
   {
     id: "02",

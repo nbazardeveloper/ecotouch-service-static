@@ -25,14 +25,14 @@ export default function GalleryPage() {
             <h1 className="mb-4">Before &amp; After Gallery</h1>
             <p className="text-lg text-body-color leading-relaxed">
               Every photo below is from an actual EcoTouch job — window cleaning, gutter cleaning, pressure
-              &amp; soft washing, deck &amp; fence maintenance, and more, across Chicago and the North Shore.
+              &amp; soft washing, deck &amp; fence maintenance, and more, across Chicago and the surrounding suburbs.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Full gallery, no limit */}
-      <Gallery />
+      {/* Full gallery, no limit — title suppressed, the hero above already covers it */}
+      <Gallery showTitle={false} />
 
       {/* CTA */}
       <section className="py-16 md:py-20 lg:py-28 bg-primary">

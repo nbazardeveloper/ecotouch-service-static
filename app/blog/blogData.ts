@@ -58,7 +58,7 @@ const blogData: BlogPost[] = [
         heading: "When it's worth hiring a professional",
         paragraphs: [
           "Second-story windows, storm windows that need to be removed and cleaned separately, and hard water stains that have built up over multiple seasons are where DIY starts to break down. Hard water etching in particular can't be wiped away — it needs a mineral-deposit remover applied correctly, or the glass can end up permanently hazy.",
-          "We clean residential and commercial windows across Chicago and the North Shore suburbs using purified-water systems specifically to avoid the streaking problem at the source, and we offer dedicated hard water stain removal for windows that DIY methods haven't been able to fix.",
+          "We clean residential and commercial windows across Chicago and the surrounding suburbs using purified-water systems specifically to avoid the streaking problem at the source, and we offer dedicated hard water stain removal for windows that DIY methods haven't been able to fix.",
         ],
       },
     ],
@@ -144,7 +144,7 @@ const blogData: BlogPost[] = [
         heading: "What determines the final cost",
         paragraphs: [
           "Square footage is the baseline, but the real cost driver is condition: a driveway with years of oil staining or a deck with heavy mildew takes meaningfully longer than routine seasonal maintenance, because it requires pre-treatment before the pressure washing itself does any good. Homes that get washed annually are consistently cheaper to maintain than ones that wait 3–4 years between cleanings.",
-          "We handle house washing, driveway and sidewalk cleaning, and deck and fence prep washing across Chicago and the North Shore — happy to give you a straight estimate based on your specific surfaces and condition rather than a generic per-square-foot number.",
+          "We handle house washing, driveway and sidewalk cleaning, and deck and fence prep washing across Chicago and the surrounding suburbs — happy to give you a straight estimate based on your specific surfaces and condition rather than a generic per-square-foot number.",
         ],
       },
     ],
@@ -230,7 +230,7 @@ const blogData: BlogPost[] = [
         heading: "What a proper cleaning does differently",
         paragraphs: [
           "Professional solar panel cleaning uses a soft-bristle, non-abrasive method with purified water — the same deionized-water principle used in professional window cleaning — so panels dry completely clear with no mineral spotting left behind to block sunlight. No pressure washers, no harsh chemicals, and no risk to the panel seals or warranty.",
-          "For most homes, cleaning once or twice a year — typically after high-pollen season and again before winter — is enough to keep output close to the panel's rated capacity. We offer solar panel cleaning across Chicago and the North Shore suburbs as part of our exterior cleaning services.",
+          "For most homes, cleaning once or twice a year — typically after high-pollen season and again before winter — is enough to keep output close to the panel's rated capacity. We offer solar panel cleaning across Chicago and the surrounding suburbs as part of our exterior cleaning services.",
         ],
       },
     ],

@@ -42,8 +42,9 @@ export default function AboutPage() {
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="mb-6">About EcoTouch Service</h1>
             <p className="text-lg font-medium leading-relaxed text-body-color md:text-xl">
-              Chicago's eco-friendly exterior cleaning experts. Fully licensed,
-              5-star rated — serving the North Shore and 30+ suburbs.
+              Chicago's eco-friendly exterior cleaning experts — 8+ years in business
+              and 5,000+ jobs completed. Fully licensed, 5-star rated — serving
+              Chicago and 30+ surrounding suburbs.
             </p>
           </div>
         </div>
@@ -58,8 +59,9 @@ export default function AboutPage() {
               <p className="text-base font-medium leading-relaxed text-body-color mb-4">
                 EcoTouch Service was founded with one goal — to bring professional, reliable,
                 and environmentally responsible exterior cleaning to homeowners and businesses
-                across Chicago and the surrounding suburbs. From window cleaning in Evanston
-                to gutter services in Highland Park, we have built a reputation for quality
+                across Chicago and the surrounding suburbs. Over more than 8 years, our team
+                has completed 5,000+ projects — from window cleaning in Evanston
+                to gutter services in Highland Park — building a reputation for quality
                 you can see and trust you can count on.
               </p>
               <p className="text-base font-medium leading-relaxed text-body-color mb-4">
@@ -76,6 +78,8 @@ export default function AboutPage() {
             </div>
             <div className="grid grid-cols-2 gap-6">
               {[
+                { value: "8+", label: "Years In Business" },
+                { value: "5,000+", label: "Jobs Completed" },
                 { value: "5★", label: "Average Rating" },
                 { value: "31+", label: "Areas Served" },
                 { value: "2 Wk", label: "Guarantee" },

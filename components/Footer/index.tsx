@@ -21,7 +21,10 @@ const Footer = () => {
       <div className="bg-primary py-4 md:py-3">
         <div className="container flex flex-wrap items-center justify-between gap-6">
           <h3 className="text-xl font-bold text-white md:text-xl">
-            Ready to get started? <span className="ml-4 font-normal text-white/90">(224) 446-4506</span>
+            Ready to get started?
+            <span className="mt-1 block font-sans text-lg font-normal normal-case tracking-normal text-white/90 sm:mt-0 sm:ml-4 sm:inline sm:text-xl">
+              (224) 446-4506
+            </span>
           </h3>
            <button
             onClick={openContactModal}
@@ -54,7 +57,12 @@ const Footer = () => {
                 <p className="font-bold text-white text-base">(224) 446-4506</p>
                 <p className="italic">ecotouchservicecom@gmail.com</p>
               </div>
-              
+
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3.5 py-1.5">
+                <span className="text-primary">🏆</span>
+                <span className="text-xs font-bold text-white/80">8+ Years, 5,000+ Jobs Completed</span>
+              </div>
+
               {/* Социальные сети */}
               <div className="flex items-center gap-4">
                 <a 

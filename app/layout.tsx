@@ -1,16 +1,9 @@
-"use client";
-
-import { useState } from "react";
+import type { Metadata } from "next";
 import Script from "next/script";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
-import { Providers } from "./providers";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
-import ContactModal from "@/components/ContactModal/ContactModal";
-import HashScrollHandler from "@/components/Common/HashScrollHandler";
-
 import SchemaMarkup from "@/components/SchemaMarkup";
+import RootShell from "./RootShell";
 import "../styles/index.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -32,45 +25,54 @@ const cormorant = localFont({
   display: "swap",
 });
 
+// ── Default / fallback metadata ───────────────────────────────────────
+// This is the site-wide default. Any page that exports its own `metadata`
+// (title, description, alternates.canonical, etc.) overrides these fields
+// for that route — Next.js merges page metadata over layout metadata, it
+// does not duplicate it. Previously this same content was hardcoded as
+// raw <title>/<meta>/<link> tags in the JSX below AND most pages also had
+// their own `export const metadata`, so every route shipped two <title>,
+// two <meta name="description">, two <link rel="canonical"> etc. — which
+// is exactly what caused Google Search Console to flag pages (e.g.
+// /gallery/) as "duplicate, canonical not selected by user."
+export const metadata: Metadata = {
+  metadataBase: new URL("https://ecotouchservice.com"),
+  title: "EcoTouch Service | Exterior Cleaning Chicago & Suburbs",
+  description:
+    "Professional eco-friendly exterior cleaning in Chicago & North Shore suburbs. Window cleaning, gutter services, pressure washing, soft washing & more. Licensed & insured. Free quote!",
+  keywords:
+    "window cleaning Chicago, gutter cleaning Chicago, pressure washing Chicago, soft washing Chicago, exterior cleaning Chicago suburbs, eco-friendly cleaning",
+  authors: [{ name: "EcoTouch Service" }],
+  robots: { index: true, follow: true },
+  alternates: { canonical: "https://ecotouchservice.com/" },
+  openGraph: {
+    type: "website",
+    url: "https://ecotouchservice.com/",
+    title: "EcoTouch Service | Exterior Cleaning Chicago & Suburbs",
+    description:
+      "Professional eco-friendly exterior cleaning in Chicago & North Shore suburbs. Window cleaning, gutter services, pressure washing & more. Free quote!",
+    images: ["https://ecotouchservice.com/images/hero/cleaning-bg.webp"],
+    locale: "en_US",
+    siteName: "EcoTouch Service",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "EcoTouch Service | Exterior Cleaning Chicago & Suburbs",
+    description:
+      "Professional eco-friendly exterior cleaning in Chicago & North Shore. Free quote within 2 hours!",
+    images: ["https://ecotouchservice.com/images/hero/cleaning-bg.webp"],
+  },
+};
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  if (typeof window !== "undefined") {
-    window.openContactModal = () => setIsModalOpen(true);
-  }
-
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
-         {/* ── Canonical ─────────────────────────────────────────── */}
-        <link rel="canonical" href="https://ecotouchservice.com/" />
- 
-        {/* ── Primary Meta ──────────────────────────────────────── */}
-        <title>EcoTouch Service | Exterior Cleaning Chicago & Suburbs</title>
-        <meta name="description" content="Professional eco-friendly exterior cleaning in Chicago & North Shore suburbs. Window cleaning, gutter services, pressure washing, soft washing & more. Licensed & insured. Free quote!" />
-        <meta name="keywords" content="window cleaning Chicago, gutter cleaning Chicago, pressure washing Chicago, soft washing Chicago, exterior cleaning Chicago suburbs, eco-friendly cleaning" />
-        <meta name="robots" content="index, follow" />
-        <meta name="author" content="EcoTouch Service" />
- 
-        {/* ── Open Graph ────────────────────────────────────────── */}
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://ecotouchservice.com/" />
-        <meta property="og:title" content="EcoTouch Service | Exterior Cleaning Chicago & Suburbs" />
-        <meta property="og:description" content="Professional eco-friendly exterior cleaning in Chicago & North Shore suburbs. Window cleaning, gutter services, pressure washing & more. Free quote!" />
-        <meta property="og:image" content="https://ecotouchservice.com/images/hero/cleaning-bg.webp" />
-        <meta property="og:locale" content="en_US" />
-        <meta property="og:site_name" content="EcoTouch Service" />
- 
-        {/* ── Twitter Card ──────────────────────────────────────── */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="EcoTouch Service | Exterior Cleaning Chicago & Suburbs" />
-        <meta name="twitter:description" content="Professional eco-friendly exterior cleaning in Chicago & North Shore. Free quote within 2 hours!" />
-        <meta name="twitter:image" content="https://ecotouchservice.com/images/hero/cleaning-bg.webp" />
-         {/* ── Schema JSON-LD (компонент) ────────────────────────── */}
+        {/* ── Schema JSON-LD (компонент) ────────────────────────── */}
         <SchemaMarkup />
       </head>
       <body className={`bg-[#FCFCFC] ${jakarta.variable} ${cormorant.variable} font-sans`}>
@@ -134,13 +136,7 @@ export default function RootLayout({
             })();
           `}
         </Script>
-        <Providers>
-          <HashScrollHandler />
-          <Header />
-          {children}
-          <Footer />
-          <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-        </Providers>
+        <RootShell>{children}</RootShell>
       </body>
     </html>
   );

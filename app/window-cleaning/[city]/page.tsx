@@ -133,22 +133,28 @@ export default async function CityWindowCleaningPage({
               {cityData.blurb}
             </p>
 
-            <div className="mb-7 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded bg-orange-500/20 border border-orange-500/50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-300">
-                25% Off First Service
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded bg-white/10 border border-white/25 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/80">
-                🛡️ Licensed &amp; Insured
-              </span>
+            {/* Real, computed Google rating — up front as social proof. */}
+            <div className="mb-6">
+              <GoogleReviewsBadge />
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4 mb-7">
               <a href="#quote-form" className="btn-animate rounded-full bg-primary px-9 py-3.5 text-[15px] font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30">
-                Get a Free Quote →
+                Get a Free Quote — 25% Off First Service →
               </a>
               <a href="tel:+12244464506" className="rounded-full border-2 border-white/25 px-9 py-3.5 text-[15px] font-bold text-white hover:border-primary hover:text-primary transition-colors">
                 (224) 446-4506
               </a>
+            </div>
+
+            {/* Editorial trust line — plain facts, no boxes competing with
+                the headline or the CTA. */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-white/70">
+              <span className="inline-flex items-center gap-1.5">🛡️ Licensed &amp; Insured</span>
+              <span className="hidden sm:block h-4 w-px bg-white/20" />
+              <span className="inline-flex items-center gap-1.5">✔ 2-Week Guarantee</span>
+              <span className="hidden sm:block h-4 w-px bg-white/20" />
+              <span className="inline-flex items-center gap-1.5">🏆 8+ Years, 5,000+ Jobs Done</span>
             </div>
           </div>
         </div>
@@ -200,11 +206,11 @@ export default async function CityWindowCleaningPage({
             </div>
 
             {service.subServices && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {service.subServices.slice(0, 6).map((sub, i) => (
-                  <div key={i} className="rounded-2xl border-2 border-stroke bg-white p-5">
-                    <p className="mb-1 text-sm font-bold text-black">{sub.title}</p>
-                    <p className="text-xs text-body-color leading-relaxed">{sub.description}</p>
+                  <div key={i} className="rounded-2xl border-2 border-stroke bg-white p-6">
+                    <p className="mb-1.5 text-base font-bold text-black">{sub.title}</p>
+                    <p className="text-sm text-body-color leading-relaxed">{sub.description}</p>
                   </div>
                 ))}
               </div>
@@ -251,8 +257,7 @@ export default async function CityWindowCleaningPage({
         <div className="container">
           <div className="text-center mb-12">
             <span className="inline-block mb-3 text-sm font-bold uppercase tracking-widest text-primary">Reviews</span>
-            <h2 className="mb-5 text-3xl font-bold text-black sm:text-4xl">What Our Clients Say</h2>
-            <GoogleReviewsBadge />
+            <h2 className="text-3xl font-bold text-black sm:text-4xl">What Our Clients Say</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {testimonialsData.slice(0, 3).map((t) => (

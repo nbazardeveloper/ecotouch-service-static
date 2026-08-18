@@ -3,6 +3,7 @@
 import SectionTitle from "../Common/SectionTitle";
 import SingleTestimonial from "./SingleTestimonial";
 import testimonialsData from "./testimonialsData";
+import GoogleReviewsBadge from "@/components/Common/GoogleReviewsBadge";
 import { motion, AnimatePresence } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
@@ -26,10 +27,14 @@ const Testimonials = () => {
       <div className="container relative z-10">
         <SectionTitle
           title="What Our Customers Say"
-          paragraph="Join hundreds of satisfied homeowners in Chicago's North Shore who trust EcoTouch for their exterior care."
+          paragraph="Join hundreds of satisfied homeowners across Chicago and the surrounding suburbs who trust EcoTouch for their exterior care."
           center
           light
         />
+
+        <div className="mb-10 flex justify-center">
+          <GoogleReviewsBadge />
+        </div>
 
         <div className="mb-12 testimonials-carousel">
           <Swiper
@@ -79,18 +84,6 @@ const Testimonials = () => {
           >
             {expanded ? "Hide reviews ↑" : "Read all reviews →"}
           </button>
-
-          <a
-            href="https://maps.app.goo.gl/9SpyBPz6Ls8TBGM38"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white transition-colors"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" className="fill-current text-yellow">
-              <path d="M9.09815 0.361679L11.1054 6.06601H17.601L12.3459 9.59149L14.3532 15.2958L9.09815 11.7703L3.84309 15.2958L5.85035 9.59149L0.595291 6.06601H7.0909L9.09815 0.361679Z" />
-            </svg>
-            Leave us a review on Google
-          </a>
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}

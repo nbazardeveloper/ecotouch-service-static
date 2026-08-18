@@ -25,7 +25,7 @@ export default function SolarPanelCleaningChicagoPage() {
     <ServiceLandingPage
       serviceSlug="solar-panel-cleaning"
       pageTitle="Professional Solar Panel Cleaning in Chicago"
-      heroSubtitle="Dirty panels can lose up to 30% of output. Our purified water system removes dust, pollen, and bird droppings with no chemicals — for homes and businesses across Cook, Will & McHenry counties."
+      heroSubtitle="Dirty panels can lose up to 30% of output. Our purified water system removes dust, pollen, and bird droppings with no chemicals — for homes and businesses across Chicago and the surrounding suburbs."
       faqItems={faqItems}
       faqHeading="Solar Panel Cleaning — FAQ"
       leadServiceName="Solar Panel Cleaning"

@@ -35,8 +35,14 @@ export type QuoteLeadFormProps = {
   service: string;
   /** Short tag identifying which landing page the lead came from, e.g. "gutter-cleaning-chicago-landing". */
   source: string;
-  /** Path to redirect to after a successful submit, e.g. "/gutter-cleaning-chicago/thank-you". */
-  thankYouPath: string;
+  /** Path to redirect to after a successful submit, e.g. "/gutter-cleaning-chicago/thank-you".
+   *  Omit this when embedding the form somewhere that shouldn't navigate
+   *  away on submit (e.g. inside a modal) — the form shows an inline
+   *  "thanks, we'll call you" state instead. */
+  thankYouPath?: string;
+  /** Called once the lead has been submitted successfully. Useful for a
+   *  parent (like a modal) that needs to react without relying on navigation. */
+  onSuccess?: () => void;
   /** Phone number shown in the fallback error message. Defaults to the main line. */
   phoneDisplay?: string;
 };
@@ -45,12 +51,13 @@ export default function QuoteLeadForm({
   service,
   source,
   thankYouPath,
+  onSuccess,
   phoneDisplay = "(224) 446-4506",
 }: QuoteLeadFormProps) {
   const router = useRouter();
   const [form, setForm] = useState<FormState>(initialState);
   const [gclid, setGclid] = useState<string | null>(null);
-  const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -92,7 +99,9 @@ export default function QuoteLeadForm({
       if (!res.ok) throw new Error("Request failed");
 
       trackFormSubmit(service);
-      router.push(thankYouPath);
+      setStatus("success");
+      onSuccess?.();
+      if (thankYouPath) router.push(thankYouPath);
     } catch {
       setStatus("error");
       setError(
@@ -104,6 +113,25 @@ export default function QuoteLeadForm({
   const inputClass =
     "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-[15px] text-white placeholder:text-white/40 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors";
   const labelClass = "mb-1.5 block text-xs font-bold uppercase tracking-wider text-white/50";
+
+  // No thankYouPath means this form isn't meant to navigate away on submit
+  // (e.g. it's inside a modal) — show an inline confirmation instead.
+  if (status === "success" && !thankYouPath) {
+    const firstName = form.name.trim().split(/\s+/)[0] || "there";
+    return (
+      <div className="rounded-xl border border-primary/30 bg-primary/5 px-6 py-8 text-center">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h4 className="mb-2 text-lg font-bold text-white">Thanks, {firstName}!</h4>
+        <p className="text-sm text-white/60">
+          We got your request and will call you at {form.phone} within 2 hours.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">

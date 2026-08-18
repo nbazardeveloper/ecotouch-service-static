@@ -120,7 +120,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 Need {relatedService?.title ?? "This Service"} in Chicago?
               </h3>
               <p className="mb-6 text-white/60 text-sm max-w-md mx-auto">
-                We handle this exact job every week across Chicago and the North Shore suburbs.
+                We handle this exact job every week across Chicago and the surrounding suburbs.
                 Free, no-obligation quotes.
               </p>
               <ServicesCTA inverted />

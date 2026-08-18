@@ -5,6 +5,7 @@ import Link from "next/link";
 import servicesData from "@/app/services/servicesData";
 import testimonialsData from "@/components/Testimonials/testimonialsData";
 import GoogleReviewsBadge from "@/components/Common/GoogleReviewsBadge";
+import HeroStatsBar from "@/components/Common/HeroStatsBar";
 import whyChooseUsData from "@/components/WhyChooseUs/whyChooseUsData";
 import { FaqItem } from "@/app/faq/faqData";
 import {
@@ -14,6 +15,7 @@ import {
 } from "@/app/window-cleaning-chicago/countiesData";
 import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
 import StickyQuoteCTA from "@/components/LeadForm/StickyQuoteCTA";
+import { renderNumberAware } from "@/lib/renderNumberAware";
 
 function imageExists(publicPath: string): boolean {
   try {
@@ -132,24 +134,18 @@ export default function ServiceLandingPage({
               {heroSubtitle}
             </p>
 
-            <div className="mb-7 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded bg-orange-500/20 border border-orange-500/50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-300">
-                {discountBadgeText}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded bg-white/10 border border-white/25 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/80">
-                🛡️ Licensed &amp; Insured
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded bg-white/10 border border-white/25 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/80">
-                ✔ 2-Week Guarantee
-              </span>
+            {/* Real, computed Google rating — up front as social proof, not
+                buried further down the page. */}
+            <div className="mb-6">
+              <GoogleReviewsBadge />
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4 mb-7">
               <a
                 href="#quote-form"
                 className="btn-animate rounded-full bg-primary px-9 py-3.5 text-[15px] font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30"
               >
-                Get a Free Quote →
+                Get a Free Quote — {discountBadgeText} →
               </a>
               <a
                 href="tel:+12244464506"
@@ -161,6 +157,10 @@ export default function ServiceLandingPage({
           </div>
         </div>
       </section>
+
+      {/* ── STATS BAR — floating card bridging hero → next section, with
+          animated count-up numbers. Separate from the hero on purpose. ── */}
+      <HeroStatsBar />
 
       {/* ── SERVICE AREA STRIP ── */}
       <section className="bg-white border-b border-stroke py-5">
@@ -222,11 +222,11 @@ export default function ServiceLandingPage({
             </div>
 
             {service.subServices && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {service.subServices.slice(0, 8).map((sub, i) => (
-                  <div key={i} className="rounded-2xl border-2 border-stroke bg-white p-5">
-                    <p className="mb-1 text-sm font-bold text-black">{sub.title}</p>
-                    <p className="text-xs text-body-color leading-relaxed">{sub.description}</p>
+                  <div key={i} className="rounded-2xl border-2 border-stroke bg-white p-6">
+                    <p className="mb-1.5 text-base font-bold text-black">{sub.title}</p>
+                    <p className="text-sm text-body-color leading-relaxed">{sub.description}</p>
                   </div>
                 ))}
               </div>
@@ -282,11 +282,13 @@ export default function ServiceLandingPage({
       {/* ── WHY CHOOSE US ── */}
       <section className="py-16 bg-gray-light/40">
         <div className="container">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {whyChooseUsData.map((item) => (
               <div key={item.id} className="rounded-2xl bg-white border border-stroke p-8 text-center">
                 <div className="mb-4 flex justify-center text-primary">{item.icon}</div>
-                <h3 className="mb-2 text-lg font-bold text-black">{item.title}</h3>
+                <h3 className="mb-2 text-lg font-bold text-black">
+                  {renderNumberAware(item.title)}
+                </h3>
                 <p className="text-sm text-body-color leading-relaxed">{item.paragraph}</p>
               </div>
             ))}
@@ -299,8 +301,7 @@ export default function ServiceLandingPage({
         <div className="container">
           <div className="text-center mb-12">
             <span className="inline-block mb-3 text-sm font-bold uppercase tracking-widest text-primary">Reviews</span>
-            <h2 className="mb-5 text-3xl font-bold text-black sm:text-4xl">What Chicago-Area Homeowners Say</h2>
-            <GoogleReviewsBadge />
+            <h2 className="text-3xl font-bold text-black sm:text-4xl">What Chicago-Area Homeowners Say</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {testimonialsData.map((t) => (
@@ -327,7 +328,7 @@ export default function ServiceLandingPage({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {primaryCounties.map((c) => (
               <div key={c.county} className="rounded-2xl bg-white border-2 border-primary/20 p-6">
-                <h3 className="mb-4 text-base font-bold text-black flex items-center gap-2">
+                <h3 className="mb-4 text-lg font-bold text-black flex items-center gap-2">
                   <span className="flex h-2 w-2 rounded-full bg-primary" />
                   {c.county}
                 </h3>
@@ -338,12 +339,12 @@ export default function ServiceLandingPage({
                       <Link
                         key={city}
                         href={cityHref}
-                        className="rounded-full border-2 border-primary/40 bg-primary/5 px-3 py-1 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-colors"
+                        className="rounded-full border-2 border-primary/40 bg-primary/5 px-3.5 py-1.5 text-sm font-bold text-primary hover:bg-primary hover:text-white transition-colors"
                       >
                         {city} →
                       </Link>
                     ) : (
-                      <span key={city} className="rounded-full border border-stroke bg-gray-light/50 px-3 py-1 text-xs font-medium text-black">
+                      <span key={city} className="rounded-full border border-stroke bg-gray-light/50 px-3.5 py-1.5 text-sm font-medium text-black">
                         {city}
                       </span>
                     );
@@ -354,16 +355,16 @@ export default function ServiceLandingPage({
           </div>
 
           <div className="rounded-2xl bg-white/60 border border-stroke p-6">
-            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-body-color">
+            <h3 className="mb-4 text-base font-bold uppercase tracking-wider text-black">
               We Also Serve
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {secondaryCounties.map((c) => (
                 <div key={c.county}>
-                  <p className="mb-2 text-xs font-bold text-body-color">{c.county}</p>
-                  <div className="flex flex-wrap gap-1.5">
+                  <p className="mb-2.5 text-sm font-bold text-black">{c.county}</p>
+                  <div className="flex flex-wrap gap-2">
                     {c.cities.map((city) => (
-                      <span key={city} className="rounded-full bg-gray-light/60 px-2.5 py-0.5 text-[11px] text-body-color">
+                      <span key={city} className="rounded-full bg-gray-light/70 px-3 py-1 text-sm font-medium text-black">
                         {city}
                       </span>
                     ))}
@@ -371,7 +372,7 @@ export default function ServiceLandingPage({
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-xs text-body-color">
+            <p className="mt-5 text-sm text-body-color">
               Don&apos;t see your town? <Link href="/contact" className="font-bold text-primary hover:underline">Ask us</Link> — we likely still cover it.
             </p>
           </div>
@@ -416,7 +417,7 @@ export default function ServiceLandingPage({
                 First-time customers save 25%.
               </p>
               <div className="space-y-3">
-                {["Licensed & insured in Illinois", "2-week satisfaction guarantee", "Eco-friendly, pet-safe products", "Serving Cook, Will & McHenry counties"].map((point) => (
+                {["Licensed & insured in Illinois", "2-week satisfaction guarantee", "Eco-friendly, pet-safe products", "Serving Chicago and the surrounding suburbs"].map((point) => (
                   <div key={point} className="flex items-center gap-3 text-sm text-white/70">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white text-[10px] font-bold">✓</span>
                     {point}

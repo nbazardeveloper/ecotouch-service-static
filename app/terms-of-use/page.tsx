@@ -22,7 +22,7 @@ export default function TermsOfUse() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">1</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">1</span>
               Use of the Site
             </h2>
             <p className="text-base leading-relaxed text-body-color mb-3">
@@ -46,7 +46,7 @@ export default function TermsOfUse() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">2</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">2</span>
               Quote Requests & Scheduling
             </h2>
             <p className="text-base leading-relaxed text-body-color mb-4">
@@ -63,7 +63,7 @@ export default function TermsOfUse() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">3</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">3</span>
               Service Guarantee
             </h2>
             <div className="rounded-xl bg-primary/5 border border-primary/20 p-6 mb-4">
@@ -83,7 +83,7 @@ export default function TermsOfUse() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">4</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">4</span>
               Limitation of Liability
             </h2>
             <p className="text-base leading-relaxed text-body-color">
@@ -96,7 +96,7 @@ export default function TermsOfUse() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">5</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">5</span>
               Intellectual Property
             </h2>
             <p className="text-base leading-relaxed text-body-color">
@@ -109,7 +109,7 @@ export default function TermsOfUse() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">6</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">6</span>
               Third-Party Links & Services
             </h2>
             <p className="text-base leading-relaxed text-body-color">
@@ -130,7 +130,7 @@ export default function TermsOfUse() {
 
           <div>
             <h2 className="text-xl font-bold text-black mb-4 flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold">7</span>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-bold font-sans normal-case tracking-normal">7</span>
               Governing Law
             </h2>
             <p className="text-base leading-relaxed text-body-color">

@@ -38,7 +38,7 @@ export default function BlogIndexPage() {
             <h1 className="mb-6">Exterior Cleaning Tips &amp; Guides</h1>
             <p className="text-lg font-medium leading-relaxed text-body-color md:text-xl">
               Practical, no-nonsense advice on windows, gutters, pressure washing, decks, and solar panels —
-              written for homeowners in Chicago and the North Shore suburbs.
+              written for homeowners in Chicago and the surrounding suburbs.
             </p>
           </div>
         </div>
@@ -90,7 +90,7 @@ export default function BlogIndexPage() {
         <div className="container text-center">
           <h2 className="mb-6 text-white">Ready to See the Difference?</h2>
           <p className="text-white/80 text-lg font-medium mb-10 max-w-xl mx-auto">
-            Get a free, no-obligation quote for your property in Chicago or the North Shore suburbs.
+            Get a free, no-obligation quote for your property in Chicago or the surrounding suburbs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a

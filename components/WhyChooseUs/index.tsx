@@ -1,11 +1,17 @@
 "use client";
 
-import Image from "next/image";
+import { useState } from "react";
 import SectionTitle from "../Common/SectionTitle";
 import whyChooseUsData from "./whyChooseUsData";
 import { openContactModal } from "@/lib/contactModal";
+import { renderNumberAware } from "@/lib/renderNumberAware";
 
 const WhyChooseUs = () => {
+  // Постер показывается сразу (нулевая задержка), видео проявляется поверх
+  // него плавным fade-in, когда реально начало воспроизводиться — так на
+  // медленной сети не будет ни пустого места, ни рывка при подмене кадра.
+  const [videoPlaying, setVideoPlaying] = useState(false);
+
   return (
     <section id="why-choose-us" className="py-16 md:py-20 lg:py-28 bg-white">
       <div className="container">
@@ -15,16 +21,37 @@ const WhyChooseUs = () => {
           center
         />
 
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
+        <div className="flex flex-col lg:flex-row-reverse gap-12 lg:gap-16 items-center">
 
-          {/* Фото — отдельная карточка сбоку */}
+          {/* Видео — отдельная карточка сбоку, вместо статичного фото.
+              Зацикленный фоновый ролик без звука и без controls, как принято
+              для decorative hero-видео: autoPlay+muted+loop+playsInline —
+              единственная комбинация, которую все браузеры разрешают
+              воспроизводить без клика пользователя. */}
           <div className="w-full lg:w-[540px] shrink-0">
-            <div className="relative aspect-[4/5] lg:aspect-[3/4] overflow-hidden rounded-3xl shadow-one">
-              <Image
-                src="/images/hero/whyUs.webp"
+            <div className="relative aspect-[4/5] lg:aspect-[3/4] overflow-hidden rounded-3xl shadow-one bg-black">
+              <video
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                  videoPlaying ? "opacity-100" : "opacity-0"
+                }`}
+                src="/videos/why-us.mp4"
+                poster="/images/why-choose-us/why-us-poster.webp"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                onPlaying={() => setVideoPlaying(true)}
+              />
+              {/* Фото-заглушка поверх видео, пока оно не готово к показу.
+                  Тот же файл, что и poster у <video>, — не лишняя загрузка,
+                  а гарантия отсутствия "мигания" на слабом соединении. */}
+              <img
+                src="/images/why-choose-us/why-us-poster.webp"
                 alt="Beautifully maintained home exterior"
-                fill
-                className="object-cover"
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                  videoPlaying ? "opacity-0" : "opacity-100"
+                }`}
               />
             </div>
           </div>
@@ -44,7 +71,7 @@ const WhyChooseUs = () => {
                   </div>
                   <div>
                     <h3 className="mb-2 text-lg font-bold text-black sm:text-xl">
-                      {feature.title}
+                      {renderNumberAware(feature.title)}
                     </h3>
                     <p className="text-sm font-medium leading-relaxed text-body-color max-w-[440px]">
                       {feature.paragraph}

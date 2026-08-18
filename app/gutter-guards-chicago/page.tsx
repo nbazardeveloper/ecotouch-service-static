@@ -25,7 +25,7 @@ export default function GutterGuardsChicagoPage() {
     <ServiceLandingPage
       serviceSlug="gutter-guards-installation"
       pageTitle="Gutter Guards Installation in Chicago"
-      heroSubtitle="Seamless aluminum and copper gutters, custom-fabricated on-site, with gutter guard options that keep debris out for good. Serving homes across Cook, Will & McHenry counties."
+      heroSubtitle="Seamless aluminum and copper gutters, custom-fabricated on-site, with gutter guard options that keep debris out for good. Serving homes across Chicago and the surrounding suburbs."
       faqItems={faqItems}
       faqHeading="Gutter Guards — FAQ"
       leadServiceName="Gutter Guards Installation"

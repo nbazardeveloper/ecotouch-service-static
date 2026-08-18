@@ -25,7 +25,7 @@ export default function DeckStainingChicagoPage() {
     <ServiceLandingPage
       serviceSlug="deck-fence-maintenance"
       pageTitle="Deck & Fence Staining and Repair in Chicago"
-      heroSubtitle="Restore the beauty of your deck and fence while protecting the wood from long-term damage. Staining, sealing, and repair for homes across Cook, Will & McHenry counties."
+      heroSubtitle="Restore the beauty of your deck and fence while protecting the wood from long-term damage. Staining, sealing, and repair for homes across Chicago and the surrounding suburbs."
       faqItems={faqItems}
       faqHeading="Deck & Fence Maintenance — FAQ"
       leadServiceName="Deck & Fence Maintenance"
