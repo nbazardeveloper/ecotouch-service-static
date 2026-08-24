@@ -4,18 +4,16 @@ import SectionTitle from "../Common/SectionTitle";
 import SingleTestimonial from "./SingleTestimonial";
 import testimonialsData from "./testimonialsData";
 import GoogleReviewsBadge from "@/components/Common/GoogleReviewsBadge";
-import { motion, AnimatePresence } from "framer-motion";
+import { GOOGLE_BUSINESS_URL } from "@/components/Contact/contactData";
+import { motion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
-import { useState } from "react";
 import { openContactModal } from "@/lib/contactModal";
 
 import "swiper/css";
 import "swiper/css/pagination";
 
 const Testimonials = () => {
-  const [expanded, setExpanded] = useState(false);
-
   return (
     <section
       id="testimonials"
@@ -57,33 +55,16 @@ const Testimonials = () => {
           </Swiper>
         </div>
 
-        {/* Expanded grid — shown when "Read all reviews" is clicked */}
-        <AnimatePresence>
-          {expanded && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="overflow-hidden mb-10"
-            >
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {testimonialsData.map((testimonial) => (
-                  <SingleTestimonial key={testimonial.id} testimonial={testimonial} />
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         {/* Links and Button under carousel */}
         <div className="flex flex-col items-center gap-6">
-          <button
-            onClick={() => setExpanded((prev) => !prev)}
+          <a
+            href={GOOGLE_BUSINESS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-base font-semibold text-primary hover:text-white transition duration-300 underline underline-offset-4"
           >
-            {expanded ? "Hide reviews ↑" : "Read all reviews →"}
-          </button>
+            See all reviews on Google →
+          </a>
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}
