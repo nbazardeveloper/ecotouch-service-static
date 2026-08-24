@@ -129,10 +129,16 @@ export const countiesData: CountyGroup[] = [
   },
 ];
 
-export const primaryCounties = countiesData.filter((c) => c.primary);
-export const secondaryCounties = countiesData.filter((c) => !c.primary);
-
-export const totalCityCount = countiesData.reduce(
-  (sum, c) => sum + c.cities.length,
-  0
+// Flat, deduplicated city list — county grouping (primary/secondary,
+// headers per county) was dropped from the UI on purpose: showing "Cook
+// County / McHenry County / Will County" headers on a landing page read as
+// unusual/spammy, plain city names read as a normal service-area list (this
+// matches how the rest of the site already presents service area — see
+// lib/locations.ts + components/Services/ServiceArea.tsx). Order is
+// preserved from countiesData above (Set keeps first-seen order), so
+// higher-priority towns still surface first when a list is truncated.
+export const allCities: string[] = Array.from(
+  new Set(countiesData.flatMap((c) => c.cities))
 );
+
+export const totalCityCount = allCities.length;

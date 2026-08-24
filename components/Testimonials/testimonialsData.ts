@@ -22,14 +22,6 @@ const testimonialsData: Testimonial[] = [
     star: 5,
   },
   {
-    id: 3,
-    name: "Nazgul Bazarbaeva",
-    designation: "Google Review",
-    content: "Needed my driveway done before a party and they squeezed me in. Showed up on time, did a great driveway cleaning, and the patio looks awesome too. Professional team, fair price, and zero issues. It's crazy how much a professional pressure washing makes a house pop. Highly recommend.",
-    image: "",
-    star: 5,
-  },
-  {
     id: 4,
     name: "Marcela Daniel",
     designation: "Google Review",

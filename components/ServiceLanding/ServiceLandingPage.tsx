@@ -8,14 +8,11 @@ import GoogleReviewsBadge from "@/components/Common/GoogleReviewsBadge";
 import HeroStatsBar from "@/components/Common/HeroStatsBar";
 import whyChooseUsData from "@/components/WhyChooseUs/whyChooseUsData";
 import { FaqItem } from "@/app/faq/faqData";
-import {
-  primaryCounties,
-  secondaryCounties,
-  totalCityCount,
-} from "@/app/window-cleaning-chicago/countiesData";
+import { allCities, totalCityCount } from "@/app/window-cleaning-chicago/countiesData";
 import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
 import StickyQuoteCTA from "@/components/LeadForm/StickyQuoteCTA";
 import ProjectsMap from "@/components/ProjectsMap";
+import ServiceArea from "@/components/Services/ServiceArea";
 import { renderNumberAware } from "@/lib/renderNumberAware";
 
 function imageExists(publicPath: string): boolean {
@@ -41,7 +38,7 @@ export type ServiceLandingPageProps = {
   heroImage?: string;
   /** H2 above the description/features block. */
   includedHeading?: string;
-  /** H2 above the county/city service-area grid. */
+  /** H2 above the city service-area grid. */
   areaHeading?: string;
   /** Intro line under the service-area H2. */
   areaSubheading?: string;
@@ -70,7 +67,7 @@ export default function ServiceLandingPage({
   heroImage,
   includedHeading,
   areaHeading,
-  areaSubheading = "Primary coverage: Cook, Will & McHenry counties. We also take jobs in DuPage and Lake counties on request.",
+  areaSubheading = `We regularly work in ${totalCityCount}+ towns across the Chicago area — don't see yours below? Ask us, we likely still cover it.`,
   faqHeading,
   faqItems,
   leadServiceName,
@@ -163,27 +160,10 @@ export default function ServiceLandingPage({
           animated count-up numbers. Separate from the hero on purpose. ── */}
       <HeroStatsBar />
 
-      {/* ── SERVICE AREA STRIP ── */}
-      <section className="bg-white border-b border-stroke py-5">
-        <div className="container">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary/10 px-3.5 py-1.5 text-sm font-bold text-primary">
-              📍 Primary service area:
-            </span>
-            {primaryCounties.map((c) => (
-              <span
-                key={c.county}
-                className="rounded-full border border-stroke bg-gray-light/50 px-3 py-1 text-sm font-medium text-black"
-              >
-                {c.county}
-              </span>
-            ))}
-            <span className="text-sm text-body-color">
-              — also serving DuPage &amp; Lake counties, see full list below
-            </span>
-          </div>
-        </div>
-      </section>
+      {/* ── SERVICE AREA STRIP — same flat, no-county-headers component
+          used on /services/[slug] pages, just pointed at the broader
+          landing-page city list instead of the default North Shore one. ── */}
+      <ServiceArea cities={allCities} />
 
       {/* ── WHAT'S INCLUDED ── */}
       <section className="py-16 bg-gray-light/40">
@@ -317,7 +297,12 @@ export default function ServiceLandingPage({
         </div>
       </section>
 
-      {/* ── SERVICE AREA — FULL LIST BY COUNTY ── */}
+      {/* ── SERVICE AREA — FULL LIST ── */}
+      {/* Flat cloud of every town, no county headers — a wall of "Cook
+          County / McHenry County / Will County" read as unusual/spammy on
+          a landing page, plain city names read as a normal service list.
+          Cities with a dedicated page (resolveCityHref) link out; the rest
+          are plain chips. */}
       <section className="py-16 bg-gray-light/40">
         <div className="container">
           <div className="text-center mb-10">
@@ -326,52 +311,24 @@ export default function ServiceLandingPage({
             <p className="max-w-[600px] mx-auto text-base text-body-color">{areaSubheading}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {primaryCounties.map((c) => (
-              <div key={c.county} className="rounded-2xl bg-white border-2 border-primary/20 p-6">
-                <h3 className="mb-4 text-lg font-bold text-black flex items-center gap-2">
-                  <span className="flex h-2 w-2 rounded-full bg-primary" />
-                  {c.county}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {c.cities.map((city) => {
-                    const cityHref = resolveCityHref?.(city);
-                    return cityHref ? (
-                      <Link
-                        key={city}
-                        href={cityHref}
-                        className="rounded-full border-2 border-primary/40 bg-primary/5 px-3.5 py-1.5 text-sm font-bold text-primary hover:bg-primary hover:text-white transition-colors"
-                      >
-                        {city} →
-                      </Link>
-                    ) : (
-                      <span key={city} className="rounded-full border border-stroke bg-gray-light/50 px-3.5 py-1.5 text-sm font-medium text-black">
-                        {city}
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-2xl bg-white/60 border border-stroke p-6">
-            <h3 className="mb-4 text-base font-bold uppercase tracking-wider text-black">
-              We Also Serve
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {secondaryCounties.map((c) => (
-                <div key={c.county}>
-                  <p className="mb-2.5 text-sm font-bold text-black">{c.county}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {c.cities.map((city) => (
-                      <span key={city} className="rounded-full bg-gray-light/70 px-3 py-1 text-sm font-medium text-black">
-                        {city}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
+          <div className="rounded-2xl bg-white border-2 border-primary/20 p-6 md:p-8">
+            <div className="flex flex-wrap gap-2">
+              {allCities.map((city) => {
+                const cityHref = resolveCityHref?.(city);
+                return cityHref ? (
+                  <Link
+                    key={city}
+                    href={cityHref}
+                    className="rounded-full border-2 border-primary/40 bg-primary/5 px-3.5 py-1.5 text-sm font-bold text-primary hover:bg-primary hover:text-white transition-colors"
+                  >
+                    {city} →
+                  </Link>
+                ) : (
+                  <span key={city} className="rounded-full border border-stroke bg-gray-light/50 px-3.5 py-1.5 text-sm font-medium text-black">
+                    {city}
+                  </span>
+                );
+              })}
             </div>
             <p className="mt-5 text-sm text-body-color">
               Don&apos;t see your town? <Link href="/contact" className="font-bold text-primary hover:underline">Ask us</Link> — we likely still cover it.

@@ -35,9 +35,9 @@ const ProjectsMap = () => {
             Every Pin Is a <span className="text-primary">Completed Project</span>
           </h2>
           <p className="text-lg font-medium leading-relaxed text-body-color">
-            An interactive map of jobs we&apos;ve actually completed across
-            Chicago and the North Shore suburbs — real addresses we&apos;ve
-            worked at, not just a coverage-area outline.
+            Want to see if we&apos;ve worked near you? Browse our interactive
+            map of completed window cleaning and pressure washing jobs
+            across Chicago and the suburbs.
           </p>
         </div>
 
