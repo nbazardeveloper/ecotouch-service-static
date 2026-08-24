@@ -1,6 +1,7 @@
 
 import HowItWorks from "@/components/HowItWorks"
 import Locations from "@/components/Locations";
+import ProjectsMap from "@/components/ProjectsMap";
 import ScrollUp from "@/components/Common/ScrollUp";
 import Contact from "@/components/Contact";
 import Features from "@/components/Features";
@@ -45,6 +46,7 @@ export default function Home() {
       <div id="locations">
         <Locations />
       </div>
+      <ProjectsMap />
       <Contact />
       <StickyQuoteCTA
         headline="25% OFF your first service"

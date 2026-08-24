@@ -15,6 +15,7 @@ import {
 } from "@/app/window-cleaning-chicago/countiesData";
 import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
 import StickyQuoteCTA from "@/components/LeadForm/StickyQuoteCTA";
+import ProjectsMap from "@/components/ProjectsMap";
 import { renderNumberAware } from "@/lib/renderNumberAware";
 
 function imageExists(publicPath: string): boolean {
@@ -378,6 +379,9 @@ export default function ServiceLandingPage({
           </div>
         </div>
       </section>
+
+      {/* ── PROJECTS MAP ── */}
+      <ProjectsMap />
 
       {/* ── FAQ ── */}
       {faqItems.length > 0 && (

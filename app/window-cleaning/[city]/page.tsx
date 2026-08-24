@@ -11,6 +11,7 @@ import faqData from "@/app/faq/faqData";
 import citiesData from "../citiesData";
 import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
 import StickyQuoteCTA from "@/components/LeadForm/StickyQuoteCTA";
+import ProjectsMap from "@/components/ProjectsMap";
 
 const service = servicesData.find((s) => s.slug === "window-cleaning")!;
 const windowFaq = faqData.find((f) => f.category === "Window Cleaning");
@@ -312,6 +313,9 @@ export default async function CityWindowCleaningPage({
           </div>
         </div>
       </section>
+
+      {/* ── PROJECTS MAP ── */}
+      <ProjectsMap />
 
       {/* ── FINAL CTA + FORM ── */}
       <section id="quote-form" className="py-20 bg-[#1E232E]">
