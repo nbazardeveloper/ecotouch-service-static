@@ -9,7 +9,6 @@ import testimonialsData from "@/components/Testimonials/testimonialsData";
 import GoogleReviewsBadge from "@/components/Common/GoogleReviewsBadge";
 import faqData from "@/app/faq/faqData";
 import citiesData from "../citiesData";
-import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
 import StickyQuoteCTA from "@/components/LeadForm/StickyQuoteCTA";
 import ProjectsMap from "@/components/ProjectsMap";
 
@@ -340,10 +339,12 @@ export default async function CityWindowCleaningPage({
             </div>
 
             <div className="rounded-2xl bg-white/5 border border-white/10 p-6 md:p-8">
-              <QuoteLeadForm
-                service="Window Cleaning"
-                source={`window-cleaning-${cityData.slug}-landing`}
-                thankYouPath="/window-cleaning-chicago/thank-you"
+              <iframe
+                src="https://app.servicewizardapp.com/embed/form/UF5iNeh9Oiv0N0tdgL1X"
+                width="100%"
+                height="700"
+                className="rounded-xl border-0"
+                title="Get Your Free Quote"
               />
             </div>
           </div>

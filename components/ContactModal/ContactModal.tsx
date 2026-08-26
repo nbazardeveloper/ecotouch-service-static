@@ -1,20 +1,16 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
-import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
 
 const ContactModal = ({
   isOpen,
   onClose,
   loyaltyProgram = "",
-  service = "General Inquiry",
-  source = "contact-modal",
 }: {
   isOpen: boolean;
   onClose: () => void;
   loyaltyProgram?: string;
-  /** Human-readable service name sent in the lead payload, e.g. "Gutter Cleaning". */
+  /** Kept for call-site compatibility; the CRM iframe form doesn't use them. */
   service?: string;
-  /** Short tag identifying which part of the site opened the modal. */
   source?: string;
 }) => {
   return (
@@ -33,7 +29,7 @@ const ContactModal = ({
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            className="relative w-full max-w-[480px] rounded-2xl bg-[#1E232E] p-6 md:p-8 shadow-2xl overflow-y-auto max-h-[90vh] border border-white/10"
+            className="relative w-full max-w-[600px] rounded-2xl bg-[#1E232E] p-4 md:p-6 shadow-2xl overflow-y-auto max-h-[90vh] border border-white/10"
           >
             <button
               onClick={onClose}
@@ -47,19 +43,19 @@ const ContactModal = ({
             <h3 className="mb-2 text-2xl font-bold text-white text-center">
               Get a Free Quote
             </h3>
-            <p className="mb-6 text-center text-sm text-white/50">
-              We respond within 2 hours — no obligation.
-            </p>
 
             {loyaltyProgram && (
-              <p className="mb-4 -mt-3 text-center text-sm font-semibold text-primary">
+              <p className="mb-4 text-center text-sm font-semibold text-primary">
                 Program: {loyaltyProgram}
               </p>
             )}
 
-            <QuoteLeadForm
-              service={loyaltyProgram ? `${service} — ${loyaltyProgram}` : service}
-              source={source}
+            <iframe
+              src="https://app.servicewizardapp.com/embed/form/W5lZaWDRLk9ohITzqIwf"
+              width="100%"
+              height="700"
+              className="rounded-xl border-0"
+              title="Get a Free Quote"
             />
           </motion.div>
         </div>
