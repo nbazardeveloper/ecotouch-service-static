@@ -47,6 +47,20 @@ export default function WindowCleaningChicagoPage() {
         const slug = pilotCitySlugs.get(city);
         return slug ? `/window-cleaning/${slug}` : undefined;
       }}
+      commercialSection={{
+        heading: "Commercial Window Cleaning in Chicago",
+        paragraph:
+          "From single storefronts to multi-tenant office buildings, EcoTouch keeps your business making a great first impression. Our licensed, insured crews work around your hours — early mornings, evenings, or weekends — so cleaning never disrupts customers or staff.",
+        points: [
+          "Storefronts, retail, and office buildings",
+          "Property management & multi-tenant accounts",
+          "High-rise and ladder-accessible windows",
+          "Flexible scheduling around business hours",
+          "Licensed, insured & background-checked crews",
+          "Recurring maintenance plans available",
+        ],
+        ctaLabel: "Request a Commercial Quote",
+      }}
     />
   );
 }

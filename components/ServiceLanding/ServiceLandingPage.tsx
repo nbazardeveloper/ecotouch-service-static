@@ -55,6 +55,13 @@ export type ServiceLandingPageProps = {
   stickyHeadline?: string;
   /** Optional: map a service-area city name to its own dedicated page, if one exists. */
   resolveCityHref?: (city: string) => string | undefined;
+  /** Optional B2B block (office buildings, storefronts, property management). Omit to skip. */
+  commercialSection?: {
+    heading?: string;
+    paragraph: string;
+    points: string[];
+    ctaLabel?: string;
+  };
 };
 
 export default function ServiceLandingPage({
@@ -74,6 +81,7 @@ export default function ServiceLandingPage({
   thankYouPath,
   stickyHeadline,
   resolveCityHref,
+  commercialSection,
 }: ServiceLandingPageProps) {
   const service = servicesData.find((s) => s.slug === serviceSlug);
   if (!service) return null;
@@ -214,6 +222,43 @@ export default function ServiceLandingPage({
           </div>
         </div>
       </section>
+
+      {/* ── COMMERCIAL ── */}
+      {commercialSection && (
+        <section className="py-16 bg-white">
+          <div className="container">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <span className="inline-block mb-3 text-sm font-bold uppercase tracking-widest text-primary">
+                  For Businesses
+                </span>
+                <h2 className="mb-5 text-3xl font-bold text-black sm:text-4xl leading-tight">
+                  {commercialSection.heading ?? `Commercial ${service.title}`}
+                </h2>
+                <p className="mb-6 text-base leading-relaxed text-body-color">
+                  {commercialSection.paragraph}
+                </p>
+                <a
+                  href="#quote-form"
+                  className="btn-animate inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-[15px] font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30"
+                >
+                  {commercialSection.ctaLabel ?? "Request a Commercial Quote"} →
+                </a>
+              </div>
+              <div className="rounded-2xl border-2 border-stroke bg-gray-light/40 p-8">
+                <ul className="space-y-4">
+                  {commercialSection.points.map((point, i) => (
+                    <li key={i} className="flex items-start gap-3 text-base text-body-color">
+                      <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white text-[10px] font-bold">✓</span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── BEFORE / AFTER ── */}
       {service.beforeAfterImages && service.beforeAfterImages.length > 0 && (
