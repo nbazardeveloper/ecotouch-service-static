@@ -127,7 +127,7 @@ export default async function CityWindowCleaningPage({
               {cityData.county} — {cityData.driveTimeFromHQ}
             </span>
             <h1 className="mb-5 text-4xl font-bold text-white sm:text-5xl md:text-[52px] leading-tight">
-              Window Cleaning in {cityData.name}, IL
+              Window Cleaning services in {cityData.name}, IL
             </h1>
             <p className="mb-6 text-lg text-white/90 leading-relaxed max-w-[560px]">
               {cityData.blurb}

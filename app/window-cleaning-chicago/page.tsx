@@ -35,7 +35,7 @@ export default function WindowCleaningChicagoPage() {
   return (
     <ServiceLandingPage
       serviceSlug="window-cleaning"
-      pageTitle="Professional Window Cleaning in Chicago"
+      pageTitle="Professional Window Cleaning services in Chicago"
       heroSubtitle="Streak-free results with professional equipment and purified water systems. Serving homes and businesses across Chicago and the surrounding suburbs."
       heroImage={HERO_IMAGE}
       faqItems={faqItems}

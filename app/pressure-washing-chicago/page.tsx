@@ -29,7 +29,7 @@ export default function PressureWashingChicagoPage() {
   return (
     <ServiceLandingPage
       serviceSlug="pressure-soft-washing"
-      pageTitle="Professional Pressure & Soft Washing in Chicago"
+      pageTitle="Professional Pressure & Soft Washing services in Chicago"
       heroSubtitle="Restore the clean, fresh appearance of your driveway, siding, deck, and roof. Eco-friendly pressure and soft washing for homes and businesses across Chicago and the surrounding suburbs."
       faqItems={faqItems}
       faqHeading="Pressure & Soft Washing — FAQ"

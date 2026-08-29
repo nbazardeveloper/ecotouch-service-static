@@ -24,7 +24,7 @@ export default function HolidayLightingChicagoPage() {
   return (
     <ServiceLandingPage
       serviceSlug="holiday-lighting"
-      pageTitle="Holiday & Permanent Lighting Installation in Chicago"
+      pageTitle="Holiday & Permanent Lighting Installation services in Chicago"
       heroSubtitle="Custom-designed lighting, professionally installed and taken down — from classic roofline holiday displays to app-controlled permanent lighting, for homes across Chicago and the surrounding suburbs."
       faqItems={faqItems}
       faqHeading="Holiday & Permanent Lighting — FAQ"

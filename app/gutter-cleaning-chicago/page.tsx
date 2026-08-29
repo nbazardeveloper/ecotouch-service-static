@@ -24,7 +24,7 @@ export default function GutterCleaningChicagoPage() {
   return (
     <ServiceLandingPage
       serviceSlug="gutter-services"
-      pageTitle="Professional Gutter Cleaning in Chicago"
+      pageTitle="Professional Gutter Cleaning services in Chicago"
       heroSubtitle="Complete gutter and downspout cleaning that protects your roof, siding, and foundation from water damage. Serving homes and businesses across Chicago and the surrounding suburbs."
       faqItems={faqItems}
       faqHeading="Gutter Services — FAQ"
