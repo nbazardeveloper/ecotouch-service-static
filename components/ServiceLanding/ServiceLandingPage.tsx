@@ -260,12 +260,12 @@ export default function ServiceLandingPage({
                 </div>
 
                 {hasImage && (
-                  <div className="relative h-[420px] rounded-2xl overflow-hidden border-2 border-stroke shadow-one">
+                  <div className="relative aspect-[3/4] max-h-[640px] rounded-2xl overflow-hidden border-2 border-stroke shadow-one">
                     <Image
                       src={commercialSection.image as string}
                       alt={commercialSection.imageAlt ?? `${service.title} in progress on a commercial building`}
                       fill
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
                       <p className="text-sm font-bold text-white">Licensed & insured — safe work at height, every job</p>
