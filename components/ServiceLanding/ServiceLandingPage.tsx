@@ -61,6 +61,9 @@ export type ServiceLandingPageProps = {
     paragraph: string;
     points: string[];
     ctaLabel?: string;
+    /** Real work-in-progress photo (e.g. a tech on a ladder) shown beside the copy. */
+    image?: string;
+    imageAlt?: string;
   };
 };
 
@@ -224,41 +227,56 @@ export default function ServiceLandingPage({
       </section>
 
       {/* ── COMMERCIAL ── */}
-      {commercialSection && (
-        <section className="py-16 bg-white">
-          <div className="container">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <span className="inline-block mb-3 text-sm font-bold uppercase tracking-widest text-primary">
-                  For Businesses
-                </span>
-                <h2 className="mb-5 text-3xl font-bold text-black sm:text-4xl leading-tight">
-                  {commercialSection.heading ?? `Commercial ${service.title}`}
-                </h2>
-                <p className="mb-6 text-base leading-relaxed text-body-color">
-                  {commercialSection.paragraph}
-                </p>
-                <a
-                  href="#quote-form"
-                  className="btn-animate inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-[15px] font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30"
-                >
-                  {commercialSection.ctaLabel ?? "Request a Commercial Quote"} →
-                </a>
-              </div>
-              <div className="rounded-2xl border-2 border-stroke bg-gray-light/40 p-8">
-                <ul className="space-y-4">
-                  {commercialSection.points.map((point, i) => (
-                    <li key={i} className="flex items-start gap-3 text-base text-body-color">
-                      <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white text-[10px] font-bold">✓</span>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
+      {commercialSection && (() => {
+        const hasImage = Boolean(commercialSection.image && imageExists(commercialSection.image));
+        return (
+          <section className="py-16 bg-white">
+            <div className="container">
+              <div className={`grid grid-cols-1 gap-12 items-center ${hasImage ? "lg:grid-cols-2" : "max-w-[720px] mx-auto text-center"}`}>
+                <div className={hasImage ? "" : "flex flex-col items-center"}>
+                  <span className="inline-block mb-3 text-sm font-bold uppercase tracking-widest text-primary">
+                    For Businesses
+                  </span>
+                  <h2 className="mb-5 text-3xl font-bold text-black sm:text-4xl leading-tight">
+                    {commercialSection.heading ?? `Commercial ${service.title}`}
+                  </h2>
+                  <p className="mb-6 text-base leading-relaxed text-body-color">
+                    {commercialSection.paragraph}
+                  </p>
+                  <ul className={`space-y-3 mb-8 ${hasImage ? "" : "inline-block text-left"}`}>
+                    {commercialSection.points.map((point, i) => (
+                      <li key={i} className="flex items-start gap-3 text-base text-body-color">
+                        <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white text-[10px] font-bold">✓</span>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href="#quote-form"
+                    className="btn-animate inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-[15px] font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30"
+                  >
+                    {commercialSection.ctaLabel ?? "Request a Commercial Quote"} →
+                  </a>
+                </div>
+
+                {hasImage && (
+                  <div className="relative h-[420px] rounded-2xl overflow-hidden border-2 border-stroke shadow-one">
+                    <Image
+                      src={commercialSection.image as string}
+                      alt={commercialSection.imageAlt ?? `${service.title} in progress on a commercial building`}
+                      fill
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+                      <p className="text-sm font-bold text-white">Licensed & insured — safe work at height, every job</p>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        );
+      })()}
 
       {/* ── BEFORE / AFTER ── */}
       {service.beforeAfterImages && service.beforeAfterImages.length > 0 && (

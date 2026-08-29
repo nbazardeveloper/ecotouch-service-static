@@ -60,6 +60,8 @@ export default function WindowCleaningChicagoPage() {
           "Recurring maintenance plans available",
         ],
         ctaLabel: "Request a Commercial Quote",
+        image: "/images/hero/landing-windows-cleaning.webp",
+        imageAlt: "EcoTouch technician safely cleaning upper-floor windows on a multi-story Chicago building",
       }}
     />
   );
