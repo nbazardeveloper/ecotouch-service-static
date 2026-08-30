@@ -39,7 +39,7 @@ const servicesData: Service[] = [
     metaDescription: "Expert window cleaning services in Chicago and surrounding suburbs. Residential & commercial. Streak-free results guaranteed. Get a free quote today.",
     heroImage: "/images/hero/landing-windows.webp",
     icon: "/images/services/window-cleaning/icon.svg",
-    startingPrice: "$149", // ESTIMATE — verify against real pricing before launch
+    startingPrice: "$149",
   
     features: [
       "✔ Experienced and reliable service",
@@ -79,7 +79,7 @@ const servicesData: Service[] = [
     metaDescription: "Professional gutter cleaning, repair, and installation in Chicago and surrounding suburbs. Protect your home from water damage. Free estimates.",
     heroImage: "/images/hero/GutterCleaning.webp",
     icon: "/images/services/gutter-services/icon.svg",
-    startingPrice: "$129", // ESTIMATE — verify against real pricing before launch
+    startingPrice: "$129",
    
     features: [
       "Rainwater flows properly through the gutter system",
@@ -111,14 +111,14 @@ const servicesData: Service[] = [
     shortDescription: "We focus on efficiency, quality, and professional results. Restore the clean and fresh appearance of your property quickly and safely.",
     fullDescription: "We focus on efficiency, quality, and professional results. Our goal is to restore the clean and fresh appearance of your property quickly and safely.\n\nOur team uses professional pressure washing and soft washing equipment to remove dirt, algae, mold, mildew, and stains from exterior surfaces.\n\nAfter professional pressure washing, your property will look significantly cleaner and newer. Professional exterior cleaning helps protect your property and keeps it looking fresh for a long time.",
     metaTitle: "Pressure Washing & Soft Washing Services | Chicago | EcoTouch",
-    metaDescription: "Professional pressure washing and soft washing in Chicago suburbs. Driveways, siding, roofs, decks. Eco-friendly solutions. Free estimates.",
+    metaDescription: "Professional pressure washing and soft washing in Chicago suburbs. Driveways, vinyl siding, roofs, decks, patios. Eco-friendly. Free estimates.",
     heroImage: "/images/hero/PressureSoftWashing.webp",
     icon: "/images/services/pressure-soft-washing/icon.svg",
-    startingPrice: "$199", // ESTIMATE — verify against real pricing before launch
+    startingPrice: "$199",
    
     features: [
       "✨ Removal of dirt, stains, algae, and mildew",
-      "✨ Brighter and cleaner siding, driveway, and walkways",
+      "✨ Brighter and cleaner vinyl siding, driveways, and patios",
       "✨ Improved curb appeal and property value",
       "✨ Safer surfaces with less slippery mold and algae",
       "✨ Your home exterior looks almost like new",
@@ -126,7 +126,7 @@ const servicesData: Service[] = [
     subServices: [
       { title: "House Soft Washing", description: "Gentle whole-house exterior cleaning.", slug: "house-soft-washing" },
       { title: "Roof Soft Washing", description: "Safe low-pressure roof algae and moss removal.", slug: "roof-soft-washing" },
-      { title: "Driveway & Sidewalk Washing", description: "High-pressure cleaning of concrete surfaces.", slug: "driveway-sidewalk" },
+      { title: "Driveway, Sidewalk & Patio Washing", description: "High-pressure cleaning of concrete, paver, and patio surfaces.", slug: "driveway-sidewalk" },
       { title: "Deck & Fence Washing", description: "Prep washing before staining or sealing.", slug: "deck-fence-washing" },
     ],
     beforeAfterImages: [
@@ -149,7 +149,7 @@ const servicesData: Service[] = [
     metaDescription: "Professional deck and fence repair, staining, painting, and sealing in Chicago suburbs. Restore your outdoor spaces. Free estimates.",
     heroImage: "/images/hero/DeckFenceMaintenance.webp",
     icon: "/images/services/deck-fence-maintenance/icon.svg",
-    startingPrice: "$299", // ESTIMATE — verify against real pricing before launch
+    startingPrice: "$299",
   
     features: [
       "Deck & fence repair and restoration",
@@ -266,7 +266,7 @@ const servicesData: Service[] = [
     metaDescription: "Professional holiday lighting installation and takedown in Chicago suburbs. Custom designs, permanent lighting solutions. Free estimates.",
     heroImage: "/images/hero/HolidayPermanentLighting.webp",
     icon: "/images/services/holiday-lighting/icon.svg",
-    startingPrice: "$299", // ESTIMATE — verify against real pricing before launch
+    startingPrice: "$299",
     // No genuine "before" state for a new lights install — both photos in
     // each pair are really "after" shots, so render as a plain showcase
     // instead of a misleading Before/After comparison.
@@ -318,7 +318,7 @@ const servicesData: Service[] = [
     metaDescription: "Professional gutter guards installation in Chicago and suburbs. Aluminum and copper options. Custom fabricated on-site. Free estimates.",
     heroImage: "/images/services/gutter-guards-installation/before-after-1.webp",
     icon: "/images/services/gutter-guards-installation/icon.svg",
-    startingPrice: "$499", // ESTIMATE — verify against real pricing before launch
+    startingPrice: "$499",
     
     features: [
       "Seamless gutters custom-fabricated on-site",
@@ -343,7 +343,7 @@ const servicesData: Service[] = [
     metaDescription: "Professional window and door screen replacement in Chicago suburbs. Custom fabrication, pet-resistant options. Same-day service available.",
     heroImage: "/images/services/screenreplacement.webp",
     icon: "/images/services/screen-replacement/icon.svg",
-    startingPrice: "$25/screen", // ESTIMATE — verify against real pricing before launch
+    startingPrice: "$25/screen",
   
     features: [
       "Custom screens fabricated on-site",
