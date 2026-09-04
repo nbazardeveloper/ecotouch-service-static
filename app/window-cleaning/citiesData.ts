@@ -1,10 +1,10 @@
 // Pilot batch of dedicated city landing pages for window cleaning —
 // modeled on the programmatic local-page approach competitors use (one
 // page per city instead of a single shared "service area" list), but kept
-// small on purpose: 7 towns close to the Crystal Lake home base, each with
+// small on purpose: towns close to the Crystal Lake home base, each with
 // a genuinely distinct blurb instead of a template with the name swapped.
 // Expand this list only once these pages are actually indexed/ranking —
-// see LANDING-PAGE-PLAN.md for the reasoning on doorway-page risk.
+// doorway-page risk if too many near-duplicate city pages go up at once.
 
 export type CityPage = {
   slug: string;
@@ -87,6 +87,15 @@ export const citiesData: CityPage[] = [
     blurb:
       "Barrington's larger estate-style properties usually mean more glass per house — bay windows, sunrooms, larger panes — so quotes here tend to be scoped a bit differently than a standard subdivision home.",
     landmark: "Barrington Hills estates",
+  },
+  {
+    slug: "fox-river-grove",
+    name: "Fox River Grove",
+    county: "McHenry County",
+    driveTimeFromHQ: "~10 min from our Crystal Lake base",
+    blurb:
+      "Fox River Grove is a small Metra commuter town — a lot of older homes close to downtown still have their original wood-frame windows, with newer builds further out past Foxford Hills. Being right on the river means we see more mineral spotting here than in towns set back from the water.",
+    landmark: "Fox River Grove Metra station",
   },
 ];
 
