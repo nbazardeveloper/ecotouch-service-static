@@ -10,6 +10,7 @@ import whyChooseUsData from "@/components/WhyChooseUs/whyChooseUsData";
 import { FaqItem } from "@/app/faq/faqData";
 import { allCities, totalCityCount } from "@/app/window-cleaning-chicago/countiesData";
 import StickyQuoteCTA from "@/components/LeadForm/StickyQuoteCTA";
+import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
 import ProjectsMap from "@/components/ProjectsMap";
 import ServiceArea from "@/components/Services/ServiceArea";
 import { renderNumberAware } from "@/lib/renderNumberAware";
@@ -450,12 +451,10 @@ export default function ServiceLandingPage({
             </div>
 
             <div className="rounded-2xl bg-white/5 border border-white/10 p-6 md:p-8">
-              <iframe
-                src="https://app.servicewizardapp.com/embed/form/UF5iNeh9Oiv0N0tdgL1X"
-                width="100%"
-                height="700"
-                className="rounded-xl border-0"
-                title="Get Your Free Quote"
+              <QuoteLeadForm
+                service={leadServiceName}
+                source={source}
+                thankYouPath={thankYouPath}
               />
             </div>
           </div>

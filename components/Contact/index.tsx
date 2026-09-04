@@ -2,6 +2,7 @@
 
 import { contactItems } from "./contactData";
 import { trackPhoneClick } from "@/lib/gtagEvents";
+import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
 
 const Contact = () => {
   return (
@@ -51,13 +52,7 @@ const Contact = () => {
 
           {/* RIGHT — Form */}
           <div className="w-full flex-1 rounded-2xl bg-black/30 p-4 md:p-6 border border-white/10 shadow-one mx-auto">
-            <iframe
-              src="https://app.servicewizardapp.com/embed/form/W5lZaWDRLk9ohITzqIwf"
-              width="100%"
-              height="700"
-              className="rounded-xl border-0"
-              title="Get a Free Quote"
-            />
+            <QuoteLeadForm service="General Inquiry" source="contact-section" />
           </div>
 
         </div>

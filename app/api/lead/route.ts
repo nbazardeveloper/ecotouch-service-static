@@ -1,25 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 
 /**
- * Receives leads from the site's own forms (e.g. the window-cleaning
- * landing page) instead of the CRM's hosted iframe form.
+ * Receives leads from the site's own forms (QuoteLeadForm) and forwards
+ * them straight into ServiceWizard CRM via its "Lead Incoming" inbound
+ * webhook (Settings → Integrations → Inbound — External → ServiceWizard →
+ * Lead Incoming). Confirmed working 2026-09 with a live test POST — the
+ * endpoint requires `businessId` (not documented on the "Expected Data
+ * Format" card in the ServiceWizard UI, but the API rejects requests
+ * without it) and dedupes incoming leads by phone/email automatically.
  *
- * Forwarding priority:
- *   1. LEAD_WEBHOOK_URL — your future Make.com (or Zapier/n8n) scenario
- *      that pushes into the CRM. Not set yet as of this writing.
- *   2. NEXT_PUBLIC_GOOGLE_SCRIPT_URL — the Apps Script web app the old
- *      site form used to write leads into a Google Sheet. It's still in
- *      .env.local but nothing in the codebase called it anymore, so this
- *      wires it back up as an interim destination until Make is ready.
- *      CAVEAT: the Apps Script itself lives on Google's side, not in this
- *      repo, so its expected field names are unknown here — this sends
- *      { name, phone, zip, service, source, gclid, pageUrl, submittedAt }
- *      as JSON. Submit one test lead and check the Sheet to confirm the
- *      columns land where you expect; adjust the script (or the payload
- *      shape below) if they don't line up.
- *   3. Neither set — leads are only logged server-side, not stored
- *      anywhere durable. Don't run real traffic in this state.
+ * This deliberately bypasses the ServiceWizard *embed form* (the iframe
+ * used elsewhere on the site) and Make.com — this route exists so our own
+ * QuoteLeadForm can fire the Google Ads conversion client-side (same-origin,
+ * see trackFormSubmit() in lib/gtagEvents.ts) AND still land the lead in
+ * the same CRM as every other source, without a cross-origin iframe in the
+ * way of the conversion event.
  */
+
+const SERVICEWIZARD_WEBHOOK_URL =
+  process.env.SERVICEWIZARD_LEAD_WEBHOOK_URL ||
+  "https://us-central1-washw-e2d6c.cloudfunctions.net/adsLeadWebhook";
+
+// From ServiceWizard → Integrations → Ads Integration → "Your Webhook URL"
+// card (same business the Meta Lead Ads → Make.com flow already posts to).
+const SERVICEWIZARD_BUSINESS_ID =
+  process.env.SERVICEWIZARD_BUSINESS_ID || "EcFdKLiEWIbj5NAfmLU5mFWDqF92";
+
 export async function POST(req: NextRequest) {
   let payload: Record<string, unknown>;
 
@@ -32,6 +38,10 @@ export async function POST(req: NextRequest) {
   const name = typeof payload.name === "string" ? payload.name.trim() : "";
   const phone = typeof payload.phone === "string" ? payload.phone.trim() : "";
   const zip = typeof payload.zip === "string" ? payload.zip.trim() : "";
+  const service = typeof payload.service === "string" ? payload.service.trim() : "";
+  const source = typeof payload.source === "string" ? payload.source.trim() : "website";
+  const gclid = typeof payload.gclid === "string" ? payload.gclid.trim() : "";
+  const pageUrl = typeof payload.pageUrl === "string" ? payload.pageUrl.trim() : "";
 
   if (!name || !phone || !zip) {
     return NextResponse.json(
@@ -40,41 +50,51 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const webhookUrl = process.env.LEAD_WEBHOOK_URL || process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL;
-  const destination = process.env.LEAD_WEBHOOK_URL ? "make" : "google-sheet";
+  // ServiceWizard's "Expected Data Format" is name/phone/email/address/
+  // city/state/zip/notes/source/estimatedValue + businessId. We don't
+  // collect email or a full street address in QuoteLeadForm (just zip), so
+  // those are simply omitted rather than sent empty. Service + gclid +
+  // page URL don't have dedicated fields on their side, so they ride along
+  // in `notes` instead of getting silently dropped.
+  const noteLines = [
+    service && `Service requested: ${service}`,
+    gclid && `gclid: ${gclid}`,
+    pageUrl && `Submitted from: ${pageUrl}`,
+  ].filter(Boolean);
 
-  if (!webhookUrl) {
-    // No forwarding destination configured at all. Log so the lead is at
-    // least visible in hosting logs, but this is NOT a durable store.
-    console.warn(
-      "[api/lead] No LEAD_WEBHOOK_URL or NEXT_PUBLIC_GOOGLE_SCRIPT_URL set — lead was received but not forwarded anywhere:",
-      payload
-    );
-    return NextResponse.json({ ok: true, forwarded: false });
-  }
+  const crmPayload = {
+    businessId: SERVICEWIZARD_BUSINESS_ID,
+    name,
+    phone,
+    zip,
+    source,
+    notes: noteLines.join("\n"),
+  };
 
   try {
-    const webhookRes = await fetch(webhookUrl, {
+    const webhookRes = await fetch(SERVICEWIZARD_WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(crmPayload),
     });
+
+    const resultText = await webhookRes.text();
 
     if (!webhookRes.ok) {
       console.error(
-        `[api/lead] Forwarding to ${destination} failed with status ${webhookRes.status}`,
+        `[api/lead] ServiceWizard webhook rejected the lead (status ${webhookRes.status}):`,
+        resultText,
         payload
       );
+      // Still tell the visitor it worked — don't make them resubmit over a
+      // CRM-side hiccup, but this MUST be watched via hosting logs, since a
+      // silent failure here means a real lead never reaches the business.
       return NextResponse.json({ ok: true, forwarded: false });
     }
 
-    return NextResponse.json({ ok: true, forwarded: true, destination });
+    return NextResponse.json({ ok: true, forwarded: true, destination: "servicewizard" });
   } catch (err) {
-    console.error(`[api/lead] Forwarding to ${destination} threw an error:`, err, payload);
-    // Still return ok to the visitor — their submission was received and
-    // logged, the failure is purely on the forwarding side. Surfacing a
-    // hard error here would make them think their request failed
-    // entirely and possibly submit twice.
+    console.error("[api/lead] Forwarding to ServiceWizard threw an error:", err, payload);
     return NextResponse.json({ ok: true, forwarded: false });
   }
 }

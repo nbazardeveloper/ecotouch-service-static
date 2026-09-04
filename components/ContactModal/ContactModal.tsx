@@ -1,5 +1,6 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
+import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
 
 const ContactModal = ({
   isOpen,
@@ -50,13 +51,7 @@ const ContactModal = ({
               </p>
             )}
 
-            <iframe
-              src="https://app.servicewizardapp.com/embed/form/W5lZaWDRLk9ohITzqIwf"
-              width="100%"
-              height="700"
-              className="rounded-xl border-0"
-              title="Get a Free Quote"
-            />
+            <QuoteLeadForm service="General Inquiry" source="contact-modal" />
           </motion.div>
         </div>
       )}

@@ -7,14 +7,9 @@
 /** "Клик по номеру телефона на сайте" conversion action. */
 const PHONE_CLICK_SEND_TO = "AW-18312346180/CnZkCMqbtNwcEMT0gJxE";
 
-// TODO: replace with the real conversion action ID once it's created in
-// Google Ads (Goals → Conversions → New conversion action → Website →
-// "Submit lead form"). Until then this is a placeholder and the
-// gtag('event', 'conversion', ...) call below will silently no-op in
-// Google Ads reporting — but the GA4 'generate_lead' event still fires
-// and shows up in Analytics regardless, so the form is trackable even
-// before the Ads conversion action exists.
-const FORM_SUBMIT_SEND_TO = "AW-18312346180/REPLACE_WITH_REAL_CONVERSION_LABEL";
+// Real conversion action label from Google Ads (Goals → Conversions →
+// "Отправка формы для потенциальных клиентов" → Настройка тега).
+const FORM_SUBMIT_SEND_TO = "AW-18312346180/zX5PCNn-9-0cEMT0gJxE";
 
 function pushGtag(args: unknown[]) {
   if (typeof window === "undefined") return;

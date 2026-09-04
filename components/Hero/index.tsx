@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import GoogleReviewsBadge from "@/components/Common/GoogleReviewsBadge";
+import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
 
 const IFRAME_HEIGHT_CLASSES =
   "w-full h-[clamp(420px,68vh,820px)] md:h-[clamp(420px,58vh,560px)] rounded-xl";
@@ -132,10 +133,10 @@ const Hero = () => {
               </div>
 
               {showForm ? (
-                <iframe
-                  src="https://app.servicewizardapp.com/embed/form/UF5iNeh9Oiv0N0tdgL1X"
-                  className={`${IFRAME_HEIGHT_CLASSES} border-0`}
-                  title="Get Your Free Quote"
+                <QuoteLeadForm
+                  service="General Inquiry"
+                  source="homepage-hero"
+                  phoneDisplay="(224) 446-4506"
                 />
               ) : (
                 <div className={`${IFRAME_HEIGHT_CLASSES} flex flex-col gap-3 bg-white/5 p-4 animate-pulse`}>

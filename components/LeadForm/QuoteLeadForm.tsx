@@ -144,7 +144,6 @@ export default function QuoteLeadForm({
           required
           value={form.name}
           onChange={handleChange}
-          placeholder="Jane Smith"
           className={inputClass}
         />
       </div>
@@ -159,7 +158,6 @@ export default function QuoteLeadForm({
             required
             value={form.phone}
             onChange={handleChange}
-            placeholder="(224) 000-0000"
             className={inputClass}
           />
         </div>
@@ -175,7 +173,6 @@ export default function QuoteLeadForm({
             required
             value={form.zip}
             onChange={handleChange}
-            placeholder="60012"
             className={inputClass}
           />
         </div>
