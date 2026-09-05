@@ -37,25 +37,26 @@ export async function POST(req: NextRequest) {
 
   const name = typeof payload.name === "string" ? payload.name.trim() : "";
   const phone = typeof payload.phone === "string" ? payload.phone.trim() : "";
+  const address = typeof payload.address === "string" ? payload.address.trim() : "";
   const zip = typeof payload.zip === "string" ? payload.zip.trim() : "";
   const service = typeof payload.service === "string" ? payload.service.trim() : "";
   const source = typeof payload.source === "string" ? payload.source.trim() : "website";
   const gclid = typeof payload.gclid === "string" ? payload.gclid.trim() : "";
   const pageUrl = typeof payload.pageUrl === "string" ? payload.pageUrl.trim() : "";
 
-  if (!name || !phone || !zip) {
+  if (!name || !phone || !address || !zip) {
     return NextResponse.json(
-      { error: "Missing required fields: name, phone, zip" },
+      { error: "Missing required fields: name, phone, address, zip" },
       { status: 400 }
     );
   }
 
   // ServiceWizard's "Expected Data Format" is name/phone/email/address/
-  // city/state/zip/notes/source/estimatedValue + businessId. We don't
-  // collect email or a full street address in QuoteLeadForm (just zip), so
-  // those are simply omitted rather than sent empty. Service + gclid +
-  // page URL don't have dedicated fields on their side, so they ride along
-  // in `notes` instead of getting silently dropped.
+  // city/state/zip/notes/source/estimatedValue + businessId. We collect
+  // name/phone/address/zip in QuoteLeadForm (no email/city/state field yet),
+  // so those map straight across. Service + gclid + page URL don't have
+  // dedicated fields on their side, so they ride along in `notes` instead
+  // of getting silently dropped.
   const noteLines = [
     service && `Service requested: ${service}`,
     gclid && `gclid: ${gclid}`,
@@ -66,6 +67,7 @@ export async function POST(req: NextRequest) {
     businessId: SERVICEWIZARD_BUSINESS_ID,
     name,
     phone,
+    address,
     zip,
     source,
     notes: noteLines.join("\n"),

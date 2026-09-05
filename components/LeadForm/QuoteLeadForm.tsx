@@ -7,12 +7,14 @@ import { trackFormSubmit } from "@/lib/gtagEvents";
 type FormState = {
   name: string;
   phone: string;
+  address: string;
   zip: string;
 };
 
 const initialState: FormState = {
   name: "",
   phone: "",
+  address: "",
   zip: "",
 };
 
@@ -73,8 +75,8 @@ export default function QuoteLeadForm({
     e.preventDefault();
     setError(null);
 
-    if (!form.name.trim() || !form.phone.trim() || !form.zip.trim()) {
-      setError("Please enter your name, phone, and ZIP code.");
+    if (!form.name.trim() || !form.phone.trim() || !form.address.trim() || !form.zip.trim()) {
+      setError("Please enter your name, phone, address, and ZIP code.");
       return;
     }
 
@@ -176,6 +178,19 @@ export default function QuoteLeadForm({
             className={inputClass}
           />
         </div>
+      </div>
+
+      <div>
+        <label className={labelClass} htmlFor="address">Service Address *</label>
+        <input
+          id="address"
+          name="address"
+          type="text"
+          required
+          value={form.address}
+          onChange={handleChange}
+          className={inputClass}
+        />
       </div>
 
       {/* gclid travels with the lead but isn't shown to the visitor */}
