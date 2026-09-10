@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     canonical: "https://ecotouchservice.com",
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/images/favicon.ico" },
 };
 
 

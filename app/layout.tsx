@@ -43,6 +43,7 @@ export const metadata: Metadata = {
   keywords:
     "window cleaning Chicago, gutter cleaning Chicago, pressure washing Chicago, soft washing Chicago, exterior cleaning Chicago suburbs, eco-friendly cleaning",
   authors: [{ name: "EcoTouch Service" }],
+  icons: { icon: "/images/favicon.ico" },
   robots: { index: true, follow: true },
   alternates: { canonical: "https://ecotouchservice.com/" },
   openGraph: {
