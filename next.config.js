@@ -25,6 +25,19 @@ const nextConfig = {
       },
     ],
   },
+  // Old service URLs from before the /services/[slug] slugs were renamed
+  // (see components/Footer/footerData.ts for the current slugs). Google
+  // still has these old paths in its crawl history and keeps re-checking
+  // them, logging them as 404s in Search Console — permanent redirects
+  // point that traffic/crawl equity at the pages that replaced them.
+  async redirects() {
+    return [
+      { source: "/services/gutter-cleaning", destination: "/services/gutter-services", permanent: true },
+      { source: "/services/pressure-washing", destination: "/services/pressure-soft-washing", permanent: true },
+      { source: "/services/soft-washing", destination: "/services/pressure-soft-washing", permanent: true },
+      { source: "/services/deck-staining", destination: "/services/deck-fence-maintenance", permanent: true },
+    ];
+  },
 };
 
 module.exports = nextConfig;
