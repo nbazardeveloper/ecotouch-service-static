@@ -8,6 +8,7 @@ import servicesData from "@/app/services/servicesData";
 import testimonialsData from "@/components/Testimonials/testimonialsData";
 import GoogleReviewsBadge from "@/components/Common/GoogleReviewsBadge";
 import faqData from "@/app/faq/faqData";
+import blogData from "@/app/blog/blogData";
 import citiesData from "../citiesData";
 import StickyQuoteCTA from "@/components/LeadForm/StickyQuoteCTA";
 import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
@@ -15,6 +16,7 @@ import ProjectsMap from "@/components/ProjectsMap";
 
 const service = servicesData.find((s) => s.slug === "window-cleaning")!;
 const windowFaq = faqData.find((f) => f.category === "Window Cleaning");
+const relatedPost = blogData.find((p) => p.relatedServiceSlug === "window-cleaning");
 
 // Same dedicated hero background as /window-cleaning-chicago — kept
 // separate from servicesData.heroImage so it doesn't affect /services/window-cleaning.
@@ -219,6 +221,31 @@ export default async function CityWindowCleaningPage({
           </div>
         </div>
       </section>
+
+      {/* ── RELATED GUIDE ── */}
+      {relatedPost && (
+        <section className="py-10 bg-white">
+          <div className="container">
+            <Link
+              href={`/blog/${relatedPost.slug}`}
+              className="group mx-auto flex max-w-[720px] items-start gap-4 rounded-2xl border-2 border-stroke bg-white p-6 hover:border-primary transition-all duration-300"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary text-lg">
+                📖
+              </span>
+              <div>
+                <p className="mb-1 text-xs font-bold uppercase tracking-wider text-primary">
+                  Free Guide
+                </p>
+                <p className="mb-1 text-base font-bold text-black group-hover:text-primary transition-colors leading-snug">
+                  {relatedPost.title}
+                </p>
+                <p className="text-sm text-body-color leading-relaxed">{relatedPost.excerpt}</p>
+              </div>
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* ── BEFORE / AFTER ── */}
       {service.beforeAfterImages && service.beforeAfterImages.length > 0 && (

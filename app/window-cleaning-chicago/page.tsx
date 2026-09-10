@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import faqData from "@/app/faq/faqData";
+import blogData from "@/app/blog/blogData";
 import citiesData from "@/app/window-cleaning/citiesData";
 import ServiceLandingPage from "@/components/ServiceLanding/ServiceLandingPage";
 
@@ -9,6 +10,7 @@ import ServiceLandingPage from "@/components/ServiceLanding/ServiceLandingPage";
 const pilotCitySlugs = new Map(citiesData.map((c) => [c.name, c.slug]));
 
 const windowFaq = faqData.find((f) => f.category === "Window Cleaning");
+const relatedPost = blogData.find((p) => p.relatedServiceSlug === "window-cleaning");
 const pricingFaq = faqData.find((f) => f.category === "Pricing & Discounts");
 const faqItems = [...(windowFaq?.items ?? []), ...(pricingFaq?.items ?? [])];
 
@@ -39,6 +41,7 @@ export default function WindowCleaningChicagoPage() {
       heroSubtitle="Streak-free results with professional equipment and purified water systems. Serving residential homes and commercial businesses across Chicago and the surrounding suburbs."
       heroImage={HERO_IMAGE}
       includedHeading="Residential Window Cleaning in Chicago — Done Right, Every Time"
+      relatedPost={relatedPost}
       faqItems={faqItems}
       faqHeading="Window Cleaning — FAQ"
       leadServiceName="Window Cleaning"

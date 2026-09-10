@@ -56,6 +56,12 @@ export type ServiceLandingPageProps = {
   stickyHeadline?: string;
   /** Optional: map a service-area city name to its own dedicated page, if one exists. */
   resolveCityHref?: (city: string) => string | undefined;
+  /** Optional link card to a relevant blog guide, shown below "What's Included". Omit to skip. */
+  relatedPost?: {
+    slug: string;
+    title: string;
+    excerpt: string;
+  };
   /** Optional B2B block (office buildings, storefronts, property management). Omit to skip. */
   commercialSection?: {
     heading?: string;
@@ -85,6 +91,7 @@ export default function ServiceLandingPage({
   thankYouPath,
   stickyHeadline,
   resolveCityHref,
+  relatedPost,
   commercialSection,
 }: ServiceLandingPageProps) {
   const service = servicesData.find((s) => s.slug === serviceSlug);
@@ -226,6 +233,31 @@ export default function ServiceLandingPage({
           </div>
         </div>
       </section>
+
+      {/* ── RELATED GUIDE ── */}
+      {relatedPost && (
+        <section className="py-10 bg-white">
+          <div className="container">
+            <Link
+              href={`/blog/${relatedPost.slug}`}
+              className="group mx-auto flex max-w-[720px] items-start gap-4 rounded-2xl border-2 border-stroke bg-white p-6 hover:border-primary transition-all duration-300"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary text-lg">
+                📖
+              </span>
+              <div>
+                <p className="mb-1 text-xs font-bold uppercase tracking-wider text-primary">
+                  Free Guide
+                </p>
+                <p className="mb-1 text-base font-bold text-black group-hover:text-primary transition-colors leading-snug">
+                  {relatedPost.title}
+                </p>
+                <p className="text-sm text-body-color leading-relaxed">{relatedPost.excerpt}</p>
+              </div>
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* ── COMMERCIAL ── */}
       {commercialSection && (() => {
