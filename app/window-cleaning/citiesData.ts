@@ -97,6 +97,15 @@ export const citiesData: CityPage[] = [
       "Fox River Grove is a small Metra commuter town — a lot of older homes close to downtown still have their original wood-frame windows, with newer builds further out past Foxford Hills. Being right on the river means we see more mineral spotting here than in towns set back from the water.",
     landmark: "Fox River Grove Metra station",
   },
+  {
+    slug: "wonder-lake",
+    name: "Wonder Lake",
+    county: "McHenry County",
+    driveTimeFromHQ: "~10 min from our Crystal Lake base",
+    blurb:
+      "Wonder Lake's homes ring the private lake itself, so we see more pollen and waterline mineral spotting on ground-floor windows than in towns set back from the water. There's also a lot of single-story ranch homes and lake cottages here, which usually means a faster job than the two-story subdivisions elsewhere in the county.",
+    landmark: "Wonder Lake",
+  },
 ];
 
 export default citiesData;

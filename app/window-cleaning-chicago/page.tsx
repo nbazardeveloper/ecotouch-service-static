@@ -13,14 +13,14 @@ const pricingFaq = faqData.find((f) => f.category === "Pricing & Discounts");
 const faqItems = [...(windowFaq?.items ?? []), ...(pricingFaq?.items ?? [])];
 
 export const metadata: Metadata = {
-  title: "Window Cleaning Chicago | Cook, Will & McHenry County | EcoTouch",
+  title: "Residential Window Cleaning Chicago | Cook, Will & McHenry County | EcoTouch",
   description:
-    "Professional window cleaning in Chicago and Cook, Will & McHenry counties. Streak-free results, eco-friendly products, licensed & insured. 25% off your first service — free quote in 2 hours.",
+    "Professional residential window cleaning in Chicago and Cook, Will & McHenry counties. Streak-free results, eco-friendly products, licensed & insured. 25% off your first service — free quote in 2 hours.",
   alternates: { canonical: "https://ecotouchservice.com/window-cleaning-chicago" },
   openGraph: {
-    title: "Window Cleaning Chicago | EcoTouch Service",
+    title: "Residential Window Cleaning Chicago | EcoTouch Service",
     description:
-      "Streak-free window cleaning across Cook, Will & McHenry counties. 25% off your first service.",
+      "Streak-free residential window cleaning across Cook, Will & McHenry counties. 25% off your first service.",
     url: "https://ecotouchservice.com/window-cleaning-chicago",
     type: "website",
   },
@@ -35,9 +35,10 @@ export default function WindowCleaningChicagoPage() {
   return (
     <ServiceLandingPage
       serviceSlug="window-cleaning"
-      pageTitle="Professional Window Cleaning services in Chicago"
-      heroSubtitle="Streak-free results with professional equipment and purified water systems. Serving homes and businesses across Chicago and the surrounding suburbs."
+      pageTitle="Professional Residential Window Cleaning Services in Chicago"
+      heroSubtitle="Streak-free results with professional equipment and purified water systems. Serving residential homes and commercial businesses across Chicago and the surrounding suburbs."
       heroImage={HERO_IMAGE}
+      includedHeading="Residential Window Cleaning in Chicago — Done Right, Every Time"
       faqItems={faqItems}
       faqHeading="Window Cleaning — FAQ"
       leadServiceName="Window Cleaning"
