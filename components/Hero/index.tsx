@@ -38,7 +38,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative z-10 flex min-h-screen [@media(max-height:820px)]:min-h-fit items-center justify-center overflow-hidden bg-black pt-[160px] pb-8 md:pt-[180px] md:pb-14 [@media(max-height:820px)]:pt-[120px] [@media(max-height:820px)]:pb-8"
+      className="relative z-10 flex min-h-screen [@media(max-height:820px)]:min-h-fit items-center justify-center overflow-hidden bg-black pt-[160px] pb-8 md:pt-[180px] md:pb-14 [@media(max-height:820px)]:pt-[150px] [@media(max-height:820px)]:pb-16 [@media(max-height:820px)]:lg:pt-[230px]"
     >
       {/* BACKGROUND */}
       <div className="absolute inset-0 z-0">
