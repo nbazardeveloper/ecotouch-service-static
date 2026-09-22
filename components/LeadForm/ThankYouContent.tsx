@@ -1,8 +1,9 @@
 import Link from "next/link";
 
 export type ThankYouContentProps = {
-  /** Lowercase service phrase slotted into the confirmation copy, e.g. "gutter cleaning". */
-  serviceName: string;
+  /** Lowercase service phrase slotted into the confirmation copy, e.g. "gutter cleaning".
+   *  Omit for a generic, service-agnostic confirmation (e.g. the universal /thank-you page). */
+  serviceName?: string;
   /** Phone number shown as the primary CTA. */
   phoneDisplay?: string;
   phoneHref?: string;
@@ -31,7 +32,7 @@ export default function ThankYouContent({
           Thanks — your request is in!
         </h1>
         <p className="mb-8 mx-auto max-w-[480px] text-base text-white/60 leading-relaxed">
-          We&apos;ll reach out within 2 hours to confirm your free {serviceName} quote.
+          We&apos;ll reach out within 2 hours to confirm your free {serviceName ? `${serviceName} ` : ""}quote.
           Need it sooner? Call us directly.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">

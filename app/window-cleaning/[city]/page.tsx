@@ -11,7 +11,7 @@ import faqData from "@/app/faq/faqData";
 import blogData from "@/app/blog/blogData";
 import citiesData from "../citiesData";
 import StickyQuoteCTA from "@/components/LeadForm/StickyQuoteCTA";
-import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
+import HousecallProLeadForm from "@/components/LeadForm/HousecallProLeadForm";
 import ProjectsMap from "@/components/ProjectsMap";
 
 const service = servicesData.find((s) => s.slug === "window-cleaning")!;
@@ -367,11 +367,7 @@ export default async function CityWindowCleaningPage({
             </div>
 
             <div className="rounded-2xl bg-white/5 border border-white/10 p-6 md:p-8">
-              <QuoteLeadForm
-                service="Window Cleaning"
-                source={`window-cleaning-${cityData.slug}-landing`}
-                thankYouPath="/window-cleaning-chicago/thank-you"
-              />
+              <HousecallProLeadForm />
             </div>
           </div>
         </div>

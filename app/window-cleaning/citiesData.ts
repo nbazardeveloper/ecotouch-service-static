@@ -106,6 +106,24 @@ export const citiesData: CityPage[] = [
       "Wonder Lake's homes ring the private lake itself, so we see more pollen and waterline mineral spotting on ground-floor windows than in towns set back from the water. There's also a lot of single-story ranch homes and lake cottages here, which usually means a faster job than the two-story subdivisions elsewhere in the county.",
     landmark: "Wonder Lake",
   },
+  {
+    slug: "harvard",
+    name: "Harvard",
+    county: "McHenry County",
+    driveTimeFromHQ: "~25 min from our Crystal Lake base",
+    blurb:
+      "Harvard sits at the northern edge of McHenry County, with older homes ringing the downtown square — home to Harmilda, the town's fiberglass dairy cow — and newer farmhouses on larger lots further out. Rural properties here tend to collect more dust and pollen between visits than in-town homes on smaller lots.",
+    landmark: "Harvard Milk Days Square",
+  },
+  {
+    slug: "island-lake",
+    name: "Island Lake",
+    county: "McHenry / Lake County",
+    driveTimeFromHQ: "~20 min from our Crystal Lake base",
+    blurb:
+      "Island Lake is built around a chain of connected lakes and canals off the Fox River, so most homes here have waterfront or canal-front exposure. That means more humidity and algae buildup on screens and lower panes than we typically see in towns set back from the water.",
+    landmark: "Fox River & Island Lake canals",
+  },
 ];
 
 export default citiesData;

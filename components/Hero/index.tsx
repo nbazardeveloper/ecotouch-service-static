@@ -3,13 +3,13 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import GoogleReviewsBadge from "@/components/Common/GoogleReviewsBadge";
-import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
+import HousecallProLeadForm from "@/components/LeadForm/HousecallProLeadForm";
 
 const IFRAME_HEIGHT_CLASSES =
   "w-full h-[clamp(420px,68vh,820px)] md:h-[clamp(420px,58vh,560px)] rounded-xl";
 
 const Hero = () => {
-  // The quote form is a heavy third-party iframe (ServiceWizardApp) and it's
+  // The quote form is a heavy third-party iframe (Housecall Pro) and it's
   // the very first thing rendered above the fold. Loading it immediately
   // competes for bandwidth with the hero image and fonts, which are more
   // critical for perceived speed / LCP. Deferring it until the page has
@@ -108,36 +108,15 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45 }}
           >
-            {/* Eye-catching first-visit discount badge — the strongest, no-conditions offer */}
-            <motion.a
-              href="#pricing"
-              className="absolute -top-3 -right-3 sm:-top-5 sm:-right-5 z-20 flex h-16 w-16 sm:h-24 sm:w-24 rotate-6 flex-col items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-yellow-400 to-orange-500 shadow-2xl hover:rotate-0 transition-transform"
-              animate={{ scale: [1, 1.08, 1] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <span className="text-base sm:text-2xl font-extrabold leading-none text-black">25%</span>
-              <span className="mt-0.5 text-center text-[7px] sm:text-[9px] font-bold leading-tight text-black">
-                OFF YOUR<br />FIRST VISIT
-              </span>
-            </motion.a>
-
             <div className="rounded-2xl border border-white/10 bg-[#1E232E] p-3 md:p-4 shadow-2xl overflow-hidden">
               <div className="mb-3 text-center">
                 <span className="inline-block bg-primary text-white text-[10px] font-bold tracking-[0.12em] uppercase px-3 py-1 rounded mb-2">
-                  Free Estimate
+                  25% Off First Service
                 </span>
-                <h3 className="text-white text-[18px] font-bold leading-tight">
-                  Get Your Free Quote
-                </h3>
-                <p className="text-white/50 text-[11px] mt-0.5">Response within 2 hours</p>
               </div>
 
               {showForm ? (
-                <QuoteLeadForm
-                  service="General Inquiry"
-                  source="homepage-hero"
-                  phoneDisplay="(224) 446-4506"
-                />
+                <HousecallProLeadForm />
               ) : (
                 <div className={`${IFRAME_HEIGHT_CLASSES} flex flex-col gap-3 bg-white/5 p-4 animate-pulse`}>
                   <div className="h-9 rounded-lg bg-white/10" />

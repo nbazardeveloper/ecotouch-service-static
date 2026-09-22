@@ -235,6 +235,57 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-often-should-you-clean-your-gutters",
+    title: "How Often Should You Clean Your Gutters? A Realistic Schedule",
+    metaTitle: "How Often Should You Clean Your Gutters? | EcoTouch Service",
+    metaDescription:
+      "Twice a year is the standard advice, but the right schedule depends on your trees and roofline. Here's how to tell when your gutters actually need attention.",
+    excerpt:
+      "\"Twice a year\" is the textbook answer, but it's not right for every home. Here's how to figure out the schedule your house actually needs.",
+    publishDate: "2026-09-08",
+    readTime: "5 min read",
+    category: "Gutter Cleaning",
+    relatedServiceSlug: "gutter-services",
+    coverImage: "/images/services/guttercleaning.webp",
+    keywords: [
+      "how often should you clean your gutters",
+      "how often to clean gutters",
+      "signs your gutters need cleaning",
+      "what happens if you don't clean your gutters",
+      "gutter cleaning frequency",
+    ],
+    sections: [
+      {
+        heading: "The standard answer: twice a year — but it's a starting point, not a rule",
+        paragraphs: [
+          "Most guidance settles on spring and fall — once after seed pods and helicopter leaves drop in late spring, and again after the main leaf-fall in late autumn. That schedule works well for an average home with a few nearby trees and a straightforward roofline.",
+          "It's not the right number for every house, though. A property surrounded by mature oaks or pines can need attention three or four times a year, while a home with no overhanging trees and a simple roof can sometimes stretch to once a year without issues. The real driver isn't the calendar — it's how much debris actually lands on your roof.",
+        ],
+      },
+      {
+        heading: "Signs your gutters need cleaning now, regardless of the calendar",
+        paragraphs: [
+          "Water spilling over the edge during rain instead of running through the downspout is the clearest sign — it means something is already blocking the channel. Visible plant growth, sagging sections, or gutters that look like they're pulling away from the fascia are also signs of standing water sitting in them longer than it should.",
+          "Pests are another tell: gutters packed with wet leaves are a common nesting spot for mosquitoes, birds, and rodents. If you're noticing more activity around the roofline than usual, clogged gutters are a common cause.",
+        ],
+      },
+      {
+        heading: "What happens if you skip it",
+        paragraphs: [
+          "Clogged gutters don't just overflow — the standing water and weight of wet debris can pull gutters loose from the fascia board, and overflow running down the siding is one of the more common causes of basement and foundation water intrusion, since it dumps water right at the foundation instead of routing it away through the downspout.",
+          "In winter, water that can't drain properly is also what leads to ice dams — heavy ridges of ice that back up under roof shingles and cause interior leaks. A gutter clog in November is often the direct cause of a ceiling stain discovered in January.",
+        ],
+      },
+      {
+        heading: "If you're tired of tracking the schedule yourself",
+        paragraphs: [
+          "Gutter guards don't eliminate maintenance entirely, but they cut down dramatically on how often full cleanings are needed by keeping larger debris from settling into the channel in the first place — worth considering if your property has heavy tree cover and you'd rather not think about the calendar at all.",
+          "We offer seasonal gutter cleaning on a schedule matched to your property, plus gutter guard installation for homes that want to cut back on how often they need it done, across Chicago and the surrounding suburbs.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;

@@ -1,6 +1,6 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
-import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
+import HousecallProLeadForm from "@/components/LeadForm/HousecallProLeadForm";
 
 const ContactModal = ({
   isOpen,
@@ -41,17 +41,13 @@ const ContactModal = ({
               </svg>
             </button>
 
-            <h3 className="mb-2 text-2xl font-bold text-white text-center">
-              Get a Free Quote
-            </h3>
-
             {loyaltyProgram && (
               <p className="mb-4 text-center text-sm font-semibold text-primary">
                 Program: {loyaltyProgram}
               </p>
             )}
 
-            <QuoteLeadForm service="General Inquiry" source="contact-modal" />
+            <HousecallProLeadForm />
           </motion.div>
         </div>
       )}

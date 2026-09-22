@@ -1,5 +1,5 @@
 import { contactItems } from "@/components/Contact/contactData";
-import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
+import HousecallProLeadForm from "@/components/LeadForm/HousecallProLeadForm";
 
 export default function ContactPage() {
   return (
@@ -51,8 +51,8 @@ export default function ContactPage() {
             </div>
 
             {/* RIGHT — Form */}
-            <div className="w-full flex-1 rounded-2xl bg-[#1E232E] p-4 md:p-6 border border-white/10 shadow-one mx-auto">
-              <QuoteLeadForm service="General Inquiry" source="contact-page" />
+            <div className="w-full max-w-[560px] mx-auto lg:mx-0">
+              <HousecallProLeadForm />
             </div>
 
           </div>

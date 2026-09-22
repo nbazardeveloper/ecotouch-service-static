@@ -7,23 +7,23 @@ const SingleFeature = ({ feature }: { feature: ServiceFeature }) => {
   const { icon, title, paragraph, path } = feature;
 
   const cardContent = (
-    <div className="group h-full rounded-xl bg-white p-8 shadow-one hover:shadow-two duration-300 dark:bg-dark text-center border border-stroke/50 flex flex-col hover:bg-primary transition-colors cursor-pointer">
+    <div className="group h-full rounded-xl bg-primary p-8 shadow-one hover:shadow-two duration-300 text-center border border-stroke/50 flex flex-col hover:bg-white transition-colors cursor-pointer">
       {/* Icon */}
-      <div className="mx-auto mb-8 flex h-[70px] w-[70px] items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-white/20">
+      <div className="mx-auto mb-8 flex h-[70px] w-[70px] items-center justify-center rounded-2xl bg-white/20 text-white transition-all duration-300 group-hover:bg-primary/10 group-hover:text-primary">
         {icon}
       </div>
 
       {/* Text */}
-      <h3 className="mb-4 text-xl font-bold text-black dark:text-white transition-colors duration-300 group-hover:text-white">
+      <h3 className="mb-4 text-xl font-bold text-white transition-colors duration-300 group-hover:text-black">
         {title}
       </h3>
-      <p className="text-base font-medium leading-relaxed text-body-color mb-6 flex-grow transition-colors duration-300 group-hover:text-white/80">
+      <p className="text-base font-medium leading-relaxed text-white/80 mb-6 flex-grow transition-colors duration-300 group-hover:text-body-color">
         {paragraph}
       </p>
 
       {/* CTA */}
       <div className="mt-auto">
-        <span className="text-sm font-bold uppercase tracking-wider text-primary transition-colors duration-300 group-hover:text-white">
+        <span className="text-sm font-bold uppercase tracking-wider text-white transition-colors duration-300 group-hover:text-primary">
           Learn More →
         </span>
       </div>

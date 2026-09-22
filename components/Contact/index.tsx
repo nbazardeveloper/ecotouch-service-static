@@ -2,7 +2,7 @@
 
 import { contactItems } from "./contactData";
 import { trackPhoneClick } from "@/lib/gtagEvents";
-import QuoteLeadForm from "@/components/LeadForm/QuoteLeadForm";
+import HousecallProLeadForm from "@/components/LeadForm/HousecallProLeadForm";
 
 const Contact = () => {
   return (
@@ -51,8 +51,8 @@ const Contact = () => {
           </div>
 
           {/* RIGHT — Form */}
-          <div className="w-full flex-1 rounded-2xl bg-black/30 p-4 md:p-6 border border-white/10 shadow-one mx-auto">
-            <QuoteLeadForm service="General Inquiry" source="contact-section" />
+          <div className="w-full max-w-[560px] rounded-2xl bg-black/30 p-4 md:p-6 border border-white/10 shadow-one mx-auto lg:mx-0">
+            <HousecallProLeadForm />
           </div>
 
         </div>
