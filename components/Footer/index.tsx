@@ -69,6 +69,7 @@ const Footer = () => {
                   href="https://www.facebook.com/share/1Qwtd2W8FM/?mibextid=wwXIfr" 
                   target="_blank" 
                   rel="noopener noreferrer"
+                  aria-label="EcoTouch Service on Facebook"
                   className="text-white/70 hover:text-primary transition-colors duration-300"
                 >
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
@@ -79,6 +80,7 @@ const Footer = () => {
                   href="https://www.instagram.com/ecotouch_service?igsh=bDhpbWVucHdidjhu&utm_source=qr"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="EcoTouch Service on Instagram"
                   className="text-white/70 hover:text-primary transition-colors duration-300"
                 >
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

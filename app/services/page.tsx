@@ -59,7 +59,7 @@ export default function ServicesPage() {
                     alt={service.title}
                     width={64}
                     height={64}
-                    className="h-16 w-16"
+                    className="h-16 w-16 object-contain"
                   />
                 </div>
                 <h3 className="mb-4 text-xl font-bold text-black transition-colors duration-300 group-hover:text-white">
