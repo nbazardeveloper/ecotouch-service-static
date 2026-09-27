@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import SectionTitle from "../Common/SectionTitle";
 import SingleTestimonial from "./SingleTestimonial";
 import testimonialsData from "./testimonialsData";
@@ -17,8 +18,18 @@ const Testimonials = () => {
   return (
     <section
       id="testimonials"
-      className="relative z-10 py-16 md:py-20 lg:py-28 bg-[url('/images/hero/customersSay.webp')] bg-cover bg-center bg-no-repeat"
+      className="relative z-10 py-16 md:py-20 lg:py-28"
     >
+      {/* Фон через next/image, а не CSS-фоном: CSS-фон качался в
+          полном размере сразу при загрузке страницы, а так он ленивый и
+          уменьшен под ширину экрана. */}
+      <Image
+        src="/images/hero/customersSay.webp"
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-10 object-cover"
+      />
       {/* Затемняющий оверлей */}
       <div className="absolute inset-0 bg-black/75" />
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SectionTitle from "../Common/SectionTitle";
 import whyChooseUsData from "./whyChooseUsData";
 import { openContactModal } from "@/lib/contactModal";
@@ -11,6 +11,28 @@ const WhyChooseUs = () => {
   // него плавным fade-in, когда реально начало воспроизводиться — так на
   // медленной сети не будет ни пустого места, ни рывка при подмене кадра.
   const [videoPlaying, setVideoPlaying] = useState(false);
+  // Ролик весит ~2.4 МБ и раньше качался сразу при открытии страницы
+  // (preload="auto"), хотя блок далеко внизу — на мобильном это была
+  // самая тяжёлая загрузка на главной. Теперь src подставляется только
+  // когда блок подъезжает к экрану; до этого виден постер.
+  const videoBoxRef = useRef<HTMLDivElement>(null);
+  const [loadVideo, setLoadVideo] = useState(false);
+
+  useEffect(() => {
+    const el = videoBoxRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoadVideo(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section id="why-choose-us" className="py-16 md:py-20 lg:py-28 bg-white">
@@ -29,26 +51,30 @@ const WhyChooseUs = () => {
               единственная комбинация, которую все браузеры разрешают
               воспроизводить без клика пользователя. */}
           <div className="w-full lg:w-[540px] shrink-0">
-            <div className="relative aspect-[4/5] lg:aspect-[3/4] overflow-hidden rounded-3xl shadow-one bg-black">
-              <video
-                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-                  videoPlaying ? "opacity-100" : "opacity-0"
-                }`}
-                src="/videos/why-us.mp4"
-                poster="/images/why-choose-us/why-us-poster.webp"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                onPlaying={() => setVideoPlaying(true)}
-              />
+            <div ref={videoBoxRef} className="relative aspect-[4/5] lg:aspect-[3/4] overflow-hidden rounded-3xl shadow-one bg-black">
+              {loadVideo && (
+                <video
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                    videoPlaying ? "opacity-100" : "opacity-0"
+                  }`}
+                  src="/videos/why-us.mp4"
+                  poster="/images/why-choose-us/why-us-poster.webp"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  onPlaying={() => setVideoPlaying(true)}
+                />
+              )}
               {/* Фото-заглушка поверх видео, пока оно не готово к показу.
                   Тот же файл, что и poster у <video>, — не лишняя загрузка,
                   а гарантия отсутствия "мигания" на слабом соединении. */}
               <img
                 src="/images/why-choose-us/why-us-poster.webp"
                 alt="Beautifully maintained home exterior"
+                loading="lazy"
+                decoding="async"
                 className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
                   videoPlaying ? "opacity-0" : "opacity-100"
                 }`}

@@ -30,6 +30,19 @@ const nextConfig = {
   // still has these old paths in its crawl history and keeps re-checking
   // them, logging them as 404s in Search Console — permanent redirects
   // point that traffic/crawl equity at the pages that replaced them.
+  // Files in /public (images, video, fonts) were served with max-age=0, so
+  // repeat visitors re-downloaded them every time (PageSpeed: "serve static
+  // assets with an efficient cache policy"). They aren't content-hashed, so
+  // this uses 30 days rather than a year — a replaced file under the same
+  // name still reaches visitors within a month.
+  async headers() {
+    const cache = [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }];
+    return [
+      { source: "/images/:path*", headers: cache },
+      { source: "/videos/:path*", headers: cache },
+      { source: "/fonts/:path*", headers: cache },
+    ];
+  },
   async redirects() {
     return [
       { source: "/services/gutter-cleaning", destination: "/services/gutter-services", permanent: true },

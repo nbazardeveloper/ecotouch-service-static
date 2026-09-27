@@ -13,11 +13,16 @@ export default function HousecallProLeadForm({ className }: { className?: string
 
   return (
     <div className={className}>
-      <Script id="hcp-lead-capture-script" src={HCP_SCRIPT_SRC} strategy="afterInteractive" async />
+      {/* lazyOnload + loading="lazy": this form is also rendered in the
+          Contact section at the bottom of long pages, where loading it
+          eagerly cost mobile visitors seconds of main-thread time for a
+          form most of them never scroll to. */}
+      <Script id="hcp-lead-capture-script" src={HCP_SCRIPT_SRC} strategy="lazyOnload" />
       <iframe
         id={`hcp-lead-iframe-${reactId}`}
         title="Request a quote"
         src={HCP_FORM_SRC}
+        loading="lazy"
         style={{ border: "none", width: "100%", height: 640 }}
       />
     </div>

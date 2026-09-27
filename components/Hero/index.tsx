@@ -9,30 +9,37 @@ const IFRAME_HEIGHT_CLASSES =
   "w-full h-[clamp(420px,68vh,820px)] md:h-[clamp(420px,58vh,560px)] rounded-xl";
 
 const Hero = () => {
-  // The quote form is a heavy third-party iframe (Housecall Pro) and it's
-  // the very first thing rendered above the fold. Loading it immediately
-  // competes for bandwidth with the hero image and fonts, which are more
-  // critical for perceived speed / LCP. Deferring it until the page has
-  // finished its own load (plus a short buffer) keeps the initial paint
-  // fast while still getting the form in front of the visitor within a
-  // second or two — a skeleton placeholder holds the exact same height so
+  // The quote form is a heavy third-party iframe (Housecall Pro). Loading
+  // it during page load was the single biggest main-thread cost on mobile
+  // (PageSpeed: ~2.7s TBT, LCP pushed past 15s). It now loads on the
+  // visitor's first scroll/tap/keypress — which on a phone happens before
+  // they reach the form, since it sits below the headline — or after a
+  // few idle seconds as a fallback. The skeleton holds the same height so
   // there's no layout shift when it swaps in.
   const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
+    const events = ["scroll", "pointerdown", "touchstart", "keydown", "mousemove"] as const;
     let timer: ReturnType<typeof setTimeout>;
     const reveal = () => {
-      timer = setTimeout(() => setShowForm(true), 400);
+      setShowForm(true);
+      cleanup();
     };
-    if (document.readyState === "complete") {
-      reveal();
-    } else {
-      window.addEventListener("load", reveal, { once: true });
-    }
-    return () => {
-      window.removeEventListener("load", reveal);
+    const cleanup = () => {
+      events.forEach((e) => window.removeEventListener(e, reveal));
+      window.removeEventListener("load", startFallback);
       clearTimeout(timer);
     };
+    const startFallback = () => {
+      timer = setTimeout(reveal, 6000);
+    };
+    events.forEach((e) => window.addEventListener(e, reveal, { once: true, passive: true }));
+    if (document.readyState === "complete") {
+      startFallback();
+    } else {
+      window.addEventListener("load", startFallback, { once: true });
+    }
+    return cleanup;
   }, []);
 
   return (
@@ -43,32 +50,26 @@ const Hero = () => {
       {/* BACKGROUND */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 z-[1] bg-gradient-to-r from-black/70 via-black/50 to-black/15" />
-        <motion.div
-          initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
-          className="relative h-full w-full"
-        >
+        {/* No fade-in on the background or headline: both are LCP
+            candidates, and starting them at opacity 0 meant nothing counted
+            as painted until JS hydrated and the animation finished. */}
+        <div className="relative h-full w-full">
           <Image
             src="/images/hero/cleaning-bg.webp"
             alt="Exterior cleaning"
             fill
             priority
+            sizes="100vw"
             className="object-cover opacity-50"
           />
-        </motion.div>
+        </div>
       </div>
 
       <div className="container relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-16">
 
           {/* LEFT */}
-          <motion.div
-            className="flex-1 text-white text-center lg:text-left"
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
+          <div className="flex-1 text-white text-center lg:text-left">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 mb-4">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
               <span className="text-[11px] font-semibold text-white tracking-wider uppercase">
@@ -99,7 +100,7 @@ const Hero = () => {
             >
               Get My Free Quote — 25% Off First Service →
             </a>
-          </motion.div>
+          </div>
 
           {/* RIGHT: Form */}
           <motion.div
