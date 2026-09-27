@@ -18,6 +18,9 @@ function formatDate(iso: string) {
     year: "numeric",
     month: "long",
     day: "numeric",
+    // publishDate is date-only ISO, which parses as UTC midnight — format in
+    // UTC too, or US time zones render it as the previous day.
+    timeZone: "UTC",
   });
 }
 

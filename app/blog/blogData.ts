@@ -286,6 +286,76 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-much-does-window-cleaning-cost-chicago",
+    title: "How Much Does Window Cleaning Cost in Chicago? What Actually Drives the Price",
+    metaTitle: "How Much Does Window Cleaning Cost in Chicago? | EcoTouch Service",
+    metaDescription:
+      "Window cleaning prices in Chicago depend on window count, height, access and add-ons like screens and tracks. Here's what affects your quote and how to lower it.",
+    excerpt:
+      "Two houses on the same street can get very different window cleaning quotes. Here's what actually goes into the price, and how to keep it down.",
+    publishDate: "2026-09-26",
+    readTime: "6 min read",
+    category: "Window Cleaning",
+    relatedServiceSlug: "window-cleaning",
+    coverImage: "/images/services/windowcleaning.webp",
+    keywords: [
+      "how much does window cleaning cost",
+      "window cleaning cost chicago",
+      "window cleaning prices",
+      "cost to clean windows inside and out",
+      "window cleaning near me price",
+      "residential window cleaning cost",
+    ],
+    sections: [
+      {
+        heading: "Why there's no single price per window",
+        paragraphs: [
+          "Most homeowners start by searching for a price per window, but professional cleaners rarely quote that way. A small bathroom window and a two-story great-room window count as \"one window,\" yet one takes a minute and the other can take fifteen with ladders or a water-fed pole. That's why a quote is usually based on the whole house: how many panes, how big they are, and how hard they are to reach.",
+          "Our residential window cleaning starts at $149. Where your home lands above that depends on the factors below, and we always give you the final number before any work begins.",
+        ],
+      },
+      {
+        heading: "The five things that change your quote the most",
+        paragraphs: [
+          "Number and size of windows. More glass means more time. French windows with lots of small divided panes take noticeably longer than a single large pane of the same overall size.",
+          "Height and access. Ground-floor windows are the fastest. Second- and third-story glass, windows over landscaping or a steep slope, and high great-room or foyer windows need extra equipment and care, so they cost more.",
+          "Inside, outside or both. Exterior-only cleaning is the lower-cost option. Inside and out is the most popular choice because interior glass collects fingerprints, cooking film and pet smudges that an exterior wash can't touch.",
+          "Screens, tracks and sills. Removing and washing screens and vacuuming and wiping tracks and sills adds time, but it's what makes the job look finished. Clean glass framed by a dusty track and a gray screen still looks dirty.",
+          "Condition of the glass. Windows that haven't been cleaned in years, hard water spotting from sprinklers, and paint or stucco left after construction all take specialty work beyond a standard wash.",
+        ],
+      },
+      {
+        heading: "Add-ons that are priced separately",
+        paragraphs: [
+          "Some services go beyond a regular cleaning and are quoted on their own: hard water stain removal, post-construction cleaning, storm window disassembly, skylights, window wells, and screen repair or replacement (which starts at $25 per screen).",
+          "If you know one of these applies to your home, mention it when you request a quote. It helps us give you an accurate number up front instead of a surprise on the day of the job.",
+        ],
+      },
+      {
+        heading: "Is professional window cleaning worth the cost?",
+        paragraphs: [
+          "For a one-story home with easy access, a careful homeowner can get decent results with a squeegee and some patience. The math changes with second-story windows. Ladder falls are one of the most common causes of serious home injuries, and a professional crew brings the right equipment and insurance for high glass.",
+          "There's also the quality difference. Chicago-area tap water is hard, which is why DIY windows often look clean when wet and streaky once they dry. We use purified water systems that leave no mineral residue, so the glass stays clear longer.",
+        ],
+      },
+      {
+        heading: "How to lower your window cleaning bill",
+        paragraphs: [
+          "Book on a schedule. Windows cleaned once or twice a year are faster to clean than windows left for several years, and our Home Care Club members save 15–20% with an annual plan.",
+          "Bundle services. Booking a house wash together with window cleaning gets you 50% off the exterior window cleaning, since the crew is already on site. First-time customers also get 25% off their first service, and neighbors who book together can save up to 25%.",
+          "Pick the right season. Spring and fall are the busiest months. If your schedule is flexible, ask about open dates in late summer or early winter.",
+        ],
+      },
+      {
+        heading: "Get an exact price for your home",
+        paragraphs: [
+          "The fastest way to know what window cleaning will cost for your house is a free quote. Tell us roughly how many windows you have, whether you want inside and out, and whether screens and tracks should be included, and we'll give you a clear price with no obligation.",
+          "EcoTouch Service cleans residential and commercial windows across Chicago and the suburbs, from Crystal Lake and McHenry County to the North Shore.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;

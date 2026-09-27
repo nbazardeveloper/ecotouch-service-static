@@ -124,6 +124,15 @@ export const citiesData: CityPage[] = [
       "Island Lake is built around a chain of connected lakes and canals off the Fox River, so most homes here have waterfront or canal-front exposure. That means more humidity and algae buildup on screens and lower panes than we typically see in towns set back from the water.",
     landmark: "Fox River & Island Lake canals",
   },
+  {
+    slug: "lakewood",
+    name: "Lakewood",
+    county: "McHenry County",
+    driveTimeFromHQ: "~10 min from our Crystal Lake base",
+    blurb:
+      "Lakewood borders Crystal Lake's west shore, and a lot of it is larger custom homes on wooded lots and in golf-course neighborhoods like Turnberry. Those homes tend to have tall great-room windows, transoms and walls of glass facing the lake or the fairway, so most Lakewood jobs are about safe access to high glass rather than a quick ground-floor wash.",
+    landmark: "Crystal Lake west shore & Turnberry",
+  },
 ];
 
 export default citiesData;
