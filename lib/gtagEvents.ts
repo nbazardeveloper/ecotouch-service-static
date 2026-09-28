@@ -31,9 +31,8 @@ export function trackPhoneClick() {
 }
 
 /**
- * Fire on successful lead-form submit (not on thank-you page load) so the
- * conversion timestamp matches the actual action and doesn't depend on a
- * full page navigation completing. `value` is a rough per-lead estimate —
+ * Fire once per Housecall Pro lead-form submit — called from
+ * ThankYouConversion after HCP's in-iframe redirect to our thank-you page. `value` is a rough per-lead estimate —
  * adjust once you know real close rates.
  */
 export function trackFormSubmit(serviceName = "Window Cleaning") {

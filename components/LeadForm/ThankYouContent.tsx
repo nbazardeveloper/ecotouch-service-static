@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThankYouConversion from "./ThankYouConversion";
 
 export type ThankYouContentProps = {
   /** Lowercase service phrase slotted into the confirmation copy, e.g. "gutter cleaning".
@@ -9,14 +10,9 @@ export type ThankYouContentProps = {
   phoneHref?: string;
 };
 
-// NOTE: this page intentionally does NOT fire a Google Ads conversion —
-// that happens on successful form submit (see trackFormSubmit() in
-// lib/gtagEvents.ts, called from QuoteLeadForm.tsx) so the conversion
-// timestamp matches the real action instead of depending on this page
-// finishing its navigation. If you later prefer a page-view-based
-// conversion instead, remove the submit-time trackFormSubmit() call and
-// add the gtag conversion snippet here instead — don't run both, or leads
-// will be double-counted.
+// The Google Ads form conversion fires from <ThankYouConversion />: HCP's
+// post-submit redirect lands on this page inside the lead-form iframe, which
+// then breaks out to the top window and tracks once (see that component).
 export default function ThankYouContent({
   serviceName,
   phoneDisplay = "(224) 446-4506",
@@ -24,6 +20,7 @@ export default function ThankYouContent({
 }: ThankYouContentProps) {
   return (
     <section className="relative bg-[#1E232E] pt-48 pb-24 min-h-[70vh] flex items-center">
+      <ThankYouConversion serviceName={serviceName} />
       <div className="container text-center">
         <span className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary text-2xl text-white mx-auto">
           ✓
