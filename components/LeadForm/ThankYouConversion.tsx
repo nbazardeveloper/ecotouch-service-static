@@ -8,10 +8,19 @@ import { trackFormSubmit } from "@/lib/gtagEvents";
 // direct visit / refresh of /thank-you doesn't count as a lead).
 const PENDING_KEY = "hcp_lead_pending";
 
+/** Mark the next top-level thank-you page load as a real lead submit. */
+export function markLeadPending() {
+  try {
+    sessionStorage.setItem(PENDING_KEY, "1");
+  } catch {}
+}
+
 /**
- * Housecall Pro's "redirect after submit" loads our thank-you page INSIDE the
- * lead-form iframe. Since that page is now same-origin with the parent, we
- * break out to the top window and fire the conversion there, once.
+ * Fallback for when Housecall Pro's "redirect after submit" loads our thank-you
+ * page INSIDE the lead-form iframe (normally HousecallProLeadForm handles the
+ * hcp:redirect message and navigates the top window itself). Since that page
+ * is same-origin with the parent, we break out to the top window and fire the
+ * conversion there, once.
  */
 export default function ThankYouConversion({ serviceName }: { serviceName?: string }) {
   useEffect(() => {
@@ -19,7 +28,7 @@ export default function ThankYouConversion({ serviceName }: { serviceName?: stri
 
     if (window.self !== window.top) {
       try {
-        sessionStorage.setItem(PENDING_KEY, "1");
+        markLeadPending();
         window.top!.location.href = window.location.href;
         return;
       } catch {
