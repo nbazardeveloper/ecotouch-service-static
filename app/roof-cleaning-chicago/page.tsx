@@ -49,6 +49,21 @@ export default function RoofCleaningChicagoPage() {
       pageTitle="Roof Cleaning & Soft Washing in Chicago"
       heroSubtitle="Get rid of black streaks, algae, moss and lichen without damaging your shingles. Low-pressure soft washing for homes across Chicago and the surrounding suburbs."
       includedHeading="Roof Cleaning — Safe for Shingles, Tough on Algae"
+      extraSection={{
+        eyebrow: "Roof Soft Washing",
+        heading: "How We Clean Roofs Without Damaging Them",
+        paragraph:
+          "Black streaks, green moss and crusty lichen aren't just dirt — they're living growth that holds moisture against your shingles and spreads every season. Pressure washing blasts off the protective granules, so we soft wash instead: a low-pressure treatment that kills the growth at the root, then a gentle rinse.",
+        points: [
+          "Black streaks and algae removed from asphalt shingles",
+          "Moss and lichen treated at the root, not just scraped off",
+          "Low pressure only — no stripped granules or lifted shingles",
+          "Landscaping pre-wet, protected and rinsed afterward",
+          "Gutters and downspouts checked so runoff drains properly",
+          "Free estimate with the final price confirmed before work starts",
+        ],
+        ctaLabel: "Get a Free Roof Cleaning Quote",
+      }}
       faqItems={faqItems}
       faqHeading="Roof Cleaning — FAQ"
       leadServiceName="Roof Cleaning"
