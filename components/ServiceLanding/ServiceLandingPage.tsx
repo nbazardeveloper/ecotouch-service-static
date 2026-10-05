@@ -62,6 +62,14 @@ export type ServiceLandingPageProps = {
     title: string;
     excerpt: string;
   };
+  /** Optional extra service block (e.g. a secondary ad keyword like "Gutter Repair"), shown below "What's Included". Omit to skip. */
+  extraSection?: {
+    eyebrow: string;
+    heading: string;
+    paragraph: string;
+    points: string[];
+    ctaLabel?: string;
+  };
   /** Optional B2B block (office buildings, storefronts, property management). Omit to skip. */
   commercialSection?: {
     heading?: string;
@@ -92,6 +100,7 @@ export default function ServiceLandingPage({
   stickyHeadline,
   resolveCityHref,
   relatedPost,
+  extraSection,
   commercialSection,
 }: ServiceLandingPageProps) {
   const service = servicesData.find((s) => s.slug === serviceSlug);
@@ -233,6 +242,39 @@ export default function ServiceLandingPage({
           </div>
         </div>
       </section>
+
+      {/* ── EXTRA SERVICE BLOCK ── */}
+      {extraSection && (
+        <section className="py-16 bg-white">
+          <div className="container">
+            <div className="max-w-[720px] mx-auto flex flex-col items-center text-center">
+              <span className="inline-block mb-3 text-sm font-bold uppercase tracking-widest text-primary">
+                {extraSection.eyebrow}
+              </span>
+              <h2 className="mb-5 text-3xl font-bold text-black sm:text-4xl leading-tight">
+                {extraSection.heading}
+              </h2>
+              <p className="mb-6 text-base leading-relaxed text-body-color">
+                {extraSection.paragraph}
+              </p>
+              <ul className="space-y-3 mb-8 inline-block text-left">
+                {extraSection.points.map((point, i) => (
+                  <li key={i} className="flex items-start gap-3 text-base text-body-color">
+                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-white text-[10px] font-bold">✓</span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#quote-form"
+                className="btn-animate inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-[15px] font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30"
+              >
+                {extraSection.ctaLabel ?? "Get a Free Quote"} →
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── RELATED GUIDE ── */}
       {relatedPost && (
