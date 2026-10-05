@@ -69,7 +69,7 @@ export const featuresData: ServiceFeature[] = [
     icon: (
       <Image src="/images/services/screenreplacement.webp" alt="Screen Replacement" width={64} height={64} className="h-16 w-16 object-contain" />
     ),
-    title: "Window & Door Screen Replacement Service",
+    title: "Window & Door Screen Repair & Replacement",
     paragraph:
       "Window and door screen repair and full replacement to keep your home protected, ventilated, and looking its best.",
     path: "/services/screen-replacement",

@@ -5,7 +5,7 @@ first unchecked blog topic, writes it, and checks it off. Once a month
 (the first run of each calendar month) it also adds one city page from
 the city queue.
 
-Keep topics seasonal: the agent should skip ahead to a topic that fits the
+Keep topics seasonal (except topics marked Priority): the agent should skip ahead to a topic that fits the
 current month if the next one is out of season, and append new topics when
 fewer than 5 remain unchecked.
 
@@ -13,6 +13,8 @@ fewer than 5 remain unchecked.
 
 Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 
+<!-- Priority: Search Console shows ~15 "deck stain dry time" queries ranking 10–40 with no matching post. Write this next regardless of season. -->
+- [ ] how-long-does-deck-stain-take-to-dry — How Long Does Deck Stain Take to Dry? (Oil vs. Water-Based, Weather, Recoat Times) — deck-fence-maintenance — how long does deck stain take to dry
 - [ ] how-to-prevent-ice-dams-gutters — How to Prevent Ice Dams: What Your Gutters Have to Do With It — gutter-services — how to prevent ice dams
 - [ ] permanent-christmas-lights-worth-it — Are Permanent Christmas Lights Worth It? Costs, Pros and Cons — holiday-lighting — are permanent christmas lights worth it
 - [ ] fall-window-cleaning-before-winter — Why Fall Is a Smart Time to Clean Your Windows — window-cleaning — fall window cleaning

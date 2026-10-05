@@ -80,7 +80,7 @@ const menuData: any[] = [
         path: "/services/solar-panel-cleaning",
       },
       {
-        title: "Window & Door Screen Replacement",
+        title: "Window & Door Screen Repair & Replacement",
         path: "/services/screen-replacement",
       },
       {
