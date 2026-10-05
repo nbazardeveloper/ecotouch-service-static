@@ -1,0 +1,50 @@
+# Content plan
+
+Queue for the scheduled blog agent (runs Tue & Fri). Each run takes the
+first unchecked blog topic, writes it, and checks it off. Once a month
+(the first run of each calendar month) it also adds one city page from
+the city queue.
+
+Keep topics seasonal: the agent should skip ahead to a topic that fits the
+current month if the next one is out of season, and append new topics when
+fewer than 5 remain unchecked.
+
+## Blog topics
+
+Format: `- [ ] slug — working title — relatedServiceSlug — target query`
+
+- [ ] how-to-prevent-ice-dams-gutters — How to Prevent Ice Dams: What Your Gutters Have to Do With It — gutter-services — how to prevent ice dams
+- [ ] permanent-christmas-lights-worth-it — Are Permanent Christmas Lights Worth It? Costs, Pros and Cons — holiday-lighting — are permanent christmas lights worth it
+- [ ] fall-window-cleaning-before-winter — Why Fall Is a Smart Time to Clean Your Windows — window-cleaning — fall window cleaning
+- [ ] c7-vs-c9-christmas-lights — C7 vs. C9 Christmas Lights: Which Bulbs Look Best on a Roofline? — holiday-lighting — c7 vs c9 christmas lights
+- [ ] last-gutter-cleaning-before-winter — When Is Too Late for Fall Gutter Cleaning in Chicago? — gutter-services — when to clean gutters in fall
+- [ ] how-to-take-down-christmas-lights-safely — How to Take Down Christmas Lights Without Damaging Gutters or Shingles — holiday-lighting — how to take down christmas lights
+- [ ] hard-water-stains-on-windows — How to Remove Hard Water Stains From Windows (and Why They Come Back) — window-cleaning — hard water stains on windows
+- [ ] storm-windows-cleaning-guide — How to Clean Storm Windows (Inside the Gap, Too) — window-cleaning — how to clean storm windows
+- [ ] solar-panels-snow-winter — Should You Clear Snow Off Solar Panels? — solar-panel-cleaning — snow on solar panels
+- [ ] soft-washing-vs-pressure-washing — Soft Washing vs. Pressure Washing: Which One Your House Needs — pressure-soft-washing — soft washing vs pressure washing
+- [ ] black-streaks-on-roof — What Are the Black Streaks on My Roof, and Are They Harmful? — pressure-soft-washing — black streaks on roof
+- [ ] torn-window-screen-repair-or-replace — Torn Window Screen: Repair It or Replace It? — screen-replacement — repair or replace window screen
+- [ ] spring-exterior-maintenance-checklist-chicago — Spring Exterior Maintenance Checklist for Chicago Homes — pressure-soft-washing — spring home maintenance checklist
+- [ ] how-often-to-stain-a-deck — How Often Should You Stain a Deck in Illinois? — deck-fence-maintenance — how often to stain a deck
+- [ ] how-to-clean-window-screens — How to Clean Window Screens Without Taking Them Apart — window-cleaning — how to clean window screens
+- [ ] graffiti-removal-from-brick — How Graffiti Is Removed From Brick Without Damaging It — graffiti-removal — graffiti removal from brick
+
+## City pages (one per month)
+
+Only McHenry County / nearby towns close to the Crystal Lake base. The blurb
+must be about something genuinely specific to the town (lake, river, housing
+stock, landmark) — never a template with the name swapped.
+
+- [ ] richmond — Richmond (McHenry County)
+- [ ] spring-grove — Spring Grove (McHenry County)
+- [ ] marengo — Marengo (McHenry County)
+- [ ] prairie-grove — Prairie Grove (McHenry County)
+- [ ] bull-valley — Bull Valley (McHenry County)
+- [ ] port-barrington — Port Barrington (Lake County)
+
+## Done
+
+- 2026-10-05 — when-to-put-up-christmas-lights-chicago
+- 2026-10-05 — do-gutter-guards-really-work
+- 2026-10-05 — city: johnsburg
