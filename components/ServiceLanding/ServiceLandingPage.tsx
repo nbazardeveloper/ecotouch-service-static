@@ -15,6 +15,11 @@ import ProjectsMap from "@/components/ProjectsMap";
 import ServiceArea from "@/components/Services/ServiceArea";
 import { renderNumberAware } from "@/lib/renderNumberAware";
 
+// Each before/after photo is half of a card, and cards sit two per row from
+// the sm breakpoint up. Without `sizes`, next/image assumed 100vw and phones
+// downloaded 750px-wide files for ~330px slots (PageSpeed: ~230 KiB wasted).
+const BEFORE_AFTER_SIZES = "(min-width: 640px) 25vw, 50vw";
+
 function imageExists(publicPath: string): boolean {
   try {
     return fs.existsSync(path.join(process.cwd(), "public", publicPath));
@@ -142,7 +147,7 @@ export default function ServiceLandingPage({
 
         {heroImageOk && (
           <div className="absolute inset-0">
-            <Image src={HERO_IMAGE} alt={pageTitle} fill className="object-cover" priority />
+            <Image src={HERO_IMAGE} alt={pageTitle} fill sizes="100vw" className="object-cover" priority />
             <div className="absolute inset-0 bg-gradient-to-r from-[#1E232E] from-10% via-[#1E232E]/70 via-45% to-transparent" />
           </div>
         )}
@@ -340,6 +345,7 @@ export default function ServiceLandingPage({
                       src={commercialSection.image as string}
                       alt={commercialSection.imageAlt ?? `${service.title} in progress on a commercial building`}
                       fill
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                       className="object-cover object-top"
                     />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
@@ -375,16 +381,16 @@ export default function ServiceLandingPage({
                     )}
                     {galleryOnly ? (
                       <div className="relative h-[260px]">
-                        <Image src={pair.after} alt={pair.label ?? service.title} fill className="object-cover" />
+                        <Image src={pair.after} alt={pair.label ?? service.title} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
                       </div>
                     ) : (
                       <div className="grid grid-cols-2">
                         <div className="relative h-[220px]">
-                          <Image src={pair.before} alt="Before" fill className="object-cover" />
+                          <Image src={pair.before} alt="Before" fill sizes={BEFORE_AFTER_SIZES} className="object-cover" />
                           <span className="absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-bold text-white">Before</span>
                         </div>
                         <div className="relative h-[220px]">
-                          <Image src={pair.after} alt="After" fill className="object-cover" />
+                          <Image src={pair.after} alt="After" fill sizes={BEFORE_AFTER_SIZES} className="object-cover" />
                           <span className="absolute top-2 right-2 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white">After</span>
                         </div>
                       </div>
@@ -508,7 +514,7 @@ export default function ServiceLandingPage({
                 Get Started
               </span>
               <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl leading-tight">
-                Get Your Free {service.title} Quote
+                Get Your Free {leadServiceName} Quote
               </h2>
               <p className="mb-6 text-white/60 text-base leading-relaxed">
                 Fill out the form and we&apos;ll respond within 2 hours with a no-obligation quote.

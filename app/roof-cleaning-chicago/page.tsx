@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import faqData, { FaqItem } from "@/app/faq/faqData";
 import ServiceLandingPage from "@/components/ServiceLanding/ServiceLandingPage";
+import { totalCityCount } from "@/app/window-cleaning-chicago/countiesData";
 
 const ecoFaq = faqData.find((f) => f.category === "Eco-Friendly Cleaning");
 const pricingFaq = faqData.find((f) => f.category === "Pricing & Discounts");
@@ -65,6 +66,7 @@ export default function RoofCleaningChicagoPage() {
         ctaLabel: "Get a Free Roof Cleaning Quote",
       }}
       faqItems={faqItems}
+      areaHeading={`Roof Cleaning Across ${totalCityCount}+ Communities`}
       faqHeading="Roof Cleaning — FAQ"
       leadServiceName="Roof Cleaning"
       source="roof-cleaning-chicago-landing"
