@@ -133,6 +133,15 @@ export const citiesData: CityPage[] = [
       "Lakewood borders Crystal Lake's west shore, and a lot of it is larger custom homes on wooded lots and in golf-course neighborhoods like Turnberry. Those homes tend to have tall great-room windows, transoms and walls of glass facing the lake or the fairway, so most Lakewood jobs are about safe access to high glass rather than a quick ground-floor wash.",
     landmark: "Crystal Lake west shore & Turnberry",
   },
+  {
+    slug: "johnsburg",
+    name: "Johnsburg",
+    county: "McHenry County",
+    driveTimeFromHQ: "~20 min from our Crystal Lake base",
+    blurb:
+      "Johnsburg sits where the Fox River opens into the Chain O'Lakes, with a lot of homes along Pistakee Lake and the river channels. Waterfront houses here get a steady film of lake spray, pollen and insect spots on the water-facing glass all summer, so many Johnsburg clients book a spring clean and a second one in the fall after boating season ends.",
+    landmark: "Pistakee Lake & the Chain O'Lakes",
+  },
 ];
 
 export default citiesData;
