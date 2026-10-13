@@ -15,7 +15,7 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 
 <!-- Priority: Search Console shows ~15 "deck stain dry time" queries ranking 10–40 with no matching post. Write this next regardless of season. -->
 - [x] how-long-does-deck-stain-take-to-dry — How Long Does Deck Stain Take to Dry? (Oil vs. Water-Based, Weather, Recoat Times) — deck-fence-maintenance — how long does deck stain take to dry
-- [ ] how-to-prevent-ice-dams-gutters — How to Prevent Ice Dams: What Your Gutters Have to Do With It — gutter-services — how to prevent ice dams
+- [x] how-to-prevent-ice-dams-gutters — How to Prevent Ice Dams: What Your Gutters Have to Do With It — gutter-services — how to prevent ice dams
 - [ ] permanent-christmas-lights-worth-it — Are Permanent Christmas Lights Worth It? Costs, Pros and Cons — holiday-lighting — are permanent christmas lights worth it
 - [ ] fall-window-cleaning-before-winter — Why Fall Is a Smart Time to Clean Your Windows — window-cleaning — fall window cleaning
 - [ ] c7-vs-c9-christmas-lights — C7 vs. C9 Christmas Lights: Which Bulbs Look Best on a Roofline? — holiday-lighting — c7 vs c9 christmas lights
@@ -51,3 +51,4 @@ stock, landmark) — never a template with the name swapped.
 - 2026-10-05 — do-gutter-guards-really-work
 - 2026-10-05 — city: johnsburg
 - 2026-10-07 — how-long-does-deck-stain-take-to-dry
+- 2026-10-13 — how-to-prevent-ice-dams-gutters
