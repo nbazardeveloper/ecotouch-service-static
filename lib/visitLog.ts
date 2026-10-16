@@ -1,0 +1,136 @@
+// Visit log for spotting paid-click fraud (e.g. a competitor repeatedly
+// clicking the Google Ads). proxy.ts records every full page load with the
+// visitor's IP; landings that carry a Google Ads click id (gclid / gbraid /
+// wbraid) are paid clicks. /admin/visits/ shows which IPs click the ads most,
+// and those IPs can be pasted into Google Ads → Campaign settings → IP
+// exclusions.
+//
+// Storage is the Railway Postgres service, wired in through DATABASE_URL.
+// Without DATABASE_URL (local dev) nothing is stored. Rows older than
+// RETENTION_DAYS are pruned, since IP addresses are personal data.
+import { Pool } from "pg";
+
+const RETENTION_DAYS = 90;
+
+export const AD_CLICK_PARAMS = ["gclid", "gbraid", "wbraid"];
+
+export type Visit = {
+  ip: string;
+  path: string;
+  query: string;
+  adClickId: string | null;
+  userAgent: string;
+  referer: string;
+};
+
+let pool: Pool | null = null;
+let ready: Promise<void> | null = null;
+
+function getPool(): Pool | null {
+  if (!process.env.DATABASE_URL) return null;
+  if (!pool) {
+    pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 3 });
+    pool.on("error", (err) => console.error("[visitLog] pool error", err));
+  }
+  return pool;
+}
+
+function ensureTable(db: Pool): Promise<void> {
+  ready ??= db
+    .query(
+      `CREATE TABLE IF NOT EXISTS visits (
+         id          BIGSERIAL PRIMARY KEY,
+         created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+         ip          TEXT NOT NULL,
+         path        TEXT NOT NULL,
+         query       TEXT NOT NULL DEFAULT '',
+         ad_click_id TEXT,
+         user_agent  TEXT NOT NULL DEFAULT '',
+         referer     TEXT NOT NULL DEFAULT ''
+       );
+       CREATE INDEX IF NOT EXISTS visits_created_at_idx ON visits (created_at);
+       CREATE INDEX IF NOT EXISTS visits_ip_idx ON visits (ip);`
+    )
+    .then(() => undefined)
+    .catch((err) => {
+      ready = null; // retry on the next visit
+      throw err;
+    });
+  return ready;
+}
+
+export async function logVisit(v: Visit): Promise<void> {
+  const db = getPool();
+  if (!db) return;
+  try {
+    await ensureTable(db);
+    await db.query(
+      `INSERT INTO visits (ip, path, query, ad_click_id, user_agent, referer)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [v.ip, v.path, v.query.slice(0, 2000), v.adClickId, v.userAgent.slice(0, 500), v.referer.slice(0, 500)]
+    );
+    // Prune now and then rather than on every insert.
+    if (Math.random() < 0.01) {
+      await db.query(`DELETE FROM visits WHERE created_at < now() - make_interval(days => $1)`, [RETENTION_DAYS]);
+    }
+  } catch (err) {
+    if (err?.code === "42P01") ready = null; // table gone (DB reset) — recreate next time
+    console.error("[visitLog] failed to log visit", err);
+  }
+}
+
+export type IpSummary = {
+  ip: string;
+  ad_clicks: number;
+  visits: number;
+  first_seen: Date;
+  last_seen: Date;
+  user_agent: string;
+};
+
+export type AdClick = {
+  created_at: Date;
+  ip: string;
+  path: string;
+  user_agent: string;
+  ip_ad_clicks: number;
+};
+
+export async function getReport(days: number): Promise<{ ips: IpSummary[]; clicks: AdClick[]; totalAdClicks: number } | null> {
+  const db = getPool();
+  if (!db) return null;
+  await ensureTable(db);
+  const [ips, clicks, total] = await Promise.all([
+    db.query<IpSummary>(
+      `SELECT ip,
+              count(*) FILTER (WHERE ad_click_id IS NOT NULL)::int AS ad_clicks,
+              count(*)::int AS visits,
+              min(created_at) AS first_seen,
+              max(created_at) AS last_seen,
+              (array_agg(user_agent ORDER BY created_at DESC))[1] AS user_agent
+         FROM visits
+        WHERE created_at > now() - make_interval(days => $1)
+        GROUP BY ip
+       HAVING count(*) FILTER (WHERE ad_click_id IS NOT NULL) > 0
+        ORDER BY ad_clicks DESC, visits DESC
+        LIMIT 200`,
+      [days]
+    ),
+    db.query<AdClick>(
+      `SELECT v.created_at, v.ip, v.path, v.user_agent,
+              count(*) OVER (PARTITION BY v.ip)::int AS ip_ad_clicks
+         FROM visits v
+        WHERE v.ad_click_id IS NOT NULL
+          AND v.created_at > now() - make_interval(days => $1)
+        ORDER BY v.created_at DESC
+        LIMIT 300`,
+      [days]
+    ),
+    db.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM visits
+        WHERE ad_click_id IS NOT NULL AND created_at > now() - make_interval(days => $1)`,
+      [days]
+    ),
+  ]);
+  return { ips: ips.rows, clicks: clicks.rows, totalAdClicks: total.rows[0].n };
+}
