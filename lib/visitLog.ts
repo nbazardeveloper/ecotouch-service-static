@@ -14,6 +14,10 @@ const RETENTION_DAYS = 90;
 
 export const AD_CLICK_PARAMS = ["gclid", "gbraid", "wbraid"];
 
+// Secret page (app/offer/5290c948f4) sent only to a suspected clicker. If the
+// IP that opens it also shows up in the paid clicks, that's very likely them.
+export const TRAP_PATH = "/offer/5290c948f4";
+
 export type Visit = {
   ip: string;
   path: string;
@@ -96,11 +100,21 @@ export type AdClick = {
   ip_ad_clicks: number;
 };
 
-export async function getReport(days: number): Promise<{ ips: IpSummary[]; clicks: AdClick[]; totalAdClicks: number } | null> {
+export type TrapVisit = {
+  created_at: Date;
+  ip: string;
+  user_agent: string;
+  referer: string;
+  ad_clicks: number;
+};
+
+export async function getReport(
+  days: number
+): Promise<{ ips: IpSummary[]; clicks: AdClick[]; totalAdClicks: number; trapVisits: TrapVisit[] } | null> {
   const db = getPool();
   if (!db) return null;
   await ensureTable(db);
-  const [ips, clicks, total] = await Promise.all([
+  const [ips, clicks, total, trap] = await Promise.all([
     db.query<IpSummary>(
       `SELECT ip,
               count(*) FILTER (WHERE ad_click_id IS NOT NULL)::int AS ad_clicks,
@@ -131,6 +145,17 @@ export async function getReport(days: number): Promise<{ ips: IpSummary[]; click
         WHERE ad_click_id IS NOT NULL AND created_at > now() - make_interval(days => $1)`,
       [days]
     ),
+    // Trap visits are shown regardless of the selected period; paid clicks
+    // are counted over the whole retained history.
+    db.query<TrapVisit>(
+      `SELECT t.created_at, t.ip, t.user_agent, t.referer,
+              (SELECT count(*)::int FROM visits a WHERE a.ip = t.ip AND a.ad_click_id IS NOT NULL) AS ad_clicks
+         FROM visits t
+        WHERE t.path = $1 OR t.path = $1 || '/'
+        ORDER BY t.created_at DESC
+        LIMIT 100`,
+      [TRAP_PATH]
+    ),
   ]);
-  return { ips: ips.rows, clicks: clicks.rows, totalAdClicks: total.rows[0].n };
+  return { ips: ips.rows, clicks: clicks.rows, totalAdClicks: total.rows[0].n, trapVisits: trap.rows };
 }

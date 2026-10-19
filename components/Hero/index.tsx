@@ -98,7 +98,7 @@ const Hero = () => {
               href="#pricing"
               className="btn-animate inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-[15px] font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30"
             >
-              Get My Free Quote — 25% Off First Service →
+              Get My Free Quote →
             </a>
           </div>
 
@@ -110,12 +110,6 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.45 }}
           >
             <div className="rounded-2xl border border-white/10 bg-[#1E232E] p-3 md:p-4 shadow-2xl overflow-hidden">
-              <div className="mb-3 text-center">
-                <span className="inline-block bg-primary text-white text-[10px] font-bold tracking-[0.12em] uppercase px-3 py-1 rounded mb-2">
-                  25% Off First Service
-                </span>
-              </div>
-
               {showForm ? (
                 <HousecallProLeadForm />
               ) : (

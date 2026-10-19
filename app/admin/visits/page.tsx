@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getReport } from "@/lib/visitLog";
+import { TRAP_PATH, getReport } from "@/lib/visitLog";
 
 // Protected by HTTP Basic auth in proxy.ts.
 export const dynamic = "force-dynamic";
@@ -46,6 +46,41 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
           <p className="mb-4 font-semibold">
             {report.totalAdClicks} paid clicks from {report.ips.length} IPs
           </p>
+
+          <h2 className="mb-2 text-lg font-bold">Secret link visits</h2>
+          <p className="mb-2 text-gray-500">
+            Everyone who opened <span className="font-mono">{TRAP_PATH}/</span> (all time). Red = the same IP also
+            clicked the ads. Messenger link previews (TelegramBot, WhatsApp, facebookexternalhit…) show up here too —
+            ignore those rows.
+          </p>
+          <div className="mb-12 overflow-x-auto">
+            {report.trapVisits.length === 0 ? (
+              <p>No one has opened the link yet.</p>
+            ) : (
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="border-b">
+                    <th className="p-2">Time</th>
+                    <th className="p-2">IP</th>
+                    <th className="p-2">Paid clicks from this IP</th>
+                    <th className="p-2">Device</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {report.trapVisits.map((t, i) => (
+                    <tr key={i} className={`border-b ${t.ad_clicks > 0 ? "bg-red-50 dark:bg-red-950" : ""}`}>
+                      <td className="p-2 whitespace-nowrap">{fmt(t.created_at)}</td>
+                      <td className="p-2 font-mono">{t.ip}</td>
+                      <td className="p-2 font-bold">{t.ad_clicks}</td>
+                      <td className="max-w-md truncate p-2 text-gray-500" title={t.user_agent}>
+                        {t.user_agent}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
 
           <h2 className="mb-2 text-lg font-bold">IPs ranked by paid clicks</h2>
           <div className="mb-12 overflow-x-auto">
