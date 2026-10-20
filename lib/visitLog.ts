@@ -18,6 +18,9 @@ export const AD_CLICK_PARAMS = ["gclid", "gbraid", "wbraid"];
 // IP that opens it also shows up in the paid clicks, that's very likely them.
 export const TRAP_PATH = "/offer/5290c948f4";
 
+// Owner's own IPs: never logged, and hidden from the report.
+const IGNORED_IPS = ["24.12.95.162"];
+
 export type Visit = {
   ip: string;
   path: string;
@@ -65,7 +68,7 @@ function ensureTable(db: Pool): Promise<void> {
 
 export async function logVisit(v: Visit): Promise<void> {
   const db = getPool();
-  if (!db) return;
+  if (!db || IGNORED_IPS.includes(v.ip)) return;
   try {
     await ensureTable(db);
     await db.query(
@@ -124,11 +127,12 @@ export async function getReport(
               (array_agg(user_agent ORDER BY created_at DESC))[1] AS user_agent
          FROM visits
         WHERE created_at > now() - make_interval(days => $1)
+          AND ip <> ALL($2::text[])
         GROUP BY ip
        HAVING count(*) FILTER (WHERE ad_click_id IS NOT NULL) > 0
         ORDER BY ad_clicks DESC, visits DESC
         LIMIT 200`,
-      [days]
+      [days, IGNORED_IPS]
     ),
     db.query<AdClick>(
       `SELECT v.created_at, v.ip, v.path, v.user_agent,
@@ -136,14 +140,16 @@ export async function getReport(
          FROM visits v
         WHERE v.ad_click_id IS NOT NULL
           AND v.created_at > now() - make_interval(days => $1)
+          AND v.ip <> ALL($2::text[])
         ORDER BY v.created_at DESC
         LIMIT 300`,
-      [days]
+      [days, IGNORED_IPS]
     ),
     db.query<{ n: number }>(
       `SELECT count(*)::int AS n FROM visits
-        WHERE ad_click_id IS NOT NULL AND created_at > now() - make_interval(days => $1)`,
-      [days]
+        WHERE ad_click_id IS NOT NULL AND created_at > now() - make_interval(days => $1)
+          AND ip <> ALL($2::text[])`,
+      [days, IGNORED_IPS]
     ),
     // Trap visits are shown regardless of the selected period; paid clicks
     // are counted over the whole retained history.
@@ -151,10 +157,11 @@ export async function getReport(
       `SELECT t.created_at, t.ip, t.user_agent, t.referer,
               (SELECT count(*)::int FROM visits a WHERE a.ip = t.ip AND a.ad_click_id IS NOT NULL) AS ad_clicks
          FROM visits t
-        WHERE t.path = $1 OR t.path = $1 || '/'
+        WHERE (t.path = $1 OR t.path = $1 || '/')
+          AND t.ip <> ALL($2::text[])
         ORDER BY t.created_at DESC
         LIMIT 100`,
-      [TRAP_PATH]
+      [TRAP_PATH, IGNORED_IPS]
     ),
   ]);
   return { ips: ips.rows, clicks: clicks.rows, totalAdClicks: total.rows[0].n, trapVisits: trap.rows };
