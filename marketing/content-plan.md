@@ -18,7 +18,7 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 - [x] how-to-prevent-ice-dams-gutters — How to Prevent Ice Dams: What Your Gutters Have to Do With It — gutter-services — how to prevent ice dams
 - [x] permanent-christmas-lights-worth-it — Are Permanent Christmas Lights Worth It? Costs, Pros and Cons — holiday-lighting — are permanent christmas lights worth it
 - [x] fall-window-cleaning-before-winter — Why Fall Is a Smart Time to Clean Your Windows — window-cleaning — fall window cleaning
-- [ ] c7-vs-c9-christmas-lights — C7 vs. C9 Christmas Lights: Which Bulbs Look Best on a Roofline? — holiday-lighting — c7 vs c9 christmas lights
+- [x] c7-vs-c9-christmas-lights — C7 vs. C9 Christmas Lights: Which Bulbs Look Best on a Roofline? — holiday-lighting — c7 vs c9 christmas lights
 - [ ] last-gutter-cleaning-before-winter — When Is Too Late for Fall Gutter Cleaning in Chicago? — gutter-services — when to clean gutters in fall
 - [ ] how-to-take-down-christmas-lights-safely — How to Take Down Christmas Lights Without Damaging Gutters or Shingles — holiday-lighting — how to take down christmas lights
 - [ ] hard-water-stains-on-windows — How to Remove Hard Water Stains From Windows (and Why They Come Back) — window-cleaning — hard water stains on windows
@@ -54,3 +54,4 @@ stock, landmark) — never a template with the name swapped.
 - 2026-10-13 — how-to-prevent-ice-dams-gutters
 - 2026-10-13 — permanent-christmas-lights-worth-it
 - 2026-10-16 — fall-window-cleaning-before-winter
+- 2026-10-20 — c7-vs-c9-christmas-lights
