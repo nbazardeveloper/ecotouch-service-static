@@ -838,6 +838,74 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "last-gutter-cleaning-before-winter",
+    title: "When Is Too Late for Fall Gutter Cleaning in Chicago?",
+    metaTitle: "When Is Too Late to Clean Gutters in Fall? | EcoTouch Service",
+    metaDescription:
+      "Clean too early and the gutters fill up again; wait too long and they freeze solid. Here's how to time the last fall gutter cleaning in the Chicago area.",
+    excerpt:
+      "The best time for a fall gutter cleaning is after the leaves are down but before the gutters freeze. Here's how to hit that window in Chicago, and what to do if you've already missed it.",
+    publishDate: "2026-10-23",
+    readTime: "5 min read",
+    category: "Gutter Cleaning",
+    relatedServiceSlug: "gutter-services",
+    coverImage: "/images/services/guttercleaning.webp",
+    keywords: [
+      "when to clean gutters in fall",
+      "is it too late to clean gutters",
+      "last gutter cleaning before winter",
+      "gutter cleaning in november",
+      "can you clean frozen gutters",
+      "fall gutter cleaning chicago",
+    ],
+    sections: [
+      {
+        heading: "The short answer: after the leaves, before the freeze",
+        paragraphs: [
+          "The ideal fall gutter cleaning happens once most of the trees over your roof have dropped their leaves, but before the gutters and downspouts freeze for the season. In the Chicago area that window usually falls somewhere in November, though it shifts from year to year with the weather.",
+          "There isn't a single date that counts as \"too late.\" The real cutoff is when debris in the gutters freezes into a solid mass. Until then, a cleaning still does its job. After that, it gets harder, slower and less effective until the next thaw.",
+        ],
+      },
+      {
+        heading: "Why cleaning too early can be a waste",
+        paragraphs: [
+          "A lot of homeowners book their fall cleaning in early October, when the yard first starts to look leafy. The problem is that many trees haven't finished dropping yet. Maples often go first, but oaks are known for hanging on to their leaves well into late fall, and some keep dropping them all winter.",
+          "If your gutters are cleaned before the main leaf drop, they can be full again within a few weeks, right when cold weather arrives. If you only plan one fall cleaning, it's usually better to wait until the trees over your roofline are mostly bare.",
+        ],
+      },
+      {
+        heading: "What changes once temperatures stay below freezing",
+        paragraphs: [
+          "Wet leaves and grit in a gutter freeze into a heavy, packed layer that can't be scooped out the way loose debris can. Trying to break it up risks bending the gutter, popping hangers loose or scratching the finish. Downspouts are even harder, since an ice plug inside one can't be cleared by hand.",
+          "Ladder work also gets riskier. Frost on the roof edge, icy ground at the base of the ladder and short daylight hours all make late-season gutter work slower and less safe, especially on two-story homes.",
+          "A frozen, full gutter also can't drain meltwater during winter thaws. That trapped water adds weight and gives ice a place to build up along the roof edge, which is a big part of why fall timing matters.",
+        ],
+      },
+      {
+        heading: "How to tell where you are in the window",
+        paragraphs: [
+          "Look up at the trees closest to your roof. If they're mostly bare, it's a good time to clean. If they're still full, you may be better off waiting a week or two, as long as the forecast isn't calling for a long stretch of hard freezes.",
+          "Check the gutters themselves after a rain. Water spilling over the front edge, dripping from the seams or not coming out of a downspout means there's already a blockage worth clearing before winter. Plants growing in the gutter or visible sagging are other signs it shouldn't wait.",
+          "Homes with a lot of overhanging trees sometimes need two fall visits: one mid-season and one after the last leaves drop. Homes with few nearby trees can usually get by with a single cleaning in late fall.",
+        ],
+      },
+      {
+        heading: "If you've already missed it",
+        paragraphs: [
+          "An early cold snap doesn't always end the season. Chicago winters often include stretches of milder days, and once frozen debris thaws, the gutters can be cleaned normally again. It's worth watching the forecast for a few days above freezing.",
+          "In the meantime, keep the downspout outlets clear of snow and ice so whatever water does reach them has somewhere to go, and keep an eye out for icicles or ice building along the roof edge. Don't chip at frozen gutters with a hammer or shovel; it's easy to damage the gutter or the shingles above it. If the gutters stay full all winter, plan on a thorough cleaning first thing in spring and a check for any sagging or loose sections.",
+        ],
+      },
+      {
+        heading: "Get your late-fall gutter cleaning on the calendar",
+        paragraphs: [
+          "EcoTouch Service cleans gutters and downspouts, flushes clogged drain lines and repairs leaking or sagging sections. Our gutter services start at $129, and first-time customers get 25% off their first service. If you'd rather not track the timing yourself, we can put your home on a seasonal schedule, and Home Care Club members save 15–20% with an annual plan.",
+          "We work across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Late-fall dates fill up as the leaves come down, so request a free quote and we'll get your gutters cleared before the freeze.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;
