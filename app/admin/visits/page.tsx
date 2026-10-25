@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TRAP_PATH, getReport } from "@/lib/visitLog";
+import { TRAP_PATHS, getReport } from "@/lib/visitLog";
 
 // Protected by HTTP Basic auth in proxy.ts.
 export const dynamic = "force-dynamic";
@@ -49,7 +49,14 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
 
           <h2 className="mb-2 text-lg font-bold">Secret link visits</h2>
           <p className="mb-2 text-gray-500">
-            Everyone who opened <span className="font-mono">{TRAP_PATH}/</span> (all time). Red = the same IP also
+            Everyone who opened{" "}
+            {TRAP_PATHS.map((p, i) => (
+              <span key={p}>
+                {i > 0 && " or "}
+                <span className="font-mono">{p}/</span>
+              </span>
+            ))}{" "}
+            (all time). Red = the same IP also
             clicked the ads. Messenger link previews (TelegramBot, WhatsApp, facebookexternalhit…) show up here too —
             ignore those rows.
           </p>
@@ -61,6 +68,7 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
                 <thead>
                   <tr className="border-b">
                     <th className="p-2">Time</th>
+                    <th className="p-2">Page</th>
                     <th className="p-2">IP</th>
                     <th className="p-2">Paid clicks from this IP</th>
                     <th className="p-2">Device</th>
@@ -70,6 +78,7 @@ export default async function VisitsPage({ searchParams }: { searchParams: Promi
                   {report.trapVisits.map((t, i) => (
                     <tr key={i} className={`border-b ${t.ad_clicks > 0 ? "bg-red-50 dark:bg-red-950" : ""}`}>
                       <td className="p-2 whitespace-nowrap">{fmt(t.created_at)}</td>
+                      <td className="p-2 font-mono whitespace-nowrap">{t.path}</td>
                       <td className="p-2 font-mono">{t.ip}</td>
                       <td className="p-2 font-bold">{t.ad_clicks}</td>
                       <td className="max-w-md truncate p-2 text-gray-500" title={t.user_agent}>

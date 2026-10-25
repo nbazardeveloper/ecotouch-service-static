@@ -14,9 +14,9 @@ const RETENTION_DAYS = 90;
 
 export const AD_CLICK_PARAMS = ["gclid", "gbraid", "wbraid"];
 
-// Secret page (app/offer/5290c948f4) sent only to a suspected clicker. If the
-// IP that opens it also shows up in the paid clicks, that's very likely them.
-export const TRAP_PATH = "/offer/5290c948f4";
+// Secret pages sent only to suspected clickers. If the IP that opens one also
+// shows up in the paid clicks, that's very likely them.
+export const TRAP_PATHS = ["/offer/5290c948f4", "/permanent-lighting-installation-prices/q7r3k9"];
 
 // Owner's own IPs: never logged, and hidden from the report.
 const IGNORED_IPS = ["24.12.95.162"];
@@ -106,6 +106,7 @@ export type AdClick = {
 export type TrapVisit = {
   created_at: Date;
   ip: string;
+  path: string;
   user_agent: string;
   referer: string;
   ad_clicks: number;
@@ -154,14 +155,14 @@ export async function getReport(
     // Trap visits are shown regardless of the selected period; paid clicks
     // are counted over the whole retained history.
     db.query<TrapVisit>(
-      `SELECT t.created_at, t.ip, t.user_agent, t.referer,
+      `SELECT t.created_at, t.ip, t.path, t.user_agent, t.referer,
               (SELECT count(*)::int FROM visits a WHERE a.ip = t.ip AND a.ad_click_id IS NOT NULL) AS ad_clicks
          FROM visits t
-        WHERE (t.path = $1 OR t.path = $1 || '/')
+        WHERE rtrim(t.path, '/') = ANY($1::text[])
           AND t.ip <> ALL($2::text[])
         ORDER BY t.created_at DESC
         LIMIT 100`,
-      [TRAP_PATH, IGNORED_IPS]
+      [TRAP_PATHS, IGNORED_IPS]
     ),
   ]);
   return { ips: ips.rows, clicks: clicks.rows, totalAdClicks: total.rows[0].n, trapVisits: trap.rows };
