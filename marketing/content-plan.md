@@ -22,7 +22,7 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 - [x] last-gutter-cleaning-before-winter — When Is Too Late for Fall Gutter Cleaning in Chicago? — gutter-services — when to clean gutters in fall
 - [ ] how-to-take-down-christmas-lights-safely — How to Take Down Christmas Lights Without Damaging Gutters or Shingles — holiday-lighting — how to take down christmas lights
 - [x] hard-water-stains-on-windows — How to Remove Hard Water Stains From Windows (and Why They Come Back) — window-cleaning — hard water stains on windows
-- [ ] storm-windows-cleaning-guide — How to Clean Storm Windows (Inside the Gap, Too) — window-cleaning — how to clean storm windows
+- [x] storm-windows-cleaning-guide — How to Clean Storm Windows (Inside the Gap, Too) — window-cleaning — how to clean storm windows
 - [ ] solar-panels-snow-winter — Should You Clear Snow Off Solar Panels? — solar-panel-cleaning — snow on solar panels
 - [ ] soft-washing-vs-pressure-washing — Soft Washing vs. Pressure Washing: Which One Your House Needs — pressure-soft-washing — soft washing vs pressure washing
 - [ ] black-streaks-on-roof — What Are the Black Streaks on My Roof, and Are They Harmful? — pressure-soft-washing — black streaks on roof
@@ -57,3 +57,4 @@ stock, landmark) — never a template with the name swapped.
 - 2026-10-20 — c7-vs-c9-christmas-lights
 - 2026-10-23 — last-gutter-cleaning-before-winter
 - 2026-10-27 — hard-water-stains-on-windows
+- 2026-10-30 — storm-windows-cleaning-guide
