@@ -20,11 +20,19 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 - [x] fall-window-cleaning-before-winter — Why Fall Is a Smart Time to Clean Your Windows — window-cleaning — fall window cleaning
 - [x] c7-vs-c9-christmas-lights — C7 vs. C9 Christmas Lights: Which Bulbs Look Best on a Roofline? — holiday-lighting — c7 vs c9 christmas lights
 - [x] last-gutter-cleaning-before-winter — When Is Too Late for Fall Gutter Cleaning in Chicago? — gutter-services — when to clean gutters in fall
-- [ ] how-to-take-down-christmas-lights-safely — How to Take Down Christmas Lights Without Damaging Gutters or Shingles — holiday-lighting — how to take down christmas lights
 - [x] hard-water-stains-on-windows — How to Remove Hard Water Stains From Windows (and Why They Come Back) — window-cleaning — hard water stains on windows
 - [x] storm-windows-cleaning-guide — How to Clean Storm Windows (Inside the Gap, Too) — window-cleaning — how to clean storm windows
-- [ ] solar-panels-snow-winter — Should You Clear Snow Off Solar Panels? — solar-panel-cleaning — snow on solar panels
-- [ ] soft-washing-vs-pressure-washing — Soft Washing vs. Pressure Washing: Which One Your House Needs — pressure-soft-washing — soft washing vs pressure washing
+<!-- November 2026 schedule: publish these 8 in this order, one per run, using these exact slugs. Google Business Profile posts in marketing/gbp-posts-2026-11.md link to these URLs on the dates shown. -->
+- [ ] christmas-light-installation-cost-chicago — How Much Does Christmas Light Installation Cost in Chicago? — holiday-lighting — christmas light installation cost — 2026-11-03
+- [ ] solar-panels-snow-winter — Should You Clear Snow Off Solar Panels? — solar-panel-cleaning — snow on solar panels — 2026-11-06
+- [ ] winter-exterior-checklist-chicago — Winter Exterior Checklist for Chicago Homes: What to Do Before the Ground Freezes — gutter-services — winterize home exterior checklist — 2026-11-10
+- [ ] gutter-pulling-away-from-house — Why Your Gutter Is Pulling Away From the House (and How to Fix It) — gutter-services — gutter pulling away from house — 2026-11-13
+- [ ] christmas-lights-on-outdoor-trees — How to Put Christmas Lights on Outdoor Trees and Bushes — holiday-lighting — how to put christmas lights on outdoor trees — 2026-11-17
+- [ ] window-cleaning-in-winter — Can You Clean Windows in Winter? What Works in the Cold — window-cleaning — can you clean windows in winter — 2026-11-20
+- [ ] outdoor-christmas-lights-keep-going-out — Why Your Outdoor Christmas Lights Keep Going Out (and How to Fix Them) — holiday-lighting — outdoor christmas lights keep tripping gfci — 2026-11-24
+- [ ] soft-washing-vs-pressure-washing — Soft Washing vs. Pressure Washing: Which One Your House Needs — pressure-soft-washing — soft washing vs pressure washing — 2026-11-27
+<!-- Out of season until after the holidays: hold for January. -->
+- [ ] how-to-take-down-christmas-lights-safely — How to Take Down Christmas Lights Without Damaging Gutters or Shingles — holiday-lighting — how to take down christmas lights
 - [ ] black-streaks-on-roof — What Are the Black Streaks on My Roof, and Are They Harmful? — pressure-soft-washing — black streaks on roof
 - [ ] torn-window-screen-repair-or-replace — Torn Window Screen: Repair It or Replace It? — screen-replacement — repair or replace window screen
 - [ ] spring-exterior-maintenance-checklist-chicago — Spring Exterior Maintenance Checklist for Chicago Homes — pressure-soft-washing — spring home maintenance checklist
