@@ -13,6 +13,7 @@ export type Service = {
   metaTitle: string;
   metaDescription: string;
   heroImage: string;
+  heroImagePosition?: string;
   icon: string;
   features: string[];
   subServices?: SubService[];
@@ -136,6 +137,7 @@ const servicesData: Service[] = [
       { before: "/images/services/pressure-soft-washing/before-4.webp", after: "/images/services/pressure-soft-washing/after-4.webp", label: "House Siding" },
        { before: "/images/services/pressure-soft-washing/before-5.webp", after: "/images/services/pressure-soft-washing/after-5.webp", label: "Driveway" },
       { before: "/images/services/pressure-soft-washing/before-6.webp", after: "/images/services/pressure-soft-washing/after-6.webp", label: "House Siding" },
+      { before: "/images/services/pressure-soft-washing/before-7.webp", after: "/images/services/pressure-soft-washing/after-7.webp", label: "Flagstone Patio" },
     ],
   },
 
@@ -253,6 +255,7 @@ const servicesData: Service[] = [
     ],
     beforeAfterImages: [
       { before: "/images/services/solar-panel-cleaning/before-1.webp", after: "/images/services/solar-panel-cleaning/after-1.webp", label: "Solar Panels" },
+      { before: "/images/services/solar-panel-cleaning/before-2.webp", after: "/images/services/solar-panel-cleaning/after-2.webp", label: "Solar Panels" },
     ],
   },
 
@@ -316,6 +319,8 @@ const servicesData: Service[] = [
     fullDescription: "We install seamless aluminum and copper gutters custom-fabricated on-site for a perfect fit. Our installations include proper slope calculation, secure fastening, and downspout placement to ensure optimal water drainage away from your foundation.",
     metaTitle: "Gutter Guards Installation | Chicago | EcoTouch",
     metaDescription: "Professional gutter guards installation in Chicago and suburbs. Aluminum and copper options. Custom fabricated on-site. Free estimates.",
+    // Only one installed-guards photo so far, with no real "before" shot.
+    photoGalleryOnly: true,
     heroImage: "/images/services/gutter-guards-installation/before-after-1.webp",
     icon: "/images/services/gutter-guards-installation/icon.svg",
     startingPrice: "$499",
@@ -341,7 +346,8 @@ const servicesData: Service[] = [
     fullDescription: "Damaged window screens are more than just an aesthetic problem. Torn or worn screens allow insects, dust, and debris to enter your home, reducing comfort and indoor air quality. Replacing your window screens is a simple upgrade that restores protection, improves ventilation, and enhances the overall appearance of your windows.\n\nMost torn screens don't need a whole new unit: we can rescreen the existing frame with new mesh, or fix bent and damaged frames. When a frame is beyond repair, we fabricate a custom replacement on-site. With professional window screen repair and replacement, your windows will look like new again.",
     metaTitle: "Window Screen Repair & Replacement Chicago | EcoTouch",
     metaDescription: "Window and door screen repair and replacement in Chicago and the suburbs. Torn screens rescreened, bent frames fixed, pet-resistant options. From $25/screen, same-day service available.",
-    heroImage: "/images/services/screenreplacement.webp",
+    heroImage: "/images/hero/ScreenReplacement.webp",
+    heroImagePosition: "85% center",
     icon: "/images/services/screen-replacement/icon.svg",
     startingPrice: "$25/screen",
   

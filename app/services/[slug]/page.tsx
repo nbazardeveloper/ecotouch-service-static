@@ -75,7 +75,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         {heroImageOk && (
           <div className="absolute inset-0">
-            <Image src={service.heroImage} alt={service.title} fill className="object-cover" priority />
+            <Image src={service.heroImage} alt={service.title} fill className="object-cover" style={{ objectPosition: service.heroImagePosition }} priority />
             <div className="absolute inset-0 bg-gradient-to-r from-[#1E232E] from-10% via-[#1E232E]/70 via-45% to-transparent" />
           </div>
         )}
@@ -179,6 +179,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                             <p className="text-sm font-bold text-white">{pair.label}</p>
                           </div>
                         )}
+                        {pair.before === pair.after ? (
+                          <div className="relative h-[360px]">
+                            <Image src={pair.after} alt={pair.label ?? service.title} fill className="object-cover" />
+                          </div>
+                        ) : (
                         <div className="grid grid-cols-2">
                           <div className="relative h-[180px]">
                             <Image
@@ -203,6 +208,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                             )}
                           </div>
                         </div>
+                        )}
                       </div>
                     ))}
                   </div>

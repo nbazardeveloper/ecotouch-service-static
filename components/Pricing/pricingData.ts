@@ -25,7 +25,6 @@ const pricingData: Price[] = [
     features: [
       "25% OFF your first EcoTouch service",
       "Valid on any single service",
-      "No minimum spend required",
     ],
   },
   {

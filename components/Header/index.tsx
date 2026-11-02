@@ -33,6 +33,21 @@ const Header = () => {
   }, []);
 
   useEffect(() => {
+    setOpenIndex(-1);
+  }, [usePathName]);
+
+  // Touch screens have no hover, so the desktop mega menu opens on tap and
+  // closes on a tap anywhere else.
+  useEffect(() => {
+    if (openIndex === -1) return;
+    const handleOutsideTap = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.("[data-nav-menu]")) setOpenIndex(-1);
+    };
+    document.addEventListener("pointerdown", handleOutsideTap);
+    return () => document.removeEventListener("pointerdown", handleOutsideTap);
+  }, [openIndex]);
+
+  useEffect(() => {
     const id = setInterval(() => {
       setPromoIndex((i) => (i + 1) % TOP_BAR_PROMOS.length);
     }, PROMO_ROTATE_MS);
@@ -182,7 +197,7 @@ const Header = () => {
         <div className="container flex items-center justify-between">
           <ul className="flex">
             {mainItems.map((menuItem, index) => (
-              <li key={index} className="group relative">
+              <li key={index} data-nav-menu className="group relative" onMouseLeave={() => setOpenIndex(-1)}>
                 {menuItem.path ? (
                   <Link
                     href={menuItem.path}
@@ -196,15 +211,27 @@ const Header = () => {
                   </Link>
                 ) : (
                   <>
-                    <div className="flex cursor-pointer items-center gap-1.5 py-4 px-5 text-[14px] font-medium tracking-wide text-white/80 hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary group-hover:text-primary group-hover:border-primary">
+                    <div
+                      role="button"
+                      aria-expanded={openIndex === index}
+                      onClick={() => setOpenIndex(openIndex === index ? -1 : index)}
+                      className={`flex cursor-pointer items-center gap-1.5 py-4 px-5 text-[14px] font-medium tracking-wide text-white/80 hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary group-hover:text-primary group-hover:border-primary ${
+                        openIndex === index ? "text-primary! border-primary!" : ""
+                      }`}
+                    >
                       {menuItem.title}
-                      <svg className="w-3 h-3 transition-transform duration-300 group-hover:rotate-180" viewBox="0 0 15 14" fill="currentColor">
+                      <svg className={`w-3 h-3 transition-transform duration-300 group-hover:rotate-180 ${openIndex === index ? "rotate-180" : ""}`} viewBox="0 0 15 14" fill="currentColor">
                         <path d="M7.81866 10.1827C7.64351 10.1827 7.46835 10.1155 7.33392 9.98106L2.40803 5.05518C2.13917 4.78632 2.13917 4.35083 2.40803 4.08198C2.67689 3.81312 3.11238 3.81312 3.38124 4.08198L7.81866 8.5194L12.2561 4.08198C12.5249 3.81312 12.9604 3.81312 13.2293 4.08198C13.4981 4.35083 13.4981 4.78632 13.2293 5.05518L8.3034 9.98106C8.16897 10.1155 7.99381 10.1827 7.81866 10.1827Z" />
                       </svg>
                     </div>
 
                     {menuItem.services && (
-                      <div className="absolute invisible opacity-0 group-hover:visible group-hover:opacity-100 bg-white shadow-2xl border-t-4 border-primary top-full -left-10 p-10 w-[700px] rounded-b-xl transition-all duration-200 overflow-y-auto max-h-[75vh]">
+                      <div
+                        onClick={() => setOpenIndex(-1)}
+                        className={`absolute group-hover:visible group-hover:opacity-100 bg-white shadow-2xl border-t-4 border-primary top-full -left-10 p-10 w-[700px] rounded-b-xl transition-all duration-200 overflow-y-auto max-h-[75vh] ${
+                          openIndex === index ? "visible opacity-100" : "invisible opacity-0"
+                        }`}
+                      >
                         <div className="flex gap-x-12">
                           <div className="flex flex-col gap-y-5 flex-1">
                             {menuItem.services
@@ -276,6 +303,7 @@ const Header = () => {
 
       {/* ── MOBILE NAV DROPDOWN ── */}
       <nav
+        data-nav-menu
         className={`lg:hidden absolute top-full left-0 w-full bg-[#1E232E] transition-all duration-300 overflow-y-auto max-h-[85vh] ${
           navbarOpen ? "opacity-100 visible" : "invisible opacity-0 pointer-events-none"
         }`}

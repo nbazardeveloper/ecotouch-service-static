@@ -12,7 +12,7 @@ import servicesData from "@/app/services/servicesData";
  */
 export default function BeforeAfterGallery({ serviceSlug }: { serviceSlug: string }) {
   const service = servicesData.find((s) => s.slug === serviceSlug);
-  const pairs = service?.beforeAfterImages;
+  const pairs = service?.beforeAfterImages?.filter((pair) => pair.before !== pair.after);
 
   if (!pairs || pairs.length === 0) return null;
 
