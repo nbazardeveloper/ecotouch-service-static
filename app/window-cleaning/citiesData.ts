@@ -142,6 +142,15 @@ export const citiesData: CityPage[] = [
       "Johnsburg sits where the Fox River opens into the Chain O'Lakes, with a lot of homes along Pistakee Lake and the river channels. Waterfront houses here get a steady film of lake spray, pollen and insect spots on the water-facing glass all summer, so many Johnsburg clients book a spring clean and a second one in the fall after boating season ends.",
     landmark: "Pistakee Lake & the Chain O'Lakes",
   },
+  {
+    slug: "richmond",
+    name: "Richmond",
+    county: "McHenry County",
+    driveTimeFromHQ: "~30 min from our Crystal Lake base",
+    blurb:
+      "Richmond is up at the Wisconsin state line, with Nippersink Creek running through town and a small historic downtown along Main Street. Older homes near downtown often still have original wood windows and storm units that need careful handling, while newer houses on bigger lots around town pick up more field dust and pollen on the glass between cleanings.",
+    landmark: "Nippersink Creek & historic Main Street",
+  },
 ];
 
 export default citiesData;

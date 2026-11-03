@@ -23,7 +23,7 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 - [x] hard-water-stains-on-windows — How to Remove Hard Water Stains From Windows (and Why They Come Back) — window-cleaning — hard water stains on windows
 - [x] storm-windows-cleaning-guide — How to Clean Storm Windows (Inside the Gap, Too) — window-cleaning — how to clean storm windows
 <!-- November 2026 schedule: publish these 8 in this order, one per run, using these exact slugs. Google Business Profile posts in marketing/gbp-posts-2026-11.md link to these URLs on the dates shown. -->
-- [ ] christmas-light-installation-cost-chicago — How Much Does Christmas Light Installation Cost in Chicago? — holiday-lighting — christmas light installation cost — 2026-11-03
+- [x] christmas-light-installation-cost-chicago — How Much Does Christmas Light Installation Cost in Chicago? — holiday-lighting — christmas light installation cost — 2026-11-03
 - [ ] solar-panels-snow-winter — Should You Clear Snow Off Solar Panels? — solar-panel-cleaning — snow on solar panels — 2026-11-06
 - [ ] winter-exterior-checklist-chicago — Winter Exterior Checklist for Chicago Homes: What to Do Before the Ground Freezes — gutter-services — winterize home exterior checklist — 2026-11-10
 - [ ] gutter-pulling-away-from-house — Why Your Gutter Is Pulling Away From the House (and How to Fix It) — gutter-services — gutter pulling away from house — 2026-11-13
@@ -46,7 +46,7 @@ Only McHenry County / nearby towns close to the Crystal Lake base. The blurb
 must be about something genuinely specific to the town (lake, river, housing
 stock, landmark) — never a template with the name swapped.
 
-- [ ] richmond — Richmond (McHenry County)
+- [x] richmond — Richmond (McHenry County)
 - [ ] spring-grove — Spring Grove (McHenry County)
 - [ ] marengo — Marengo (McHenry County)
 - [ ] prairie-grove — Prairie Grove (McHenry County)
@@ -66,3 +66,5 @@ stock, landmark) — never a template with the name swapped.
 - 2026-10-23 — last-gutter-cleaning-before-winter
 - 2026-10-27 — hard-water-stains-on-windows
 - 2026-10-30 — storm-windows-cleaning-guide
+- 2026-11-03 — christmas-light-installation-cost-chicago
+- 2026-11-03 — city: richmond
