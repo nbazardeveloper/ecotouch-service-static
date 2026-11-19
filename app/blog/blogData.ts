@@ -1342,6 +1342,79 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "christmas-lights-on-outdoor-trees",
+    title: "How to Put Christmas Lights on Outdoor Trees and Bushes",
+    metaTitle: "Christmas Lights on Outdoor Trees | EcoTouch Service",
+    metaDescription:
+      "How to wrap outdoor trees and bushes with Christmas lights: picking the right lights, wrapping trunks and branches, netting shrubs, and running power safely.",
+    excerpt:
+      "Trees and bushes are where a holiday display gets its depth. Here's how to choose lights, wrap trunks and branches neatly, cover shrubs, and keep the power setup safe.",
+    publishDate: "2026-11-19",
+    readTime: "6 min read",
+    category: "Holiday Lighting",
+    relatedServiceSlug: "holiday-lighting",
+    coverImage: "/images/services/holidaylighting.webp",
+    keywords: [
+      "how to put christmas lights on outdoor trees",
+      "wrapping trees with christmas lights",
+      "christmas lights on bushes",
+      "outdoor tree lighting",
+      "net lights for shrubs",
+      "tree and landscape lighting chicago",
+    ],
+    sections: [
+      {
+        heading: "Plan before you plug anything in",
+        paragraphs: [
+          "Lit trees and bushes give a display depth that a roofline alone can't. They also take more lights and more time than most people expect, so it pays to decide what you're lighting before you buy anything.",
+          "Walk the yard in the evening and pick a few focal points: a tree near the driveway, the shrubs along the front walk, a pair of evergreens by the door. A handful of well-lit features usually looks better than every plant done halfway. Then note where your outdoor outlets are, because power will shape the plan more than anything else.",
+        ],
+      },
+      {
+        heading: "Choosing the right lights",
+        paragraphs: [
+          "Use lights rated for outdoor use, and LEDs if you can. They draw much less power than incandescent sets, so you can connect more strands on one circuit, and they run cool against branches. Mini lights are the usual choice for wrapping trunks and branches, while larger C7 or C9 bulbs work well for outlining big evergreens or making a tree read from the street.",
+          "Match the wire color to what you're wrapping: green wire disappears into evergreens and shrubs, and brown wire blends into bare trunks. Buy more than you think you need. Wrapping branches tightly uses a lot of strands, and running out halfway through a tree is a common frustration.",
+        ],
+      },
+      {
+        heading: "Wrapping trunks and branches",
+        paragraphs: [
+          "On deciduous trees, the trunk and main branches are what show in winter. Start at the base with the plug end near your power source, and wrap upward in an even spiral. Keep the spacing consistent, since tighter wraps look brighter and more polished but use more lights. When you reach a branch, work out along it and back rather than jumping across, so you don't leave dark gaps or loose wire.",
+          "Don't wrap so tightly that the wire digs into bark, and avoid nails or staples in the tree. Twist ties or light clips hold strands in place without damage. For anything you can't reach from the ground or a short step ladder, use a stable ladder on firm, level ground with someone holding it, and skip branches that require leaning out.",
+        ],
+      },
+      {
+        heading: "Lighting evergreens and bushes",
+        paragraphs: [
+          "For evergreen trees, many people get the best result by weaving lights in toward the center as well as along the outer branches, which gives a glow rather than a single outline. Working in vertical sections from bottom to top, rather than circling the whole tree, is easier on tall spruces and pines.",
+          "For low shrubs and hedges, net lights are the quickest way to get even coverage: drape the net over the top and tuck the edges in. If you use strands instead, zigzag them loosely across the shrub instead of wrapping tightly, so the lights sit on the surface where they can be seen.",
+        ],
+      },
+      {
+        heading: "Power and safety",
+        paragraphs: [
+          "Plug outdoor lights into a GFCI-protected outdoor outlet, and use extension cords rated for outdoor use. Keep connections off the ground where water and snow collect, and don't run cords across walkways or driveways where they'll be stepped on or plowed. Check the manufacturer's limit on how many strands can be connected end to end, and stay under it.",
+          "A timer makes the display easier to live with and saves power. Before anything goes up, plug each strand in on the ground and check for dead sections or damaged wire, because it's much easier to swap a bad strand before it's wrapped around a branch.",
+        ],
+      },
+      {
+        heading: "Taking them down without damaging the tree",
+        paragraphs: [
+          "Plan to remove tree lights after the season rather than leaving them up all year. Wire left on a growing branch can cut into the bark over time, and lights left out year-round wear out faster. Unwind strands in the reverse order you put them up, and wrap each one around a piece of cardboard or a reel so it's ready for next year.",
+          "If a strand is frozen to a branch, wait for a milder day instead of pulling it free. Forcing frozen wire can snap small branches and break sockets.",
+        ],
+      },
+      {
+        heading: "Let us light your trees and landscape",
+        paragraphs: [
+          "Tree and landscape lighting is one of our holiday lighting services, alongside roofline lighting and permanent outdoor lighting. Our Christmas lights installation covers custom design, installation, a secure electrical setup, timer configuration, maintenance during the season and post-holiday removal, and we offer storage between seasons. Holiday lighting starts at $299, and first-time customers get 25% off their first service.",
+          "EcoTouch Service installs holiday lighting across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, tell us which trees and bushes you'd like lit, and we'll give you a clear price before any work begins.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;

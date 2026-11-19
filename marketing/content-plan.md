@@ -27,7 +27,7 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 - [x] solar-panels-snow-winter — Should You Clear Snow Off Solar Panels? — solar-panel-cleaning — snow on solar panels — 2026-11-06
 - [x] winter-exterior-checklist-chicago — Winter Exterior Checklist for Chicago Homes: What to Do Before the Ground Freezes — gutter-services — winterize home exterior checklist — 2026-11-10
 - [x] gutter-pulling-away-from-house — Why Your Gutter Is Pulling Away From the House (and How to Fix It) — gutter-services — gutter pulling away from house — 2026-11-13
-- [ ] christmas-lights-on-outdoor-trees — How to Put Christmas Lights on Outdoor Trees and Bushes — holiday-lighting — how to put christmas lights on outdoor trees — 2026-11-17
+- [x] christmas-lights-on-outdoor-trees — How to Put Christmas Lights on Outdoor Trees and Bushes — holiday-lighting — how to put christmas lights on outdoor trees — 2026-11-17
 - [ ] window-cleaning-in-winter — Can You Clean Windows in Winter? What Works in the Cold — window-cleaning — can you clean windows in winter — 2026-11-20
 - [ ] outdoor-christmas-lights-keep-going-out — Why Your Outdoor Christmas Lights Keep Going Out (and How to Fix Them) — holiday-lighting — outdoor christmas lights keep tripping gfci — 2026-11-24
 - [ ] soft-washing-vs-pressure-washing — Soft Washing vs. Pressure Washing: Which One Your House Needs — pressure-soft-washing — soft washing vs pressure washing — 2026-11-27
@@ -71,3 +71,4 @@ stock, landmark) — never a template with the name swapped.
 - 2026-11-15 — solar-panels-snow-winter
 - 2026-11-19 — winter-exterior-checklist-chicago
 - 2026-11-19 — gutter-pulling-away-from-house
+- 2026-11-19 — christmas-lights-on-outdoor-trees
