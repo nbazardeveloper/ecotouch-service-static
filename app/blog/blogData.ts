@@ -1268,6 +1268,80 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "gutter-pulling-away-from-house",
+    title: "Why Your Gutter Is Pulling Away From the House (and How to Fix It)",
+    metaTitle: "Gutter Pulling Away From the House? | EcoTouch Service",
+    metaDescription:
+      "A gutter pulling away from the house usually means loose fasteners, too much weight or rotted fascia. Here's how to tell which, and how each one gets fixed.",
+    excerpt:
+      "A gap between the gutter and the house is rarely just cosmetic. Here's what usually causes it, how to tell which problem you have, and what the fix looks like for each.",
+    publishDate: "2026-11-19",
+    readTime: "6 min read",
+    category: "Gutter Cleaning",
+    relatedServiceSlug: "gutter-services",
+    coverImage: "/images/services/guttercleaning.webp",
+    keywords: [
+      "gutter pulling away from house",
+      "gutter pulling away from fascia",
+      "sagging gutter repair",
+      "how to fix a sagging gutter",
+      "gutter spikes vs hidden hangers",
+      "gutter repair chicago",
+    ],
+    sections: [
+      {
+        heading: "Why a small gap matters",
+        paragraphs: [
+          "When a gutter starts tipping away from the house, the first thing you usually notice is a dark gap between the back of the gutter and the fascia board, or a section that dips lower than the rest. It's easy to put off, but it changes where the water goes.",
+          "Instead of running into the gutter, rain and snowmelt can drop behind it, soaking the fascia, running down the siding and landing right along the foundation. A sagging section also collects standing water and debris, which adds more weight and makes the sag worse. Over a Chicago winter, that standing water freezes, and the extra ice load can pull a loose section down further.",
+        ],
+      },
+      {
+        heading: "Cause 1: Loose or failing fasteners",
+        paragraphs: [
+          "The most common cause is simply the hardware. Many older homes still have gutters held up with long spikes driven through a tube (a ferrule) into the fascia. Over years of expanding and contracting through freeze-thaw cycles, those spikes slowly work their way back out, and the gutter starts to lean.",
+          "Look along the front lip of the gutter. If you see spike heads sticking out, or spaces where a fastener used to be, that's very likely your problem. Fasteners spaced too far apart can cause the same thing, because each one ends up carrying more weight than it was meant to.",
+        ],
+      },
+      {
+        heading: "Cause 2: Too much weight in the gutter",
+        paragraphs: [
+          "Gutters are designed to carry water that's moving toward a downspout, not to hold wet leaves, shingle grit and standing water for months. A clogged gutter or downspout can hold a surprising amount of weight, and in winter that weight can turn into ice.",
+          "If the sag is worst near a corner or right above a clogged downspout, or you see plants growing out of the gutter, weight is a big part of the story. Ladders leaned against the gutter, heavy snow sliding off the roof and ice building along the roof edge can all add to it.",
+        ],
+      },
+      {
+        heading: "Cause 3: Rotted fascia board or wrong pitch",
+        paragraphs: [
+          "Sometimes the fasteners are fine but the wood they're screwed into isn't. If water has been getting behind the gutter for a while, the fascia board can soften or rot, and screws simply won't hold in it anymore. Signs include peeling paint, dark stains or soft spots on the fascia, and fasteners that spin without tightening.",
+          "The other possibility is pitch. A gutter needs a slight, steady slope toward the downspout, commonly around a quarter inch for every 10 feet. If a section was installed flat, or has settled so it slopes the wrong way, water sits in the low spot and the extra weight pulls that section down over time.",
+        ],
+      },
+      {
+        heading: "How each problem gets fixed",
+        paragraphs: [
+          "Start with a cleaning. Clearing the gutter and flushing the downspout takes the weight off and makes it possible to see what's actually going on. Sometimes a section that looked badly sagged sits much better once it's empty.",
+          "For loose fasteners, the usual repair is to replace old spikes with hidden hangers, which screw through the gutter into the fascia (ideally into the rafter ends behind it) and hold far more securely. Adding hangers to close up wide spacing helps too. If the fascia is rotted, that section of wood has to be repaired or replaced first, because new hardware won't hold in soft wood. And if the pitch is off, the gutter is taken down, re-hung at the right slope and resealed at the seams.",
+          "If the gutter itself is bent, cracked or leaking at several seams, or the system is old enough that repairs keep coming back, replacing the run with a new seamless gutter can make more sense than patching it.",
+        ],
+      },
+      {
+        heading: "Can you fix it yourself?",
+        paragraphs: [
+          "A single-story gutter with a few backed-out spikes is a reasonable DIY job for a confident homeowner with a stable ladder, a drill and new hangers. Work from the ladder, not the roof, and never lean the ladder on the gutter you're trying to fix.",
+          "It's worth calling a pro if the house is two stories or more, the fascia looks soft or stained, the sag is long or getting worse, or you'd be working on ice or wet ground. Late fall is the best window for this repair. Once gutters are frozen and full of snow, most of these fixes have to wait until things thaw.",
+        ],
+      },
+      {
+        heading: "Get your gutters looked at",
+        paragraphs: [
+          "EcoTouch Service offers gutter services starting at $129, including gutter and downspout cleaning, drain line flushing and gutter repair for leaks, sagging and damaged sections. When a run needs replacing, we also install new gutters, downspouts and gutter guards. First-time customers get 25% off their first service, and Home Care Club members save 15–20% with an annual plan.",
+          "We work across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, and we'll take a look at what's pulling your gutter loose and give you a clear price before any work begins.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;
