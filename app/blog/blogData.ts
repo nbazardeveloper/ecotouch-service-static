@@ -1192,6 +1192,82 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "winter-exterior-checklist-chicago",
+    title: "Winter Exterior Checklist for Chicago Homes: What to Do Before the Ground Freezes",
+    metaTitle: "Winter Exterior Checklist for Chicago Homes | EcoTouch Service",
+    metaDescription:
+      "A practical pre-freeze checklist for Chicago-area homes: gutters and downspouts, outdoor faucets, windows and screens, decks, roofline and lights.",
+    excerpt:
+      "A lot of outdoor jobs get much harder once the ground freezes and the snow starts. Here's a practical list of what to take care of outside your home before winter settles in.",
+    publishDate: "2026-11-19",
+    readTime: "6 min read",
+    category: "Gutter Cleaning",
+    relatedServiceSlug: "gutter-services",
+    coverImage: "/images/services/guttercleaning.webp",
+    keywords: [
+      "winterize home exterior checklist",
+      "winter home maintenance checklist chicago",
+      "how to prepare house for winter",
+      "before the ground freezes checklist",
+      "winterize outdoor faucets",
+      "gutter cleaning before winter",
+    ],
+    sections: [
+      {
+        heading: "Why the freeze is the real deadline",
+        paragraphs: [
+          "In the Chicago area, the end of the outdoor season isn't a date on the calendar. It's the point when the ground freezes, gutters ice up and ladders start sitting on frozen, slippery ground. Many exterior jobs that take an hour in November take far longer in January, or simply have to wait until spring.",
+          "The list below is what's worth checking off before that happens. You don't need to do everything in one weekend, but the earlier items on the list matter most, because problems with water draining away from the house are the ones that get worse over winter.",
+        ],
+      },
+      {
+        heading: "1. Gutters and downspouts",
+        paragraphs: [
+          "Clean the gutters once the trees over your roof are mostly bare. Gutters that go into winter full of wet leaves can't drain melting snow, and the trapped water freezes, adds weight and gives ice a place to build along the roof edge.",
+          "Flush each downspout and make sure the water comes out freely at the bottom. Check that downspout extensions or splash blocks are in place and point away from the foundation, walkways and the driveway, so meltwater doesn't pool and refreeze where people walk.",
+          "While you're looking, note any section that sags, drips at a seam or pulls away from the fascia. Those are much easier to repair now than after a winter of ice loading.",
+        ],
+      },
+      {
+        heading: "2. Outdoor water: hoses, faucets and sprinklers",
+        paragraphs: [
+          "Disconnect garden hoses from outdoor faucets, drain them and store them. A hose left attached can hold water in the faucet, where it can freeze. If your home has an indoor shutoff valve for an outdoor faucet, close it and open the outside faucet to let the line drain.",
+          "If you have an in-ground sprinkler system, have it winterized before a hard freeze so water isn't left sitting in the lines and heads. This is also a good time to note any sprinkler heads that hit the house or windows, so you can adjust them in spring and avoid hard water spots on the glass.",
+        ],
+      },
+      {
+        heading: "3. Windows, screens and storm windows",
+        paragraphs: [
+          "Clean the glass while temperatures still allow it. Clear windows let in more of the limited winter daylight, and grime left on through a winter of road salt spray and snowmelt is harder to remove later.",
+          "Take down screens you won't need until spring, wash them and store them flat so they don't bend. If a screen is torn or the frame is bent, it's a good time to have it repaired before it goes back up. On homes with storm windows, clean the gap between the storm and the main window, check the weep holes along the bottom are clear, and close the panels for the season.",
+          "Look at the caulk and weatherstripping around windows and doors. Gaps let in cold air and moisture. Most exterior caulks need dry weather and temperatures above a certain minimum to cure, so check the label and do this on a mild day rather than waiting for spring.",
+        ],
+      },
+      {
+        heading: "4. Deck, patio and yard",
+        paragraphs: [
+          "Sweep leaves off the deck instead of letting them sit under snow. Wet leaves trapped against wood boards all winter hold moisture and can stain or soften the surface. Store or cover patio furniture and cushions, and move planters that can crack in a freeze.",
+          "If you plan to mark the edges of your driveway or walkway for snow removal, put the stakes in now. Like landscape light stakes, they go in easily before the ground freezes and can be close to impossible to set after.",
+          "Trim back any branches that hang over or rest on the roof. They drop leaves and twigs into the gutters, and a heavy snow or ice load can bring a branch down onto the roof or gutter line.",
+        ],
+      },
+      {
+        heading: "5. Roofline, lights and panels",
+        paragraphs: [
+          "If you're hanging holiday lights, put them up on a dry, mild day and make sure the gutters are clean first, since most roofline clips attach to the gutter edge. Test every strand and the timer before the weather turns, so a dead strand or a tripped outlet doesn't mean a trip up the ladder in sleet.",
+          "From the ground, take a look at the roof for missing or lifted shingles and anything that has collected in valleys. If you have solar panels, it's worth knowing ahead of time that after a snowfall the safest move is usually to let the snow slide off on its own rather than climbing up to clear it.",
+        ],
+      },
+      {
+        heading: "Get help before the freeze",
+        paragraphs: [
+          "If you'd rather not spend November on a ladder, EcoTouch Service can take the roofline items off your list. Our gutter services start at $129 and include cleaning gutters and downspouts, flushing clogged drain lines and repairing leaking or sagging sections. We also clean windows and storm windows, repair and replace screens, and install holiday lighting. First-time customers get 25% off their first service, and Home Care Club members save 15–20% with an annual plan.",
+          "We work across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote and we'll give you a clear price before any work begins, and help you get the outside of your home ready before the ground freezes.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;

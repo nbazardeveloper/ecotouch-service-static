@@ -25,7 +25,7 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 <!-- November 2026 schedule: publish these 8 in this order, one per run, using these exact slugs. Google Business Profile posts in marketing/gbp-posts-2026-11.md link to these URLs on the dates shown. -->
 - [x] christmas-light-installation-cost-chicago — How Much Does Christmas Light Installation Cost in Chicago? — holiday-lighting — christmas light installation cost — 2026-11-03
 - [x] solar-panels-snow-winter — Should You Clear Snow Off Solar Panels? — solar-panel-cleaning — snow on solar panels — 2026-11-06
-- [ ] winter-exterior-checklist-chicago — Winter Exterior Checklist for Chicago Homes: What to Do Before the Ground Freezes — gutter-services — winterize home exterior checklist — 2026-11-10
+- [x] winter-exterior-checklist-chicago — Winter Exterior Checklist for Chicago Homes: What to Do Before the Ground Freezes — gutter-services — winterize home exterior checklist — 2026-11-10
 - [ ] gutter-pulling-away-from-house — Why Your Gutter Is Pulling Away From the House (and How to Fix It) — gutter-services — gutter pulling away from house — 2026-11-13
 - [ ] christmas-lights-on-outdoor-trees — How to Put Christmas Lights on Outdoor Trees and Bushes — holiday-lighting — how to put christmas lights on outdoor trees — 2026-11-17
 - [ ] window-cleaning-in-winter — Can You Clean Windows in Winter? What Works in the Cold — window-cleaning — can you clean windows in winter — 2026-11-20
@@ -69,3 +69,4 @@ stock, landmark) — never a template with the name swapped.
 - 2026-11-03 — christmas-light-installation-cost-chicago
 - 2026-11-03 — city: richmond
 - 2026-11-15 — solar-panels-snow-winter
+- 2026-11-19 — winter-exterior-checklist-chicago
