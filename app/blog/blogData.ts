@@ -1415,6 +1415,73 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "window-cleaning-in-winter",
+    title: "Can You Clean Windows in Winter? What Works in the Cold",
+    metaTitle: "Can You Clean Windows in Winter? | EcoTouch Service",
+    metaDescription:
+      "Yes, you can clean windows in winter, with the right timing. What works in the cold, what to avoid on frozen glass, and how to handle road salt film and condensation.",
+    excerpt:
+      "Winter doesn't have to mean dirty windows until April. Here's what works in the cold, what to skip, and how to pick the right days for cleaning the outside glass.",
+    publishDate: "2026-11-20",
+    readTime: "5 min read",
+    category: "Window Cleaning",
+    relatedServiceSlug: "window-cleaning",
+    coverImage: "/images/services/windowcleaning.webp",
+    keywords: [
+      "can you clean windows in winter",
+      "cleaning windows in cold weather",
+      "winter window cleaning",
+      "how to clean windows when it's freezing",
+      "road salt on windows",
+      "window cleaning chicago winter",
+    ],
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "Yes, windows can be cleaned in winter. The inside glass can be cleaned any day of the year, and the outside glass can be cleaned on the right days. The main challenge is simple: water freezes. A wet squeegee pass that dries clear in July can leave a thin film of ice on glass that's well below freezing.",
+          "So winter window cleaning is mostly about timing and method. Pick milder days for the outside, use as little water as you can, and don't fight frozen glass. Done that way, you don't have to look through a season's worth of road salt and grime until spring.",
+        ],
+      },
+      {
+        heading: "Inside glass: any day works",
+        paragraphs: [
+          "Interior glass isn't affected by the weather outside, so it's a good winter project. You're also looking at the inside of your windows far more in winter, and the low, angled sun of December and January tends to show every smudge, fingerprint and streak.",
+          "Use a small amount of cleaner, a clean microfiber cloth or squeegee and a dry cloth for the edges. Wipe down the sills and frames too, since dust and dried condensation tend to collect there over the heating season.",
+        ],
+      },
+      {
+        heading: "Outside glass: pick the right day",
+        paragraphs: [
+          "For the exterior, wait for a stretch when temperatures are above freezing, ideally a dry afternoon after the sun has had time to warm the glass. Chicago winters usually bring some milder days between cold snaps, and those are the days to use.",
+          "Work one window at a time and dry it before moving on, so nothing has time to freeze. Avoid hot water. Pouring hot water on very cold glass can stress it, and it cools down quickly enough that it doesn't help much anyway. Never scrape frost or ice off the glass with a razor or ice scraper, which can scratch it. If there's frost, wait for it to melt.",
+          "Footing matters as much as the glass. Don't set a ladder on ice, packed snow or frozen, uneven ground. Upper-story exterior windows are often better left for a professional in winter, or for spring.",
+        ],
+      },
+      {
+        heading: "Road salt film and winter grime",
+        paragraphs: [
+          "Ground-floor windows near a driveway, sidewalk or busy street often pick up a hazy film over the winter. That's usually a mix of road salt spray, splashed slush and dirt. It can look like a cloudy residue that a quick wipe smears around rather than removes.",
+          "Rinse or wet the glass first to loosen the salt before you wipe, rather than dragging it across the surface dry. Change cloths often. If the haze doesn't come off with a normal cleaning, it may be mineral buildup, similar to hard water spots, which takes a different approach than everyday window cleaning.",
+        ],
+      },
+      {
+        heading: "Condensation, storm windows and screens",
+        paragraphs: [
+          "Winter is when condensation shows up. Moisture on the inside of the glass often points to high indoor humidity. If it forms between a storm window and the main window, that usually means warm air is leaking past the main window. Clean and dry the affected areas so moisture doesn't sit on the sills and frames, and keep an eye on where it forms.",
+          "If your storm windows are already closed for the season, you can still clean the room-side and outside surfaces. The gap between them is easier to reach before or after winter. Screens are best left in storage until spring, since putting them back up on a cold day is both harder and unnecessary.",
+        ],
+      },
+      {
+        heading: "Get help with your windows this winter",
+        paragraphs: [
+          "If you'd rather not clean windows in the cold, EcoTouch Service offers residential window cleaning starting at $149, with professional equipment and safe cleaning methods. We also handle storm windows, skylights, screens and hard water stain removal. First-time customers get 25% off their first service, and Home Care Club members save 15–20% with an annual plan.",
+          "We clean windows across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, and we'll give you a clear price before any work begins and help you pick a day that suits the weather.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;
