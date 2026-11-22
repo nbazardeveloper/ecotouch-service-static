@@ -29,7 +29,7 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 - [x] gutter-pulling-away-from-house — Why Your Gutter Is Pulling Away From the House (and How to Fix It) — gutter-services — gutter pulling away from house — 2026-11-13
 - [x] christmas-lights-on-outdoor-trees — How to Put Christmas Lights on Outdoor Trees and Bushes — holiday-lighting — how to put christmas lights on outdoor trees — 2026-11-17
 - [x] window-cleaning-in-winter — Can You Clean Windows in Winter? What Works in the Cold — window-cleaning — can you clean windows in winter — 2026-11-20
-- [ ] outdoor-christmas-lights-keep-going-out — Why Your Outdoor Christmas Lights Keep Going Out (and How to Fix Them) — holiday-lighting — outdoor christmas lights keep tripping gfci — 2026-11-24
+- [x] outdoor-christmas-lights-keep-going-out — Why Your Outdoor Christmas Lights Keep Going Out (and How to Fix Them) — holiday-lighting — outdoor christmas lights keep tripping gfci — 2026-11-24
 - [ ] soft-washing-vs-pressure-washing — Soft Washing vs. Pressure Washing: Which One Your House Needs — pressure-soft-washing — soft washing vs pressure washing — 2026-11-27
 <!-- Out of season until after the holidays: hold for January. -->
 - [ ] how-to-take-down-christmas-lights-safely — How to Take Down Christmas Lights Without Damaging Gutters or Shingles — holiday-lighting — how to take down christmas lights
@@ -73,3 +73,4 @@ stock, landmark) — never a template with the name swapped.
 - 2026-11-19 — gutter-pulling-away-from-house
 - 2026-11-19 — christmas-lights-on-outdoor-trees
 - 2026-11-20 — window-cleaning-in-winter
+- 2026-11-22 — outdoor-christmas-lights-keep-going-out

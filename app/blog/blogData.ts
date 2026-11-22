@@ -1482,6 +1482,79 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "outdoor-christmas-lights-keep-going-out",
+    title: "Why Your Outdoor Christmas Lights Keep Going Out (and How to Fix Them)",
+    metaTitle: "Outdoor Christmas Lights Keep Going Out? | EcoTouch Service",
+    metaDescription:
+      "Outdoor Christmas lights tripping the GFCI or going dark? Learn the common causes, from moisture and overloaded circuits to dead bulbs, and how to fix each one.",
+    excerpt:
+      "When outdoor lights flicker, trip the outlet or go dark halfway down a strand, the cause is usually simple. Here's how to track it down and fix it safely.",
+    publishDate: "2026-11-22",
+    readTime: "6 min read",
+    category: "Holiday Lighting",
+    relatedServiceSlug: "holiday-lighting",
+    coverImage: "/images/services/holidaylighting.webp",
+    keywords: [
+      "outdoor christmas lights keep going out",
+      "christmas lights tripping gfci",
+      "christmas lights stopped working halfway",
+      "outdoor christmas lights not working",
+      "fix christmas lights outside",
+      "christmas light troubleshooting",
+    ],
+    sections: [
+      {
+        heading: "Start with the outlet, not the lights",
+        paragraphs: [
+          "Outdoor lights that keep going out are often an outlet problem rather than a lighting problem. Outdoor outlets are normally protected by a GFCI, which shuts off power when it detects moisture or a leak in the circuit. Rain, wet snow and condensation inside a plug connection can all trigger it.",
+          "Press the reset button on the outlet and see whether it stays on. If it trips again right away, unplug everything and reset it with nothing connected. If it holds, the outlet is fine and the problem is somewhere in your lights or cords. If it still trips with nothing plugged in, the outlet itself needs an electrician.",
+        ],
+      },
+      {
+        heading: "Moisture in connections",
+        paragraphs: [
+          "The most common reason lights trip a GFCI after rain or snow is water getting into the connections, where one strand plugs into the next or into an extension cord. Connections that lie on wet ground or in a snowbank are the usual culprits.",
+          "Lift connections off the ground, point them downward so water drips away from the plug, and use a weatherproof cover or connection box made for outdoor use. If a plug looks corroded or has been wet for days, let it dry fully or replace that cord before using it again.",
+        ],
+      },
+      {
+        heading: "Too many strands on one circuit",
+        paragraphs: [
+          "Every strand has a limit on how many can be connected end to end, usually printed on the box or the plug tag. Going past it can overheat wiring or blow the fuse in the plug. Outdoor outlets are also often on a shared circuit with other things, so a large display can trip the breaker, not just the GFCI.",
+          "LED strands draw much less power than older incandescent ones, which is one reason many people switch. Whatever you use, stay under the connection limit, spread a large display across more than one outlet where you can, and check whether other items share the circuit.",
+        ],
+      },
+      {
+        heading: "A strand that goes dark halfway",
+        paragraphs: [
+          "If a strand lights up for a while and then goes dark partway along, the problem is usually a single bad bulb, a loose bulb or a broken wire in the section before the dark part. On many older mini-light sets, one missing or failed bulb can break the circuit for the rest of the string.",
+          "Check the bulbs just before the point where the lights stop. Make sure each one is fully seated and none are missing. Look along the wire for crushed or chewed spots, since squirrels, snow and ladders all cause damage. A replacement bulb or a spare strand is often cheaper than hunting for a hidden break.",
+        ],
+      },
+      {
+        heading: "Cold, wind and cords that have seen better days",
+        paragraphs: [
+          "Cold weather makes plastic insulation stiff and brittle, so cords that worked fine in October can crack after being flexed in December. Wind can shake sockets loose or pull plugs partly out of their connections. A plug that's only half seated may flicker or fail altogether.",
+          "Use extension cords rated for outdoor use, keep them clear of walkways and driveways where they can be stepped on or plowed, and don't run them through closed doors or windows. Replace any cord with cracked insulation or exposed copper rather than taping it.",
+        ],
+      },
+      {
+        heading: "Test before you hang, and know when to stop",
+        paragraphs: [
+          "The easiest way to avoid mid-season failures is to plug in every strand on the ground before it goes up and check the whole length. A dead section is simple to replace at that stage and a hassle once it's wrapped around a gutter or branch. Timers help too, because they reduce the hours a connection spends under load.",
+          "If something smells hot, a plug feels warm to the touch, or a breaker trips repeatedly, unplug the display and leave it off until it's checked. Fixing lights on a snowy roofline from a ladder is also where most holiday injuries happen, so it's reasonable to skip that job and call for help.",
+        ],
+      },
+      {
+        heading: "Let us handle the lights",
+        paragraphs: [
+          "EcoTouch Service offers Christmas lights installation as part of our holiday lighting service, which starts at $299. It covers custom design, installation, a secure electrical setup, timer configuration, maintenance during the season and post-holiday removal. First-time customers get 25% off their first service, and Home Care Club members save 15–20% with an annual plan.",
+          "We install holiday lighting across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, and we'll give you a clear price before any work begins.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;
