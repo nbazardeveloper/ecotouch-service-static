@@ -1555,6 +1555,79 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "soft-washing-vs-pressure-washing",
+    title: "Soft Washing vs. Pressure Washing: Which One Your House Needs",
+    metaTitle: "Soft Washing vs. Pressure Washing | EcoTouch Service",
+    metaDescription:
+      "Not every surface should be blasted with high pressure. Learn the difference between soft washing and pressure washing, and which one fits your siding, roof or driveway.",
+    excerpt:
+      "Soft washing and pressure washing clean in different ways, and using the wrong one can damage siding or roofing. Here's how to tell which one your home needs.",
+    publishDate: "2026-11-24",
+    readTime: "6 min read",
+    category: "Pressure & Soft Washing",
+    relatedServiceSlug: "pressure-soft-washing",
+    coverImage: "/images/services/pressurewashing.webp",
+    keywords: [
+      "soft washing vs pressure washing",
+      "what is soft washing",
+      "soft wash house siding",
+      "pressure washing vs soft washing roof",
+      "is pressure washing bad for siding",
+      "house washing chicago",
+    ],
+    sections: [
+      {
+        heading: "The basic difference",
+        paragraphs: [
+          "Pressure washing uses a concentrated, high-pressure stream of water to blast dirt off hard surfaces. Soft washing uses low pressure, closer to a garden hose, along with a cleaning solution that breaks down the algae, mold, mildew and grime so it can be rinsed away.",
+          "Both are legitimate methods. The question isn't which one is better, it's which one suits the surface in front of you. Using the wrong one is how homeowners end up with gouged wood, water behind siding or a roof that's been damaged by someone who meant well.",
+        ],
+      },
+      {
+        heading: "Where pressure washing makes sense",
+        paragraphs: [
+          "Pressure washing is the right tool for tough, durable surfaces: concrete driveways, sidewalks, patios, and stone or pavers. These materials can handle the force, and the stubborn dirt, tire marks and built-up grime on them often needs it.",
+          "It's also used for prep work. Washing a deck or fence before staining or sealing removes old residue and gray, weathered surface fibers, but the pressure has to be controlled. Soft woods like cedar and pine can be gouged by a tip that's too close or too strong, which then needs sanding.",
+        ],
+      },
+      {
+        heading: "Where soft washing is the better choice",
+        paragraphs: [
+          "Soft washing is generally the better fit for surfaces that are easily damaged or that need the growth killed, not just blasted off. That includes vinyl and other siding, painted surfaces, trim and roofs. High pressure can force water up behind siding panels, strip paint or loosen roofing granules.",
+          "It also tends to last longer on organic growth. Pressure can knock the visible green or black off a surface while leaving roots behind, so the growth returns sooner. A cleaning solution that deals with the algae or mildew itself addresses the cause rather than only the appearance.",
+        ],
+      },
+      {
+        heading: "What about the black streaks and green film?",
+        paragraphs: [
+          "On Chicago-area homes, the usual targets are algae and mildew on shaded north-facing siding, green film around foundations and entry steps, and dark streaking on roofs. These are living growth, and they tend to do well in our damp springs and falls.",
+          "For siding and roofs, low-pressure soft washing is usually the gentler route. For a driveway or patio with the same green film, either method can work, and the choice comes down to the surface and how heavy the buildup is.",
+        ],
+      },
+      {
+        heading: "Why the wrong method costs more later",
+        paragraphs: [
+          "Damage from too much pressure often doesn't show immediately. Water pushed behind siding can stay trapped and lead to moisture problems, and etched or gouged surfaces tend to collect dirt faster afterward. Those repairs are almost always more expensive than the washing was.",
+          "That's why it's worth asking any company how they decide between the two. A good answer depends on your surfaces. A company that only owns one tool will use it on everything.",
+        ],
+      },
+      {
+        heading: "How to choose for your home",
+        paragraphs: [
+          "A simple rule of thumb: hard and flat surfaces such as concrete and stone usually call for pressure washing, while siding, painted areas and roofs usually call for soft washing. Wood decks and fences sit in the middle and need controlled pressure or a gentler approach, depending on the wood and its condition.",
+          "If you're not sure what you have, or the surface is old, brittle or already damaged, it's better to have someone look at it than to test a pressure washer on it yourself.",
+        ],
+      },
+      {
+        heading: "Get a free quote for your exterior",
+        paragraphs: [
+          "EcoTouch Service offers both pressure washing and soft washing, including house soft washing, roof soft washing, driveway, sidewalk and patio washing, and deck and fence prep washing. Pressure and soft washing starts at $199. First-time customers get 25% off their first service, and booking a house wash together with window cleaning gets you 50% off the exterior window cleaning.",
+          "We serve Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, and we'll look at your surfaces, recommend the right method and give you a clear price before any work begins.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;
