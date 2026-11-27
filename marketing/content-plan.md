@@ -34,7 +34,7 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 <!-- Out of season until after the holidays: hold for January. -->
 - [ ] how-to-take-down-christmas-lights-safely — How to Take Down Christmas Lights Without Damaging Gutters or Shingles — holiday-lighting — how to take down christmas lights
 - [ ] black-streaks-on-roof — What Are the Black Streaks on My Roof, and Are They Harmful? — pressure-soft-washing — black streaks on roof
-- [ ] torn-window-screen-repair-or-replace — Torn Window Screen: Repair It or Replace It? — screen-replacement — repair or replace window screen
+- [x] torn-window-screen-repair-or-replace — Torn Window Screen: Repair It or Replace It? — screen-replacement — repair or replace window screen
 - [ ] spring-exterior-maintenance-checklist-chicago — Spring Exterior Maintenance Checklist for Chicago Homes — pressure-soft-washing — spring home maintenance checklist
 - [ ] how-often-to-stain-a-deck — How Often Should You Stain a Deck in Illinois? — deck-fence-maintenance — how often to stain a deck
 - [ ] how-to-clean-window-screens — How to Clean Window Screens Without Taking Them Apart — window-cleaning — how to clean window screens
@@ -75,3 +75,4 @@ stock, landmark) — never a template with the name swapped.
 - 2026-11-20 — window-cleaning-in-winter
 - 2026-11-22 — outdoor-christmas-lights-keep-going-out
 - 2026-11-24 — soft-washing-vs-pressure-washing
+- 2026-11-27 — torn-window-screen-repair-or-replace

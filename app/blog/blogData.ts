@@ -1628,6 +1628,79 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "torn-window-screen-repair-or-replace",
+    title: "Torn Window Screen: Repair It or Replace It?",
+    metaTitle: "Torn Window Screen: Repair or Replace? | EcoTouch Service",
+    metaDescription:
+      "Found a tear in your window screen? Learn when a simple rescreen is enough, when the frame needs work, and when a full replacement makes more sense.",
+    excerpt:
+      "A torn screen doesn't always mean a new one. Here's how to tell whether rescreening, frame repair or a full replacement is the right fix, and why winter is a good time to do it.",
+    publishDate: "2026-11-27",
+    readTime: "5 min read",
+    category: "Window Cleaning",
+    relatedServiceSlug: "screen-replacement",
+    coverImage: "/images/services/screenreplacement.webp",
+    keywords: [
+      "repair or replace window screen",
+      "torn window screen",
+      "rescreen window screen",
+      "window screen replacement chicago",
+      "bent screen frame repair",
+      "pet resistant window screens",
+    ],
+    sections: [
+      {
+        heading: "Start with the frame, not the hole",
+        paragraphs: [
+          "When a screen tears, most people focus on the hole. The more useful question is what shape the frame is in. The mesh is the cheap part, and the frame determines whether the screen can be saved.",
+          "Lay the screen flat and look at the corners and edges. If the frame is straight, the corners are tight and the metal isn't cracked or badly dented, the screen is usually a good candidate for repair.",
+        ],
+      },
+      {
+        heading: "When rescreening is enough",
+        paragraphs: [
+          "Rescreening means taking out the old mesh and the spline, the rubber cord that holds it in the frame groove, and fitting new mesh in the same frame. It works well for small and large tears alike, as long as the frame itself is sound.",
+          "It's also a good fix when the mesh is sagging, faded or brittle from years of sun, even without a visible hole. New mesh restores the tight, clear look, and it keeps the frame that already fits your window opening.",
+        ],
+      },
+      {
+        heading: "When the frame is the problem",
+        paragraphs: [
+          "Bent frames are common. A screen that was pried out with a screwdriver, dropped, or squeezed into an opening that was slightly off often ends up twisted. A twisted frame won't sit flush, which leaves gaps that let insects in even when the mesh is perfect.",
+          "Minor bends can sometimes be straightened and corners re-secured. If the frame is cracked, badly kinked or has failed corner joints, a custom replacement is usually the more reliable option than patching it.",
+        ],
+      },
+      {
+        heading: "Patch kits: fine for now, not for long",
+        paragraphs: [
+          "Adhesive patches and small repair kits can close a tiny hole for a while. They're a reasonable stopgap for a screen you plan to rescreen later. They tend to peel with heat, moisture and repeated removal, and they don't fix a sagging or sun-damaged mesh.",
+          "If you find yourself patching the same screen more than once, or the mesh tears again near the patch, the surrounding material is probably worn and it's time for new mesh.",
+        ],
+      },
+      {
+        heading: "Choosing a mesh that suits your home",
+        paragraphs: [
+          "Standard fiberglass mesh is the usual choice and works well for most windows. If you have pets that scratch at doors and windows, or kids who push on screens, heavier pet-resistant mesh holds up better to claws and pressure.",
+          "Solar screens are another option for windows that take direct sun. Think about which windows need what: a screen in a bedroom may only need to keep insects out, while a patio door screen takes more abuse.",
+        ],
+      },
+      {
+        heading: "Why winter is a good time to fix screens",
+        paragraphs: [
+          "Screens aren't doing much work between late fall and spring. Many Chicago-area homeowners take them down for the winter or swap to storm panels, which makes this a convenient time to deal with the tears you noticed in August.",
+          "Getting them repaired now means they're ready to go back up when you want fresh air in spring, rather than competing with everyone else for time once the weather turns warm. Store removed screens flat or on edge in a dry spot so the frames don't bend.",
+        ],
+      },
+      {
+        heading: "Get a free quote for your screens",
+        paragraphs: [
+          "EcoTouch Service repairs and replaces window and door screens. We can rescreen your existing frame with new mesh, fix bent frames, or fabricate a custom replacement on-site when a frame is beyond repair, with standard, pet-resistant and solar screen options. Screen repair and replacement starts at $25 per screen, and first-time customers get 25% off their first service.",
+          "We serve Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, and we'll give you a clear price before any work begins.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;
