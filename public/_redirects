@@ -1,4 +1,8 @@
-/services/gutter-cleaning /services/gutter-services 301
-/services/pressure-washing /services/pressure-soft-washing 301
-/services/soft-washing /services/pressure-soft-washing 301
-/services/deck-staining /services/deck-fence-maintenance 301
+/services/gutter-cleaning /services/gutter-services/ 301
+/services/gutter-cleaning/ /services/gutter-services/ 301
+/services/pressure-washing /services/pressure-soft-washing/ 301
+/services/pressure-washing/ /services/pressure-soft-washing/ 301
+/services/soft-washing /services/pressure-soft-washing/ 301
+/services/soft-washing/ /services/pressure-soft-washing/ 301
+/services/deck-staining /services/deck-fence-maintenance/ 301
+/services/deck-staining/ /services/deck-fence-maintenance/ 301
