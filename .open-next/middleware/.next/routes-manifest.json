@@ -1,0 +1,327 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/services/gutter-cleaning",
+      "destination": "/services/gutter-services",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/gutter-cleaning(?:/)?$"
+    },
+    {
+      "source": "/services/pressure-washing",
+      "destination": "/services/pressure-soft-washing",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/pressure-washing(?:/)?$"
+    },
+    {
+      "source": "/services/soft-washing",
+      "destination": "/services/pressure-soft-washing",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/soft-washing(?:/)?$"
+    },
+    {
+      "source": "/services/deck-staining",
+      "destination": "/services/deck-fence-maintenance",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services/deck-staining(?:/)?$"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/images/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ],
+      "regex": "^/images(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/videos/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ],
+      "regex": "^/videos(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/fonts/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ],
+      "regex": "^/fonts(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    }
+  ],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/blog/[slug]",
+      "regex": "^/blog/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/blog/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/services/[slug]",
+      "regex": "^/services/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/services/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/window-cleaning/[city]",
+      "regex": "^/window\\-cleaning/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcity": "nxtPcity"
+      },
+      "namedRegex": "^/window\\-cleaning/(?<nxtPcity>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/about-us",
+      "regex": "^/about\\-us(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/about\\-us(?:/)?$"
+    },
+    {
+      "page": "/admin/visits",
+      "regex": "^/admin/visits(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/visits(?:/)?$"
+    },
+    {
+      "page": "/blog",
+      "regex": "^/blog(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/blog(?:/)?$"
+    },
+    {
+      "page": "/contact",
+      "regex": "^/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/contact(?:/)?$"
+    },
+    {
+      "page": "/deck-staining-chicago",
+      "regex": "^/deck\\-staining\\-chicago(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/deck\\-staining\\-chicago(?:/)?$"
+    },
+    {
+      "page": "/deck-staining-chicago/thank-you",
+      "regex": "^/deck\\-staining\\-chicago/thank\\-you(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/deck\\-staining\\-chicago/thank\\-you(?:/)?$"
+    },
+    {
+      "page": "/error",
+      "regex": "^/error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/error(?:/)?$"
+    },
+    {
+      "page": "/faq",
+      "regex": "^/faq(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/faq(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/gallery",
+      "regex": "^/gallery(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gallery(?:/)?$"
+    },
+    {
+      "page": "/gutter-cleaning-chicago",
+      "regex": "^/gutter\\-cleaning\\-chicago(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gutter\\-cleaning\\-chicago(?:/)?$"
+    },
+    {
+      "page": "/gutter-cleaning-chicago/thank-you",
+      "regex": "^/gutter\\-cleaning\\-chicago/thank\\-you(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gutter\\-cleaning\\-chicago/thank\\-you(?:/)?$"
+    },
+    {
+      "page": "/gutter-guards-chicago",
+      "regex": "^/gutter\\-guards\\-chicago(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gutter\\-guards\\-chicago(?:/)?$"
+    },
+    {
+      "page": "/gutter-guards-chicago/thank-you",
+      "regex": "^/gutter\\-guards\\-chicago/thank\\-you(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gutter\\-guards\\-chicago/thank\\-you(?:/)?$"
+    },
+    {
+      "page": "/gutter-installation-chicago",
+      "regex": "^/gutter\\-installation\\-chicago(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gutter\\-installation\\-chicago(?:/)?$"
+    },
+    {
+      "page": "/gutter-installation-chicago/thank-you",
+      "regex": "^/gutter\\-installation\\-chicago/thank\\-you(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gutter\\-installation\\-chicago/thank\\-you(?:/)?$"
+    },
+    {
+      "page": "/holiday-lighting-chicago",
+      "regex": "^/holiday\\-lighting\\-chicago(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/holiday\\-lighting\\-chicago(?:/)?$"
+    },
+    {
+      "page": "/holiday-lighting-chicago/thank-you",
+      "regex": "^/holiday\\-lighting\\-chicago/thank\\-you(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/holiday\\-lighting\\-chicago/thank\\-you(?:/)?$"
+    },
+    {
+      "page": "/offer/5290c948f4",
+      "regex": "^/offer/5290c948f4(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/offer/5290c948f4(?:/)?$"
+    },
+    {
+      "page": "/permanent-lighting-installation-prices/q7r3k9",
+      "regex": "^/permanent\\-lighting\\-installation\\-prices/q7r3k9(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/permanent\\-lighting\\-installation\\-prices/q7r3k9(?:/)?$"
+    },
+    {
+      "page": "/pressure-washing-chicago",
+      "regex": "^/pressure\\-washing\\-chicago(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pressure\\-washing\\-chicago(?:/)?$"
+    },
+    {
+      "page": "/pressure-washing-chicago/thank-you",
+      "regex": "^/pressure\\-washing\\-chicago/thank\\-you(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pressure\\-washing\\-chicago/thank\\-you(?:/)?$"
+    },
+    {
+      "page": "/privacy-policy",
+      "regex": "^/privacy\\-policy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/privacy\\-policy(?:/)?$"
+    },
+    {
+      "page": "/roof-cleaning-chicago",
+      "regex": "^/roof\\-cleaning\\-chicago(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/roof\\-cleaning\\-chicago(?:/)?$"
+    },
+    {
+      "page": "/roof-cleaning-chicago/thank-you",
+      "regex": "^/roof\\-cleaning\\-chicago/thank\\-you(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/roof\\-cleaning\\-chicago/thank\\-you(?:/)?$"
+    },
+    {
+      "page": "/services",
+      "regex": "^/services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/services(?:/)?$"
+    },
+    {
+      "page": "/solar-panel-cleaning-chicago",
+      "regex": "^/solar\\-panel\\-cleaning\\-chicago(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/solar\\-panel\\-cleaning\\-chicago(?:/)?$"
+    },
+    {
+      "page": "/solar-panel-cleaning-chicago/thank-you",
+      "regex": "^/solar\\-panel\\-cleaning\\-chicago/thank\\-you(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/solar\\-panel\\-cleaning\\-chicago/thank\\-you(?:/)?$"
+    },
+    {
+      "page": "/terms-of-use",
+      "regex": "^/terms\\-of\\-use(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/terms\\-of\\-use(?:/)?$"
+    },
+    {
+      "page": "/thank-you",
+      "regex": "^/thank\\-you(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/thank\\-you(?:/)?$"
+    },
+    {
+      "page": "/window-cleaning-chicago",
+      "regex": "^/window\\-cleaning\\-chicago(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/window\\-cleaning\\-chicago(?:/)?$"
+    },
+    {
+      "page": "/window-cleaning-chicago/thank-you",
+      "regex": "^/window\\-cleaning\\-chicago/thank\\-you(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/window\\-cleaning\\-chicago/thank\\-you(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
