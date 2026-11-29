@@ -1,9 +1,8 @@
 # Content plan
 
 Queue for the scheduled blog agent (runs Tue & Fri). Each run takes the
-first unchecked blog topic, writes it, and checks it off. Once a month
-(the first run of each calendar month) it also adds one city page from
-the city queue.
+first unchecked blog topic, writes it, and checks it off. Every run it
+also adds one city page from the city queue.
 
 Keep topics seasonal (except topics marked Priority): the agent should skip ahead to a topic that fits the
 current month if the next one is out of season, and append new topics when
@@ -31,8 +30,17 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 - [x] window-cleaning-in-winter — Can You Clean Windows in Winter? What Works in the Cold — window-cleaning — can you clean windows in winter — 2026-11-20
 - [x] outdoor-christmas-lights-keep-going-out — Why Your Outdoor Christmas Lights Keep Going Out (and How to Fix Them) — holiday-lighting — outdoor christmas lights keep tripping gfci — 2026-11-24
 - [x] soft-washing-vs-pressure-washing — Soft Washing vs. Pressure Washing: Which One Your House Needs — pressure-soft-washing — soft washing vs pressure washing — 2026-11-27
-<!-- Out of season until after the holidays: hold for January. -->
-- [ ] how-to-take-down-christmas-lights-safely — How to Take Down Christmas Lights Without Damaging Gutters or Shingles — holiday-lighting — how to take down christmas lights
+<!-- December 2026 schedule: publish these 9 in this order, one per run, using these exact slugs. Each run also adds one city page from the city queue (first unchecked town). -->
+- [ ] led-vs-incandescent-christmas-lights — LED vs. Incandescent Christmas Lights: Safety, Brightness and Running Cost — holiday-lighting — led vs incandescent christmas lights — 2026-12-01
+- [ ] hanging-christmas-lights-in-cold-and-snow — Can You Hang Christmas Lights in the Cold or Snow? — holiday-lighting — hanging christmas lights in cold weather — 2026-12-04
+- [ ] gutter-icicles-dangerous — Icicles on Your Gutters: Are They Dangerous, and Should You Knock Them Down? — gutter-services — icicles on gutters — 2026-12-08
+- [ ] curb-appeal-before-holiday-guests — Exterior Curb Appeal Before Holiday Guests: What You Can Still Do in a Week — window-cleaning — curb appeal before holidays — 2026-12-11
+- [ ] can-permanent-lights-stay-on-all-year — Can Permanent Holiday Lights Stay On All Year? Colors, Scenes and Controls — holiday-lighting — permanent christmas lights year round — 2026-12-15
+- [ ] window-condensation-in-winter — Why Do Windows Fog Up or Get Condensation in Winter? — window-cleaning — window condensation in winter — 2026-12-18
+- [ ] snow-load-on-gutters-and-roofline-lights — Snow on Gutters and Roofline Lights: When Is It Too Much? — gutter-services — snow load on gutters — 2026-12-22
+- [ ] exterior-maintenance-calendar-chicago — Exterior Home Maintenance Calendar for Chicago: What to Do Each Season — pressure-soft-washing — home exterior maintenance schedule — 2026-12-25
+- [ ] how-to-take-down-christmas-lights-safely — How to Take Down Christmas Lights Without Damaging Gutters or Shingles — holiday-lighting — how to take down christmas lights — 2026-12-29
+<!-- Out of season until spring: hold. -->
 - [ ] black-streaks-on-roof — What Are the Black Streaks on My Roof, and Are They Harmful? — pressure-soft-washing — black streaks on roof
 - [x] torn-window-screen-repair-or-replace — Torn Window Screen: Repair It or Replace It? — screen-replacement — repair or replace window screen
 - [ ] spring-exterior-maintenance-checklist-chicago — Spring Exterior Maintenance Checklist for Chicago Homes — pressure-soft-washing — spring home maintenance checklist
@@ -40,11 +48,12 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 - [ ] how-to-clean-window-screens — How to Clean Window Screens Without Taking Them Apart — window-cleaning — how to clean window screens
 - [ ] graffiti-removal-from-brick — How Graffiti Is Removed From Brick Without Damaging It — graffiti-removal — graffiti removal from brick
 
-## City pages (one per month)
+## City pages (one per run)
 
 Only McHenry County / nearby towns close to the Crystal Lake base. The blurb
 must be about something genuinely specific to the town (lake, river, housing
-stock, landmark) — never a template with the name swapped.
+stock, landmark) — never a template with the name swapped. If unsure of a
+local fact, keep the blurb general rather than invent it.
 
 - [x] richmond — Richmond (McHenry County)
 - [ ] spring-grove — Spring Grove (McHenry County)
@@ -52,6 +61,10 @@ stock, landmark) — never a template with the name swapped.
 - [ ] prairie-grove — Prairie Grove (McHenry County)
 - [ ] bull-valley — Bull Valley (McHenry County)
 - [ ] port-barrington — Port Barrington (Lake County)
+- [ ] lakemoor — Lakemoor (McHenry / Lake County)
+- [ ] volo — Volo (Lake County)
+- [ ] wauconda — Wauconda (Lake County)
+- [ ] hebron — Hebron (McHenry County)
 
 ## Done
 
