@@ -1,9 +1,33 @@
 import { NextResponse } from "next/server";
 import type { NextFetchEvent, NextRequest } from "next/server";
-import { AD_CLICK_PARAMS, logVisit } from "@/lib/visitLog";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { AD_CLICK_PARAMS } from "@/lib/visitLogConfig";
+import type { Visit } from "@/lib/visitLog";
 
-// Railway's edge puts the real client address first in X-Forwarded-For.
+// Keep the visit write alive after the response is sent. On Cloudflare Workers
+// that is the Worker context; on a regular Node host (Railway) it is the
+// NextFetchEvent.
+// lib/visitLog pulls in the `pg` driver. It is imported lazily so that it is
+// only evaluated when a visit is actually being logged; importing it at the
+// top of this file breaks the middleware bundle on Cloudflare Workers.
+async function recordVisit(v: Visit): Promise<void> {
+  const { logVisit } = await import("@/lib/visitLog");
+  await logVisit(v);
+}
+
+function keepAlive(event: NextFetchEvent, work: Promise<unknown>) {
+  try {
+    getCloudflareContext().ctx.waitUntil(work);
+  } catch {
+    event.waitUntil(work);
+  }
+}
+
+// Cloudflare sets CF-Connecting-IP to the real client address. On Railway
+// the edge puts it first in X-Forwarded-For instead.
 function clientIp(req: NextRequest): string {
+  const cf = req.headers.get("cf-connecting-ip");
+  if (cf) return cf.trim();
   const fwd = req.headers.get("x-forwarded-for");
   if (fwd) return fwd.split(",")[0].trim();
   return req.headers.get("x-real-ip") ?? "unknown";
@@ -42,19 +66,22 @@ export function proxy(req: NextRequest, event: NextFetchEvent) {
   const isPageLoad =
     req.method === "GET" &&
     req.headers.get("purpose") !== "prefetch" &&
-    (dest ? dest === "document" : (req.headers.get("accept") ?? "").includes("text/html"));
+    (dest
+      ? dest === "document"
+      : (req.headers.get("accept") ?? "").includes("text/html"));
 
   if (isPageLoad) {
     const adParam = AD_CLICK_PARAMS.find((p) => searchParams.has(p));
-    event.waitUntil(
-      logVisit({
+    keepAlive(
+      event,
+      recordVisit({
         ip: clientIp(req),
         path: pathname,
         query: search,
         adClickId: adParam ? `${adParam}:${searchParams.get(adParam)}` : null,
         userAgent: req.headers.get("user-agent") ?? "",
         referer: req.headers.get("referer") ?? "",
-      })
+      }),
     );
   }
 

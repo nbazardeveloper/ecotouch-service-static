@@ -8,15 +8,18 @@
 // Storage is the Railway Postgres service, wired in through DATABASE_URL.
 // Without DATABASE_URL (local dev) nothing is stored. Rows older than
 // RETENTION_DAYS are pruned, since IP addresses are personal data.
-import { Pool } from "pg";
+import { Client } from "pg";
 
 const RETENTION_DAYS = 90;
 
-export const AD_CLICK_PARAMS = ["gclid", "gbraid", "wbraid"];
+export { AD_CLICK_PARAMS } from "./visitLogConfig";
 
 // Secret pages sent only to suspected clickers. If the IP that opens one also
 // shows up in the paid clicks, that's very likely them.
-export const TRAP_PATHS = ["/offer/5290c948f4", "/permanent-lighting-installation-prices/q7r3k9"];
+export const TRAP_PATHS = [
+  "/offer/5290c948f4",
+  "/permanent-lighting-installation-prices/q7r3k9",
+];
 
 // Owner's own IPs: never logged, and hidden from the report.
 const IGNORED_IPS = ["24.12.95.162"];
@@ -30,22 +33,31 @@ export type Visit = {
   referer: string;
 };
 
-let pool: Pool | null = null;
-let ready: Promise<void> | null = null;
+// One short-lived connection per operation. A shared Pool would break on
+// Cloudflare Workers, where a connection can't be reused by another request;
+// it also works fine on a regular Node server.
+let ready = false;
 
-function getPool(): Pool | null {
-  if (!process.env.DATABASE_URL) return null;
-  if (!pool) {
-    pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 3 });
-    pool.on("error", (err) => console.error("[visitLog] pool error", err));
+async function withDb<T>(fn: (db: Client) => Promise<T>): Promise<T | null> {
+  const url = process.env.DATABASE_URL;
+  if (!url) return null;
+  const db = new Client({
+    connectionString: url,
+    connectionTimeoutMillis: 5000,
+  });
+  db.on("error", (err) => console.error("[visitLog] connection error", err));
+  await db.connect();
+  try {
+    return await fn(db);
+  } finally {
+    await db.end().catch(() => undefined);
   }
-  return pool;
 }
 
-function ensureTable(db: Pool): Promise<void> {
-  ready ??= db
-    .query(
-      `CREATE TABLE IF NOT EXISTS visits (
+async function ensureTable(db: Client): Promise<void> {
+  if (ready) return;
+  await db.query(
+    `CREATE TABLE IF NOT EXISTS visits (
          id          BIGSERIAL PRIMARY KEY,
          created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
          ip          TEXT NOT NULL,
@@ -56,32 +68,38 @@ function ensureTable(db: Pool): Promise<void> {
          referer     TEXT NOT NULL DEFAULT ''
        );
        CREATE INDEX IF NOT EXISTS visits_created_at_idx ON visits (created_at);
-       CREATE INDEX IF NOT EXISTS visits_ip_idx ON visits (ip);`
-    )
-    .then(() => undefined)
-    .catch((err) => {
-      ready = null; // retry on the next visit
-      throw err;
-    });
-  return ready;
+       CREATE INDEX IF NOT EXISTS visits_ip_idx ON visits (ip);`,
+  );
+  ready = true;
 }
 
 export async function logVisit(v: Visit): Promise<void> {
-  const db = getPool();
-  if (!db || IGNORED_IPS.includes(v.ip)) return;
+  if (!process.env.DATABASE_URL || IGNORED_IPS.includes(v.ip)) return;
   try {
-    await ensureTable(db);
-    await db.query(
-      `INSERT INTO visits (ip, path, query, ad_click_id, user_agent, referer)
-       VALUES ($1, $2, $3, $4, $5, $6)`,
-      [v.ip, v.path, v.query.slice(0, 2000), v.adClickId, v.userAgent.slice(0, 500), v.referer.slice(0, 500)]
-    );
-    // Prune now and then rather than on every insert.
-    if (Math.random() < 0.01) {
-      await db.query(`DELETE FROM visits WHERE created_at < now() - make_interval(days => $1)`, [RETENTION_DAYS]);
-    }
+    await withDb(async (db) => {
+      await ensureTable(db);
+      await db.query(
+        `INSERT INTO visits (ip, path, query, ad_click_id, user_agent, referer)
+         VALUES ($1, $2, $3, $4, $5, $6)`,
+        [
+          v.ip,
+          v.path,
+          v.query.slice(0, 2000),
+          v.adClickId,
+          v.userAgent.slice(0, 500),
+          v.referer.slice(0, 500),
+        ],
+      );
+      // Prune now and then rather than on every insert.
+      if (Math.random() < 0.01) {
+        await db.query(
+          `DELETE FROM visits WHERE created_at < now() - make_interval(days => $1)`,
+          [RETENTION_DAYS],
+        );
+      }
+    });
   } catch (err) {
-    if (err?.code === "42P01") ready = null; // table gone (DB reset) — recreate next time
+    if ((err as { code?: string })?.code === "42P01") ready = false; // table gone (DB reset) — recreate next time
     console.error("[visitLog] failed to log visit", err);
   }
 }
@@ -112,15 +130,17 @@ export type TrapVisit = {
   ad_clicks: number;
 };
 
-export async function getReport(
-  days: number
-): Promise<{ ips: IpSummary[]; clicks: AdClick[]; totalAdClicks: number; trapVisits: TrapVisit[] } | null> {
-  const db = getPool();
-  if (!db) return null;
-  await ensureTable(db);
-  const [ips, clicks, total, trap] = await Promise.all([
-    db.query<IpSummary>(
-      `SELECT ip,
+export async function getReport(days: number): Promise<{
+  ips: IpSummary[];
+  clicks: AdClick[];
+  totalAdClicks: number;
+  trapVisits: TrapVisit[];
+} | null> {
+  return withDb(async (db) => {
+    await ensureTable(db);
+    const [ips, clicks, total, trap] = await Promise.all([
+      db.query<IpSummary>(
+        `SELECT ip,
               count(*) FILTER (WHERE ad_click_id IS NOT NULL)::int AS ad_clicks,
               count(*)::int AS visits,
               min(created_at) AS first_seen,
@@ -133,10 +153,10 @@ export async function getReport(
        HAVING count(*) FILTER (WHERE ad_click_id IS NOT NULL) > 0
         ORDER BY ad_clicks DESC, visits DESC
         LIMIT 200`,
-      [days, IGNORED_IPS]
-    ),
-    db.query<AdClick>(
-      `SELECT v.created_at, v.ip, v.path, v.user_agent,
+        [days, IGNORED_IPS],
+      ),
+      db.query<AdClick>(
+        `SELECT v.created_at, v.ip, v.path, v.user_agent,
               count(*) OVER (PARTITION BY v.ip)::int AS ip_ad_clicks
          FROM visits v
         WHERE v.ad_click_id IS NOT NULL
@@ -144,26 +164,32 @@ export async function getReport(
           AND v.ip <> ALL($2::text[])
         ORDER BY v.created_at DESC
         LIMIT 300`,
-      [days, IGNORED_IPS]
-    ),
-    db.query<{ n: number }>(
-      `SELECT count(*)::int AS n FROM visits
+        [days, IGNORED_IPS],
+      ),
+      db.query<{ n: number }>(
+        `SELECT count(*)::int AS n FROM visits
         WHERE ad_click_id IS NOT NULL AND created_at > now() - make_interval(days => $1)
           AND ip <> ALL($2::text[])`,
-      [days, IGNORED_IPS]
-    ),
-    // Trap visits are shown regardless of the selected period; paid clicks
-    // are counted over the whole retained history.
-    db.query<TrapVisit>(
-      `SELECT t.created_at, t.ip, t.path, t.user_agent, t.referer,
+        [days, IGNORED_IPS],
+      ),
+      // Trap visits are shown regardless of the selected period; paid clicks
+      // are counted over the whole retained history.
+      db.query<TrapVisit>(
+        `SELECT t.created_at, t.ip, t.path, t.user_agent, t.referer,
               (SELECT count(*)::int FROM visits a WHERE a.ip = t.ip AND a.ad_click_id IS NOT NULL) AS ad_clicks
          FROM visits t
         WHERE rtrim(t.path, '/') = ANY($1::text[])
           AND t.ip <> ALL($2::text[])
         ORDER BY t.created_at DESC
         LIMIT 100`,
-      [TRAP_PATHS, IGNORED_IPS]
-    ),
-  ]);
-  return { ips: ips.rows, clicks: clicks.rows, totalAdClicks: total.rows[0].n, trapVisits: trap.rows };
+        [TRAP_PATHS, IGNORED_IPS],
+      ),
+    ]);
+    return {
+      ips: ips.rows,
+      clicks: clicks.rows,
+      totalAdClicks: total.rows[0].n,
+      trapVisits: trap.rows,
+    };
+  });
 }
