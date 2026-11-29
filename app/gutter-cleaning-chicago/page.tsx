@@ -27,12 +27,12 @@ const faqItems = [...maintenanceFaq, ...(gutterFaq?.items ?? []), ...(pricingFaq
 export const metadata: Metadata = {
   title: "Gutter Cleaning Chicago | Cook, Will & McHenry County | EcoTouch",
   description:
-    "Professional gutter cleaning and repair in Chicago and Cook, Will & McHenry counties. Protect your home from water damage, licensed & insured. 25% off your first service — free quote in 2 hours.",
+    "Professional gutter cleaning and repair in Chicago and Cook, Will & McHenry counties. Protect your home from water damage, licensed & insured. 15% off your first service — free quote in 2 hours.",
   alternates: { canonical: "https://ecotouchservice.com/gutter-cleaning-chicago" },
   openGraph: {
     title: "Gutter Cleaning Chicago | EcoTouch Service",
     description:
-      "Professional gutter cleaning and repair across Cook, Will & McHenry counties. 25% off your first service.",
+      "Professional gutter cleaning and repair across Cook, Will & McHenry counties. 15% off your first service.",
     url: "https://ecotouchservice.com/gutter-cleaning-chicago",
     type: "website",
   },

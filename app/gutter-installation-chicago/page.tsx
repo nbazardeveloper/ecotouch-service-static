@@ -40,12 +40,12 @@ const faqItems = [...installationFaq, ...(pricingFaq?.items ?? [])];
 export const metadata: Metadata = {
   title: "Gutter Installation Chicago | Seamless Gutters & Replacement | EcoTouch",
   description:
-    "Seamless gutter installation and gutter replacement in Chicago and Cook, Will & McHenry counties. Aluminum and copper, custom-fabricated on-site, 10-year workmanship warranty. 25% off your first service.",
+    "Seamless gutter installation and gutter replacement in Chicago and Cook, Will & McHenry counties. Aluminum and copper, custom-fabricated on-site, 10-year workmanship warranty. 15% off your first service.",
   alternates: { canonical: "https://ecotouchservice.com/gutter-installation-chicago" },
   openGraph: {
     title: "Gutter Installation & Replacement in Chicago | EcoTouch Service",
     description:
-      "Seamless aluminum and copper gutters, custom-fabricated on-site. 10-year workmanship warranty. 25% off your first service.",
+      "Seamless aluminum and copper gutters, custom-fabricated on-site. 10-year workmanship warranty. 15% off your first service.",
     url: "https://ecotouchservice.com/gutter-installation-chicago",
     type: "website",
   },
@@ -79,7 +79,7 @@ export default function GutterInstallationChicagoPage() {
       leadServiceName="Gutter Installation"
       source="gutter-installation-chicago-landing"
       thankYouPath="/gutter-installation-chicago/thank-you"
-      stickyHeadline="25% OFF new gutter installation"
+      stickyHeadline="15% OFF new gutter installation"
     />
   );
 }

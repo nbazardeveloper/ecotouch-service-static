@@ -11,7 +11,7 @@ import menuData from "./menuData";
 // Rotating promos for the top info bar — pulled from the real offers in
 // components/Pricing/pricingData.ts, condensed to one punchy line each.
 const TOP_BAR_PROMOS = [
-  "🎉 25% OFF Your First Service — New Customers Only",
+  "🎉 15% OFF Your First Service — New Customers Only",
   "👥 Book With a Neighbor — Save Up to 25%",
   "🏡 Home Care Club — Up to 20% OFF Every Visit",
   "🪟 Book House Washing — Get 50% OFF Window Cleaning",

@@ -9,12 +9,12 @@ const faqItems = [...(generalFaq?.items ?? []), ...(pricingFaq?.items ?? [])];
 export const metadata: Metadata = {
   title: "Deck & Fence Staining Chicago | Cook, Will & McHenry County | EcoTouch",
   description:
-    "Professional deck and fence repair, staining, and sealing in Chicago and Cook, Will & McHenry counties. Restore your outdoor spaces, licensed & insured. 25% off your first service.",
+    "Professional deck and fence repair, staining, and sealing in Chicago and Cook, Will & McHenry counties. Restore your outdoor spaces, licensed & insured. 15% off your first service.",
   alternates: { canonical: "https://ecotouchservice.com/deck-staining-chicago" },
   openGraph: {
     title: "Deck & Fence Staining Chicago | EcoTouch Service",
     description:
-      "Professional deck and fence maintenance across Cook, Will & McHenry counties. 25% off your first service.",
+      "Professional deck and fence maintenance across Cook, Will & McHenry counties. 15% off your first service.",
     url: "https://ecotouchservice.com/deck-staining-chicago",
     type: "website",
   },

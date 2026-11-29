@@ -48,7 +48,7 @@ export default function Home() {
       <ProjectsMap />
       <Contact />
       <StickyQuoteCTA
-        headline="25% OFF your first service"
+        headline="15% OFF your first service"
         hideTargetId="contact"
         ctaAction="modal"
       />

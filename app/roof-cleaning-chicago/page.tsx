@@ -32,12 +32,12 @@ const faqItems = [...roofFaq, ...(ecoFaq?.items ?? []), ...(pricingFaq?.items ??
 export const metadata: Metadata = {
   title: "Roof Cleaning Chicago | Soft Wash Moss & Algae Removal | EcoTouch",
   description:
-    "Roof cleaning in Chicago and Cook, Will & McHenry counties. Low-pressure soft washing removes black streaks, algae, moss and lichen without damaging shingles. 25% off your first service.",
+    "Roof cleaning in Chicago and Cook, Will & McHenry counties. Low-pressure soft washing removes black streaks, algae, moss and lichen without damaging shingles. 15% off your first service.",
   alternates: { canonical: "https://ecotouchservice.com/roof-cleaning-chicago" },
   openGraph: {
     title: "Roof Cleaning Chicago | EcoTouch Service",
     description:
-      "Soft wash roof cleaning across Cook, Will & McHenry counties. Removes black streaks, algae and moss safely. 25% off your first service.",
+      "Soft wash roof cleaning across Cook, Will & McHenry counties. Removes black streaks, algae and moss safely. 15% off your first service.",
     url: "https://ecotouchservice.com/roof-cleaning-chicago",
     type: "website",
   },
@@ -71,7 +71,7 @@ export default function RoofCleaningChicagoPage() {
       leadServiceName="Roof Cleaning"
       source="roof-cleaning-chicago-landing"
       thankYouPath="/roof-cleaning-chicago/thank-you"
-      stickyHeadline="25% OFF your first roof cleaning"
+      stickyHeadline="15% OFF your first roof cleaning"
     />
   );
 }

@@ -27,12 +27,12 @@ const faqItems = [...gutterRepairFaq, ...(gutterFaq?.items ?? []), ...(pricingFa
 export const metadata: Metadata = {
   title: "Gutter Repair & Gutter Guards Chicago | Cook, Will & McHenry County | EcoTouch",
   description:
-    "Gutter repair and gutter guard installation in Chicago and Cook, Will & McHenry counties. We fix leaks, sagging and damaged gutters. Licensed & insured. 25% off your first service.",
+    "Gutter repair and gutter guard installation in Chicago and Cook, Will & McHenry counties. We fix leaks, sagging and damaged gutters. Licensed & insured. 15% off your first service.",
   alternates: { canonical: "https://ecotouchservice.com/gutter-guards-chicago" },
   openGraph: {
     title: "Gutter Repair & Gutter Guards in Chicago | EcoTouch Service",
     description:
-      "Gutter repair and gutter guards installation across Cook, Will & McHenry counties. 25% off your first service.",
+      "Gutter repair and gutter guards installation across Cook, Will & McHenry counties. 15% off your first service.",
     url: "https://ecotouchservice.com/gutter-guards-chicago",
     type: "website",
   },
@@ -65,7 +65,7 @@ export default function GutterGuardsChicagoPage() {
       leadServiceName="Gutter Guards Installation"
       source="gutter-guards-chicago-landing"
       thankYouPath="/gutter-guards-chicago/thank-you"
-      stickyHeadline="25% OFF gutter repair & gutter guards"
+      stickyHeadline="15% OFF gutter repair & gutter guards"
     />
   );
 }

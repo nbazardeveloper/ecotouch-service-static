@@ -9,12 +9,12 @@ const faqItems = [...(generalFaq?.items ?? []), ...(pricingFaq?.items ?? [])];
 export const metadata: Metadata = {
   title: "Solar Panel Cleaning Chicago | Cook, Will & McHenry County | EcoTouch",
   description:
-    "Professional solar panel cleaning in Chicago and Cook, Will & McHenry counties. Increase efficiency by up to 30%, purified water, no chemicals. 25% off your first service.",
+    "Professional solar panel cleaning in Chicago and Cook, Will & McHenry counties. Increase efficiency by up to 30%, purified water, no chemicals. 15% off your first service.",
   alternates: { canonical: "https://ecotouchservice.com/solar-panel-cleaning-chicago" },
   openGraph: {
     title: "Solar Panel Cleaning Chicago | EcoTouch Service",
     description:
-      "Professional solar panel cleaning across Cook, Will & McHenry counties. 25% off your first service.",
+      "Professional solar panel cleaning across Cook, Will & McHenry counties. 15% off your first service.",
     url: "https://ecotouchservice.com/solar-panel-cleaning-chicago",
     type: "website",
   },

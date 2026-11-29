@@ -14,12 +14,12 @@ const faqItems = [
 export const metadata: Metadata = {
   title: "Pressure Washing Chicago | Cook, Will & McHenry County | EcoTouch",
   description:
-    "Professional pressure washing and soft washing in Chicago and Cook, Will & McHenry counties. Driveways, siding, roofs, decks. Eco-friendly solutions, licensed & insured. 25% off your first service.",
+    "Professional pressure washing and soft washing in Chicago and Cook, Will & McHenry counties. Driveways, siding, roofs, decks. Eco-friendly solutions, licensed & insured. 15% off your first service.",
   alternates: { canonical: "https://ecotouchservice.com/pressure-washing-chicago" },
   openGraph: {
     title: "Pressure Washing Chicago | EcoTouch Service",
     description:
-      "Professional pressure & soft washing across Cook, Will & McHenry counties. 25% off your first service.",
+      "Professional pressure & soft washing across Cook, Will & McHenry counties. 15% off your first service.",
     url: "https://ecotouchservice.com/pressure-washing-chicago",
     type: "website",
   },

@@ -6,7 +6,7 @@ import { trackPhoneClick } from "@/lib/gtagEvents";
 import { openContactModal } from "@/lib/contactModal";
 
 export type StickyQuoteCTAProps = {
-  /** Bold headline shown on desktop, e.g. "25% OFF your first gutter cleaning". */
+  /** Bold headline shown on desktop, e.g. "15% OFF your first gutter cleaning". */
   headline?: string;
   /** Id of the element whose visibility should hide the bar (the on-page
    *  form/CTA it would otherwise duplicate). Defaults to "quote-form", the
@@ -27,7 +27,7 @@ export type StickyQuoteCTAProps = {
  * point stacking a CTA on top of the form it's supposed to point at).
  */
 export default function StickyQuoteCTA({
-  headline = "25% OFF your first service",
+  headline = "15% OFF your first service",
   hideTargetId = "quote-form",
   ctaAction = "scroll",
 }: StickyQuoteCTAProps) {

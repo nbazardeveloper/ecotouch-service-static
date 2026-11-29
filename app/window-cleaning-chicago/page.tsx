@@ -17,12 +17,12 @@ const faqItems = [...(windowFaq?.items ?? []), ...(pricingFaq?.items ?? [])];
 export const metadata: Metadata = {
   title: "Residential Window Cleaning Chicago | Cook, Will & McHenry County | EcoTouch",
   description:
-    "Professional residential window cleaning in Chicago and Cook, Will & McHenry counties. Streak-free results, eco-friendly products, licensed & insured. 25% off your first service — free quote in 2 hours.",
+    "Professional residential window cleaning in Chicago and Cook, Will & McHenry counties. Streak-free results, eco-friendly products, licensed & insured. 15% off your first service — free quote in 2 hours.",
   alternates: { canonical: "https://ecotouchservice.com/window-cleaning-chicago" },
   openGraph: {
     title: "Residential Window Cleaning Chicago | EcoTouch Service",
     description:
-      "Streak-free residential window cleaning across Cook, Will & McHenry counties. 25% off your first service.",
+      "Streak-free residential window cleaning across Cook, Will & McHenry counties. 15% off your first service.",
     url: "https://ecotouchservice.com/window-cleaning-chicago",
     type: "website",
   },

@@ -92,7 +92,7 @@ export default function ServiceLandingPage({
   pageTitle,
   heroSubtitle,
   badgeText = "Free Quote in 2 Hours",
-  discountBadgeText = "25% Off First Service",
+  discountBadgeText = "15% Off First Service",
   heroImage,
   includedHeading,
   areaHeading,
@@ -117,7 +117,7 @@ export default function ServiceLandingPage({
   const resolvedIncludedHeading = includedHeading ?? `${service.title} — Done Right, Every Time`;
   const resolvedAreaHeading = areaHeading ?? `${service.title} Across ${totalCityCount}+ Communities`;
   const resolvedFaqHeading = faqHeading ?? `${service.title} — FAQ`;
-  const resolvedStickyHeadline = stickyHeadline ?? `25% OFF your first ${service.title.toLowerCase()}`;
+  const resolvedStickyHeadline = stickyHeadline ?? `15% OFF your first ${service.title.toLowerCase()}`;
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -518,7 +518,7 @@ export default function ServiceLandingPage({
               </h2>
               <p className="mb-6 text-white/60 text-base leading-relaxed">
                 Fill out the form and we&apos;ll respond within 2 hours with a no-obligation quote.
-                First-time customers save 25%.
+                First-time customers save 15%.
               </p>
               <div className="space-y-3">
                 {["Licensed & insured in Illinois", "2-week satisfaction guarantee", "Eco-friendly, pet-safe products", "Serving Chicago and the surrounding suburbs"].map((point) => (

@@ -41,7 +41,7 @@ const faqs: FaqSection[] = [
     category: "Pricing & Discounts",
     items: [
       { q: "How much does window cleaning cost in Chicago?", a: "Pricing depends on the number of windows, their size, and whether you need interior cleaning. We offer free, no-obligation quotes. Call (224) 446-4506 or fill out our online form." },
-      { q: "What discounts do you offer?", a: "25% off for first-time customers, neighbor group discount (up to 25% off), Home Care Club discount (15–20% off for annual commitments), and 50% off window cleaning when booked with a house washing service." },
+      { q: "What discounts do you offer?", a: "15% off for first-time customers, neighbor group discount (up to 25% off), Home Care Club discount (15–20% off for annual commitments), and 50% off window cleaning when booked with a house washing service." },
       { q: "Is there a minimum job size?", a: "We do not have a strict minimum, but some services may have a minimum charge. We are always upfront about pricing before any work begins." },
     ],
   },

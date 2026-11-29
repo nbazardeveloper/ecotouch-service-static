@@ -5,7 +5,7 @@ import pricingData from "./pricingData";
 import ContactModal from "@/components/ContactModal/ContactModal";
 
 // The first offer gets a bigger, featured card since it's the one most
-// customers land on (matches the 25% off messaging used site-wide) — but
+// customers land on (matches the 15% off messaging used site-wide) — but
 // all five offers stay visible below it, always. No badge claiming it's
 // "most popular" (that's not something we actually track) and nothing
 // gets hidden behind a toggle.

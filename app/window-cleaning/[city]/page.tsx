@@ -45,7 +45,7 @@ export async function generateMetadata({
   if (!cityData) return { title: "Page Not Found" };
 
   const title = `${cityData.name} Window Cleaning | EcoTouch Service`;
-  const description = `Professional window cleaning in ${cityData.name}, IL. Streak-free results, eco-friendly products, licensed & insured. 25% off your first service — free quote in 2 hours.`;
+  const description = `Professional window cleaning in ${cityData.name}, IL. Streak-free results, eco-friendly products, licensed & insured. 15% off your first service — free quote in 2 hours.`;
 
   return {
     title,
@@ -143,7 +143,7 @@ export default async function CityWindowCleaningPage({
 
             <div className="flex flex-wrap items-center gap-4 mb-7">
               <a href="#quote-form" className="btn-animate rounded-full bg-primary px-9 py-3.5 text-[15px] font-bold text-white hover:bg-primary/90 transition-all shadow-xl shadow-primary/30">
-                Get a Free Quote — 25% Off First Service →
+                Get a Free Quote — 15% Off First Service →
               </a>
               <a href="tel:+12244464506" className="rounded-full border-2 border-white/25 px-9 py-3.5 text-[15px] font-bold text-white hover:border-primary hover:text-primary transition-colors">
                 (224) 446-4506
@@ -354,7 +354,7 @@ export default async function CityWindowCleaningPage({
                 Get Your Free Quote — {cityData.name}
               </h2>
               <p className="mb-6 text-white/60 text-base leading-relaxed">
-                Fill out the form and we&apos;ll respond within 2 hours. First-time customers save 25%.
+                Fill out the form and we&apos;ll respond within 2 hours. First-time customers save 15%.
               </p>
               <div className="space-y-3">
                 {["Licensed & insured in Illinois", "2-week satisfaction guarantee", "Eco-friendly, pet-safe products"].map((point) => (
@@ -373,7 +373,7 @@ export default async function CityWindowCleaningPage({
         </div>
       </section>
 
-      <StickyQuoteCTA headline="25% OFF your first window cleaning" />
+      <StickyQuoteCTA headline="15% OFF your first window cleaning" />
     </>
   );
 }

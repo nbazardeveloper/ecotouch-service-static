@@ -343,7 +343,7 @@ const blogData: BlogPost[] = [
         heading: "How to lower your window cleaning bill",
         paragraphs: [
           "Book on a schedule. Windows cleaned once or twice a year are faster to clean than windows left for several years, and our Home Care Club members save 15–20% with an annual plan.",
-          "Bundle services. Booking a house wash together with window cleaning gets you 50% off the exterior window cleaning, since the crew is already on site. First-time customers also get 25% off their first service, and neighbors who book together can save up to 25%.",
+          "Bundle services. Booking a house wash together with window cleaning gets you 50% off the exterior window cleaning, since the crew is already on site. First-time customers also get 15% off their first service, and neighbors who book together can save up to 25%.",
           "Pick the right season. Spring and fall are the busiest months. If your schedule is flexible, ask about open dates in late summer or early winter.",
         ],
       },
@@ -628,7 +628,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get your gutters ready for winter",
         paragraphs: [
-          "EcoTouch Service cleans gutters and downspouts, repairs leaking and sagging sections, and installs gutter guards. Our gutter services start at $129, gutter guard installation starts at $499, and first-time customers get 25% off their first service. We'll give you a clear price before any work begins.",
+          "EcoTouch Service cleans gutters and downspouts, repairs leaking and sagging sections, and installs gutter guards. Our gutter services start at $129, gutter guard installation starts at $499, and first-time customers get 15% off their first service. We'll give you a clear price before any work begins.",
           "We work across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote and we'll get your gutters cleared and draining properly before the snow arrives.",
         ],
       },
@@ -696,7 +696,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get a free quote for either option",
         paragraphs: [
-          "EcoTouch Service installs both permanent outdoor lighting and traditional seasonal displays. Our holiday lighting service starts at $299 and includes custom design, installation, a secure electrical setup with timers, maintenance during the season, takedown and optional storage. Permanent systems are priced by the length and layout of your roofline, and first-time customers get 25% off their first service.",
+          "EcoTouch Service installs both permanent outdoor lighting and traditional seasonal displays. Our holiday lighting service starts at $299 and includes custom design, installation, a secure electrical setup with timers, maintenance during the season, takedown and optional storage. Permanent systems are priced by the length and layout of your roofline, and first-time customers get 15% off their first service.",
           "We work across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote and we'll walk your roofline, explain the options honestly and help you decide which one fits your home.",
         ],
       },
@@ -759,7 +759,7 @@ const blogData: BlogPost[] = [
         heading: "Bundle it with other fall work",
         paragraphs: [
           "Fall is busy for exterior maintenance: gutter cleaning, a final house wash, putting up holiday lights. If you're planning a house wash, booking it together with window cleaning gets you 50% off the exterior window cleaning, since the crew is already on site.",
-          "First-time customers get 25% off their first service, and Home Care Club members save 15–20% with an annual plan that can include a fall window cleaning every year.",
+          "First-time customers get 15% off their first service, and Home Care Club members save 15–20% with an annual plan that can include a fall window cleaning every year.",
         ],
       },
       {
@@ -832,7 +832,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get help choosing and installing your lights",
         paragraphs: [
-          "Our roofline lighting uses professional outdoor LED C7 or C9 bulbs, and we'll recommend the right size for each part of your home. The holiday lighting service starts at $299 and covers custom design, installation, a secure electrical setup with timers, maintenance during the season, takedown after the holidays and optional storage. First-time customers get 25% off their first service.",
+          "Our roofline lighting uses professional outdoor LED C7 or C9 bulbs, and we'll recommend the right size for each part of your home. The holiday lighting service starts at $299 and covers custom design, installation, a secure electrical setup with timers, maintenance during the season, takedown after the holidays and optional storage. First-time customers get 15% off their first service.",
           "EcoTouch Service installs holiday lighting across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Installation calendars fill up quickly from late October on, so request a free quote soon to lock in a date.",
         ],
       },
@@ -900,7 +900,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get your late-fall gutter cleaning on the calendar",
         paragraphs: [
-          "EcoTouch Service cleans gutters and downspouts, flushes clogged drain lines and repairs leaking or sagging sections. Our gutter services start at $129, and first-time customers get 25% off their first service. If you'd rather not track the timing yourself, we can put your home on a seasonal schedule, and Home Care Club members save 15–20% with an annual plan.",
+          "EcoTouch Service cleans gutters and downspouts, flushes clogged drain lines and repairs leaking or sagging sections. Our gutter services start at $129, and first-time customers get 15% off their first service. If you'd rather not track the timing yourself, we can put your home on a seasonal schedule, and Home Care Club members save 15–20% with an annual plan.",
           "We work across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Late-fall dates fill up as the leaves come down, so request a free quote and we'll get your gutters cleared before the freeze.",
         ],
       },
@@ -970,7 +970,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get a free quote for clear glass",
         paragraphs: [
-          "EcoTouch Service offers hard water stain removal as a specialty service alongside our regular window cleaning, which starts at $149. Because the work depends on how heavy the buildup is, we'll look at the glass and give you a clear price before we start. First-time customers get 25% off their first service, and booking window cleaning with a house wash gets you 50% off the window cleaning.",
+          "EcoTouch Service offers hard water stain removal as a specialty service alongside our regular window cleaning, which starts at $149. Because the work depends on how heavy the buildup is, we'll look at the glass and give you a clear price before we start. First-time customers get 15% off their first service, and booking window cleaning with a house wash gets you 50% off the window cleaning.",
           "We clean windows across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote and tell us about the spots you're seeing, and we'll let you know honestly what can be removed.",
         ],
       },
@@ -1048,7 +1048,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get a free quote for storm window cleaning",
         paragraphs: [
-          "If you'd rather not take apart every window in the house, storm window cleaning is one of our window cleaning services. We take the units apart, clean the surfaces in the gap, and put everything back together. Our residential window cleaning starts at $149, and storm windows are quoted based on the type and number you have, so you'll get a clear price before any work begins. First-time customers get 25% off their first service.",
+          "If you'd rather not take apart every window in the house, storm window cleaning is one of our window cleaning services. We take the units apart, clean the surfaces in the gap, and put everything back together. Our residential window cleaning starts at $149, and storm windows are quoted based on the type and number you have, so you'll get a clear price before any work begins. First-time customers get 15% off their first service.",
           "We serve Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote and tell us what kind of storm windows you have, or that you're not sure, and we'll help you figure it out.",
         ],
       },
@@ -1118,7 +1118,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get a free quote for your home",
         paragraphs: [
-          "Our holiday lighting service starts at $299, and your final price depends on your roofline, height and what you'd like lit. We'll walk the property, suggest a design that fits the house and give you a clear number before any work begins. First-time customers get 25% off their first service.",
+          "Our holiday lighting service starts at $299, and your final price depends on your roofline, height and what you'd like lit. We'll walk the property, suggest a design that fits the house and give you a clear number before any work begins. First-time customers get 15% off their first service.",
           "EcoTouch Service installs holiday lighting across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote soon to get the install date you want.",
         ],
       },
@@ -1186,7 +1186,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get a free quote for spring",
         paragraphs: [
-          "Our solar panel cleaning starts at $99, and first-time customers get 25% off their first service. We'll give you a clear price before any work begins, based on the size and layout of your system.",
+          "Our solar panel cleaning starts at $99, and first-time customers get 15% off their first service. We'll give you a clear price before any work begins, based on the size and layout of your system.",
           "EcoTouch Service cleans solar panels across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote and we'll get you on the calendar for when the weather turns.",
         ],
       },
@@ -1262,7 +1262,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get help before the freeze",
         paragraphs: [
-          "If you'd rather not spend November on a ladder, EcoTouch Service can take the roofline items off your list. Our gutter services start at $129 and include cleaning gutters and downspouts, flushing clogged drain lines and repairing leaking or sagging sections. We also clean windows and storm windows, repair and replace screens, and install holiday lighting. First-time customers get 25% off their first service, and Home Care Club members save 15–20% with an annual plan.",
+          "If you'd rather not spend November on a ladder, EcoTouch Service can take the roofline items off your list. Our gutter services start at $129 and include cleaning gutters and downspouts, flushing clogged drain lines and repairing leaking or sagging sections. We also clean windows and storm windows, repair and replace screens, and install holiday lighting. First-time customers get 15% off their first service, and Home Care Club members save 15–20% with an annual plan.",
           "We work across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote and we'll give you a clear price before any work begins, and help you get the outside of your home ready before the ground freezes.",
         ],
       },
@@ -1336,7 +1336,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get your gutters looked at",
         paragraphs: [
-          "EcoTouch Service offers gutter services starting at $129, including gutter and downspout cleaning, drain line flushing and gutter repair for leaks, sagging and damaged sections. When a run needs replacing, we also install new gutters, downspouts and gutter guards. First-time customers get 25% off their first service, and Home Care Club members save 15–20% with an annual plan.",
+          "EcoTouch Service offers gutter services starting at $129, including gutter and downspout cleaning, drain line flushing and gutter repair for leaks, sagging and damaged sections. When a run needs replacing, we also install new gutters, downspouts and gutter guards. First-time customers get 15% off their first service, and Home Care Club members save 15–20% with an annual plan.",
           "We work across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, and we'll take a look at what's pulling your gutter loose and give you a clear price before any work begins.",
         ],
       },
@@ -1409,7 +1409,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Let us light your trees and landscape",
         paragraphs: [
-          "Tree and landscape lighting is one of our holiday lighting services, alongside roofline lighting and permanent outdoor lighting. Our Christmas lights installation covers custom design, installation, a secure electrical setup, timer configuration, maintenance during the season and post-holiday removal, and we offer storage between seasons. Holiday lighting starts at $299, and first-time customers get 25% off their first service.",
+          "Tree and landscape lighting is one of our holiday lighting services, alongside roofline lighting and permanent outdoor lighting. Our Christmas lights installation covers custom design, installation, a secure electrical setup, timer configuration, maintenance during the season and post-holiday removal, and we offer storage between seasons. Holiday lighting starts at $299, and first-time customers get 15% off their first service.",
           "EcoTouch Service installs holiday lighting across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, tell us which trees and bushes you'd like lit, and we'll give you a clear price before any work begins.",
         ],
       },
@@ -1476,7 +1476,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get help with your windows this winter",
         paragraphs: [
-          "If you'd rather not clean windows in the cold, EcoTouch Service offers residential window cleaning starting at $149, with professional equipment and safe cleaning methods. We also handle storm windows, skylights, screens and hard water stain removal. First-time customers get 25% off their first service, and Home Care Club members save 15–20% with an annual plan.",
+          "If you'd rather not clean windows in the cold, EcoTouch Service offers residential window cleaning starting at $149, with professional equipment and safe cleaning methods. We also handle storm windows, skylights, screens and hard water stain removal. First-time customers get 15% off their first service, and Home Care Club members save 15–20% with an annual plan.",
           "We clean windows across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, and we'll give you a clear price before any work begins and help you pick a day that suits the weather.",
         ],
       },
@@ -1549,7 +1549,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Let us handle the lights",
         paragraphs: [
-          "EcoTouch Service offers Christmas lights installation as part of our holiday lighting service, which starts at $299. It covers custom design, installation, a secure electrical setup, timer configuration, maintenance during the season and post-holiday removal. First-time customers get 25% off their first service, and Home Care Club members save 15–20% with an annual plan.",
+          "EcoTouch Service offers Christmas lights installation as part of our holiday lighting service, which starts at $299. It covers custom design, installation, a secure electrical setup, timer configuration, maintenance during the season and post-holiday removal. First-time customers get 15% off their first service, and Home Care Club members save 15–20% with an annual plan.",
           "We install holiday lighting across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, and we'll give you a clear price before any work begins.",
         ],
       },
@@ -1622,7 +1622,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get a free quote for your exterior",
         paragraphs: [
-          "EcoTouch Service offers both pressure washing and soft washing, including house soft washing, roof soft washing, driveway, sidewalk and patio washing, and deck and fence prep washing. Pressure and soft washing starts at $199. First-time customers get 25% off their first service, and booking a house wash together with window cleaning gets you 50% off the exterior window cleaning.",
+          "EcoTouch Service offers both pressure washing and soft washing, including house soft washing, roof soft washing, driveway, sidewalk and patio washing, and deck and fence prep washing. Pressure and soft washing starts at $199. First-time customers get 15% off their first service, and booking a house wash together with window cleaning gets you 50% off the exterior window cleaning.",
           "We serve Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, and we'll look at your surfaces, recommend the right method and give you a clear price before any work begins.",
         ],
       },
@@ -1695,7 +1695,7 @@ const blogData: BlogPost[] = [
       {
         heading: "Get a free quote for your screens",
         paragraphs: [
-          "EcoTouch Service repairs and replaces window and door screens. We can rescreen your existing frame with new mesh, fix bent frames, or fabricate a custom replacement on-site when a frame is beyond repair, with standard, pet-resistant and solar screen options. Screen repair and replacement starts at $25 per screen, and first-time customers get 25% off their first service.",
+          "EcoTouch Service repairs and replaces window and door screens. We can rescreen your existing frame with new mesh, fix bent frames, or fabricate a custom replacement on-site when a frame is beyond repair, with standard, pet-resistant and solar screen options. Screen repair and replacement starts at $25 per screen, and first-time customers get 15% off their first service.",
           "We serve Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, and we'll give you a clear price before any work begins.",
         ],
       },

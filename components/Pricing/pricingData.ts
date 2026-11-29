@@ -20,10 +20,10 @@ const pricingData: Price[] = [
     visits: "New Clients Only",
     monthlyPrice: "0",
     agreement: "",
-    headlineDiscount: "25%",
+    headlineDiscount: "15%",
     headlineSuffix: "OFF",
     features: [
-      "25% OFF your first EcoTouch service",
+      "15% OFF your first EcoTouch service",
       "Valid on any single service",
     ],
   },
