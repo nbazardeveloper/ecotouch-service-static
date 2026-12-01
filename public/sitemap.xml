@@ -197,6 +197,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://ecotouchservice.com/blog/led-vs-incandescent-christmas-lights/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 
   <!-- Window Cleaning City Pages -->
   <url>
@@ -286,6 +292,12 @@
   <url>
     <loc>https://ecotouchservice.com/window-cleaning/richmond/</loc>
     <lastmod>2026-11-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecotouchservice.com/window-cleaning/spring-grove/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

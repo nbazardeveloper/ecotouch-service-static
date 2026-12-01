@@ -151,6 +151,15 @@ export const citiesData: CityPage[] = [
       "Richmond is up at the Wisconsin state line, with Nippersink Creek running through town and a small historic downtown along Main Street. Older homes near downtown often still have original wood windows and storm units that need careful handling, while newer houses on bigger lots around town pick up more field dust and pollen on the glass between cleanings.",
     landmark: "Nippersink Creek & historic Main Street",
   },
+  {
+    slug: "spring-grove",
+    name: "Spring Grove",
+    county: "McHenry County",
+    driveTimeFromHQ: "~30 min from our Crystal Lake base",
+    blurb:
+      "Spring Grove is a small village in the northern part of McHenry County, along the Nippersink Creek and close to the Chain O'Lakes. Many homes sit on larger lots with open yards and wooded edges, so the glass collects field dust, pollen and tree debris between cleanings, and bigger properties often mean more windows to reach than a typical in-town house.",
+    landmark: "Nippersink Creek & Chain O'Lakes area",
+  },
 ];
 
 export default citiesData;
