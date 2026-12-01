@@ -157,8 +157,8 @@ export const citiesData: CityPage[] = [
     county: "McHenry County",
     driveTimeFromHQ: "~30 min from our Crystal Lake base",
     blurb:
-      "Spring Grove is a small village in the northern part of McHenry County, along the Nippersink Creek and close to the Chain O'Lakes. Many homes sit on larger lots with open yards and wooded edges, so the glass collects field dust, pollen and tree debris between cleanings, and bigger properties often mean more windows to reach than a typical in-town house.",
-    landmark: "Nippersink Creek & Chain O'Lakes area",
+      "Spring Grove is a village in the northern part of McHenry County, home to Chain O'Lakes State Park and surrounded by open fields and wooded land. Homes here range from established houses near the village to newer ones on larger lots, so the glass picks up field dust, pollen and tree debris between cleanings, and bigger houses often mean more windows to reach than a typical in-town home.",
+    landmark: "Chain O'Lakes State Park",
   },
 ];
 
