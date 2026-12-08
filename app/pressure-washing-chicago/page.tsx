@@ -36,6 +36,21 @@ export default function PressureWashingChicagoPage() {
       leadServiceName="Pressure & Soft Washing"
       source="pressure-washing-chicago-landing"
       thankYouPath="/pressure-washing-chicago/thank-you"
+      extraSection={{
+        eyebrow: "Chicago Pressure Washing",
+        heading: "Chicago Pressure Washing for Chicago-Area Homes",
+        paragraph:
+          "Chicago winters, road salt and humid summers leave driveways, patios and siding dull, stained and slippery. Our Chicago pressure washing service matches the method to the surface: pressure washing for concrete and brick, soft washing for vinyl siding and roofs, so the dirt goes and the surface stays undamaged.",
+        points: [
+          "Driveways, sidewalks and patios cleaned of salt stains, oil and grime",
+          "House washing for vinyl siding, trim and soffits",
+          "Soft washing for roofs, algae and mildew",
+          "Decks and fences cleaned and ready for staining",
+          "Serving Chicago and Cook, Will & McHenry counties",
+          "Free estimate with the price confirmed before work starts",
+        ],
+        ctaLabel: "Get a Free Chicago Quote",
+      }}
     />
   );
 }
