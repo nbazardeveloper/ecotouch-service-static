@@ -160,6 +160,15 @@ export const citiesData: CityPage[] = [
       "Spring Grove is a village in the northern part of McHenry County, home to Chain O'Lakes State Park and surrounded by open fields and wooded land. Homes here range from established houses near the village to newer ones on larger lots, so the glass picks up field dust, pollen and tree debris between cleanings, and bigger houses often mean more windows to reach than a typical in-town home.",
     landmark: "Chain O'Lakes State Park",
   },
+  {
+    slug: "marengo",
+    name: "Marengo",
+    county: "McHenry County",
+    driveTimeFromHQ: "~25 min from our Crystal Lake base",
+    blurb:
+      "Marengo is a small city in the western part of McHenry County, surrounded by farmland and home to a historic downtown with older brick buildings and long-established homes nearby. Houses in town often have older windows that need careful handling, while homes on the edges pick up more field dust and pollen on the glass between cleanings.",
+    landmark: "Historic Downtown Marengo",
+  },
 ];
 
 export default citiesData;

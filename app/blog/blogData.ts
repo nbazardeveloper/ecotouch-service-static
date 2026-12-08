@@ -1774,6 +1774,79 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "hanging-christmas-lights-in-cold-and-snow",
+    title: "Can You Hang Christmas Lights in the Cold or Snow?",
+    metaTitle: "Hanging Christmas Lights in Cold & Snow | EcoTouch Service",
+    metaDescription:
+      "Can you hang Christmas lights in freezing weather or snow? See what the cold does to cords and clips, the real safety risks, and when to wait for a better day.",
+    excerpt:
+      "You can hang lights in winter, but cold, ice and snow change how you should do it. Here's what to watch for and when it's smarter to wait or call a pro.",
+    publishDate: "2026-12-08",
+    readTime: "5 min read",
+    category: "Holiday Lighting",
+    relatedServiceSlug: "holiday-lighting",
+    coverImage: "/images/services/holidaylighting.webp",
+    keywords: [
+      "hanging christmas lights in cold weather",
+      "hang christmas lights in snow",
+      "christmas lights in winter chicago",
+      "outdoor christmas light safety",
+      "ladder safety winter",
+      "christmas light installation chicago",
+    ],
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "Yes, lights can be hung in cold weather, and plenty of Chicago-area homes are decorated in December rather than October. The cold itself isn't the main problem. Ice, wet surfaces, wind and short daylight hours are what make it riskier than hanging lights in a mild November.",
+          "If you're deciding whether to go out today or wait, the questions to ask are simple: is the footing safe, are your hands and the cords workable, and can you finish before dark?",
+        ],
+      },
+      {
+        heading: "What cold does to your lights and clips",
+        paragraphs: [
+          "Cord insulation gets stiffer as temperatures drop, and stiff cords are easier to kink or crack when you bend them around corners or pull them tight. Handle strands gently, uncoil them fully before hanging, and don't yank a cord that's stuck to something.",
+          "Plastic clips can also turn brittle in the cold and snap more easily when you press them onto gutters or shingles. Keep a few spares on hand, and check that each clip is seated properly rather than forcing it. Test every strand before you climb, since a dead section is much easier to deal with at ground level.",
+        ],
+      },
+      {
+        heading: "The real hazard is the ladder, not the lights",
+        paragraphs: [
+          "Frost, ice and wet leaves on the ground make ladders slip, and a ladder that wobbles on frozen or uneven soil is a bigger risk than anything the lights can do. Never set a ladder on snow or ice, and don't lean it against a gutter that may be holding ice.",
+          "Wear boots with real grip, keep three points of contact, and have someone foot the ladder. If the roofline is slick or you'd need to step onto a roof to reach it, that's a good moment to stop. No display is worth a fall.",
+        ],
+      },
+      {
+        heading: "Snow, ice and wet electrical connections",
+        paragraphs: [
+          "Lights marked for outdoor use are built to handle winter weather, but the plugs and connections still need care. Keep connections up off the ground and out of standing snow or meltwater, and use outdoor-rated extension cords and outlet covers made for wet locations.",
+          "Don't plug in lights that are visibly damp at the connections, and don't try to hang lights over a gutter full of ice. If you have a GFCI outlet that trips in wet weather, treat that as a warning to find the cause rather than reset it repeatedly. We cover that problem in more detail in our post on outdoor lights that keep going out.",
+        ],
+      },
+      {
+        heading: "Pick your day and plan the job",
+        paragraphs: [
+          "A dry, calm day above freezing, even slightly, is ideal. Late morning through mid-afternoon usually gives you the best light and the warmest air, and finishing before dusk means you aren't working on a ladder in the dark.",
+          "Plan the layout from the outlet outward before you start: where each strand begins and ends, how many strands one outlet can carry, and where a timer will go. Doing that on paper takes ten minutes and keeps you from climbing up and down in the cold more than necessary.",
+        ],
+      },
+      {
+        heading: "When it makes sense to wait or hire it out",
+        paragraphs: [
+          "If the forecast shows ice, heavy snow or strong wind, waiting a few days is almost always the better call. Lights can go up any time in December and still be enjoyed through the holidays.",
+          "A tall two-story roofline, a steep roof, or a long run across several gables is also a job many homeowners are better off handing to a crew with the right equipment and experience working at height in winter conditions.",
+        ],
+      },
+      {
+        heading: "Get a free quote for holiday lighting",
+        paragraphs: [
+          "EcoTouch Service offers holiday lighting installation starting at $299. It covers custom design, installation, a secure electrical setup, timer configuration, maintenance during the season and post-holiday removal. First-time customers get 15% off their first service, and Home Care Club members save 15–20% with an annual plan.",
+          "We install holiday lighting across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote, and we'll look at your roofline and give you a clear price before any work begins.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;
