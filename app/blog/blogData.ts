@@ -1847,6 +1847,80 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "gutter-icicles-dangerous",
+    title: "Icicles on Your Gutters: Are They Dangerous, and Should You Knock Them Down?",
+    metaTitle: "Icicles on Gutters: Are They Dangerous? | EcoTouch Service",
+    metaDescription:
+      "Are icicles on your gutters a problem? See when they're harmless, when they signal a drainage or heat-loss issue, and why knocking them down is risky.",
+    excerpt:
+      "A few small icicles are normal in a Chicago winter. Big ones, or ones that keep returning in the same spot, can point to a real problem. Here's how to tell the difference.",
+    publishDate: "2026-12-11",
+    readTime: "5 min read",
+    category: "Gutter Cleaning",
+    relatedServiceSlug: "gutter-services",
+    coverImage: "/images/services/guttercleaning.webp",
+    keywords: [
+      "icicles on gutters",
+      "are icicles on gutters bad",
+      "should I knock down icicles",
+      "gutter icicles chicago",
+      "icicles and ice dams",
+      "gutter cleaning before winter",
+    ],
+    sections: [
+      {
+        heading: "Are icicles a problem or just winter?",
+        paragraphs: [
+          "A few short icicles hanging from the edge of the roof after a sunny, cold day are normal. Snow melts a little in the sun, drips off the eave and freezes again. That alone doesn't mean anything is wrong with your house.",
+          "It's worth paying attention when icicles are large, hang in thick clusters, or form in the same spot every winter. Heavy icicles usually mean water is running where it shouldn't, and that's often a gutter or attic issue you can fix.",
+        ],
+      },
+      {
+        heading: "The two real dangers: falling ice and weight",
+        paragraphs: [
+          "The first danger is the obvious one. Large icicles can break loose without warning, especially when temperatures rise during the day, and they can hurt someone walking underneath. Pay particular attention to the areas over front doors, walkways, driveways and where children or pets play.",
+          "The second is weight. A gutter full of ice and icicles carries far more load than it was built for. That weight can bend the gutter, loosen the hangers or pull a section away from the fascia board. We cover that problem in our post on gutters pulling away from the house.",
+        ],
+      },
+      {
+        heading: "What icicles can tell you about your gutters",
+        paragraphs: [
+          "Icicles that hang from the gutter itself are often a sign it was already holding water. If leaves and debris clog the channel or downspout, meltwater can't drain, so it spills over the edge and freezes as it drips. A clear gutter in good shape lets most of that water travel to the downspout.",
+          "Icicles that form at only one corner or one section can point to a low spot, a leaking seam or a clogged downspout. If you see the same spot drip and ice up repeatedly, that's a good place to look when the weather is safe to do it.",
+        ],
+      },
+      {
+        heading: "When icicles point to heat loss or an ice dam",
+        paragraphs: [
+          "Icicles can also be a symptom of heat escaping from the house. Warm air in the attic melts the snow on the roof, the water runs down to the cold eave, and it refreezes there. Icicles along the whole roof edge, especially above heated rooms, can be a sign this is happening.",
+          "If thick icicles come with a ridge of ice along the eave, you may have an ice dam, which can push water under the shingles. Our post on preventing ice dams covers the causes in more detail. Fixing the underlying problem usually means air sealing, insulation and ventilation, which is a job for a roofer or an energy auditor, not the gutters.",
+        ],
+      },
+      {
+        heading: "Should you knock them down?",
+        paragraphs: [
+          "Usually not. Hitting icicles with a hammer, shovel or broom is risky because ice falls toward you, and swinging at a roof edge from a ladder on frozen ground is a good way to get hurt. It's also easy to dent the gutter, crack a bracket or damage shingles.",
+          "If a large icicle hangs directly over an entrance, the safer option is to keep people away from that spot until it melts or falls. Use another door if you can, and block off the walkway. If it has to come down, a long-handled tool used from the side and well away from the drop zone is safer than anything done from a ladder.",
+          "Please don't climb onto an icy roof or use hot water or salt on the gutter. Both can cause more damage than the icicles do.",
+        ],
+      },
+      {
+        heading: "How to cut down on icicles next winter",
+        paragraphs: [
+          "Most of what you can control happens before winter. Clear the gutters and downspouts once the leaves are down, make sure water flows freely to the outlet, and repair any sagging or leaking sections. Gutter guards can also help on wooded lots, since they keep most leaves out of the channel.",
+          "If you see heavy icicles this season, take a few photos from the ground so you know where the trouble spots are. When the weather clears and the gutters are safe to work on, that gives you a clear list of places to check.",
+        ],
+      },
+      {
+        heading: "Get a free quote for gutter service",
+        paragraphs: [
+          "EcoTouch Service cleans gutters and downspouts, repairs leaking and sagging sections, and installs gutter guards. Our gutter services start at $129, gutter guard installation starts at $499, and first-time customers get 15% off their first service. We'll give you a clear price before any work begins.",
+          "We work across Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote and we'll take a look at your gutters and let you know what they need.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;

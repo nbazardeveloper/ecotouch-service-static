@@ -169,6 +169,15 @@ export const citiesData: CityPage[] = [
       "Marengo is a small city in the western part of McHenry County, surrounded by farmland and home to a historic downtown with older brick buildings and long-established homes nearby. Houses in town often have older windows that need careful handling, while homes on the edges pick up more field dust and pollen on the glass between cleanings.",
     landmark: "Historic Downtown Marengo",
   },
+  {
+    slug: "prairie-grove",
+    name: "Prairie Grove",
+    county: "McHenry County",
+    driveTimeFromHQ: "~10 min from our Crystal Lake base",
+    blurb:
+      "Prairie Grove is a small village just east of Crystal Lake, with a quiet, spread-out feel: houses sit on larger lots with open space and mature trees around them. That means more pollen, field dust and tree debris on the glass between cleanings, and bigger homes often have more windows and taller panes to reach than a typical in-town house.",
+    landmark: "Prairie Grove village & Route 176",
+  },
 ];
 
 export default citiesData;

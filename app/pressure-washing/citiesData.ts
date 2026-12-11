@@ -47,6 +47,12 @@ export const pressureCityEntries: PressureCityEntry[] = [
       "Woodstock's historic square is surrounded by older homes where siding, wood porches, decks and fences need a gentler approach than a standard high-pressure wash. Soft washing and careful deck and fence prep washing suit these older surfaces.",
     landmark: "Historic Woodstock Square",
   },
+  {
+    slug: "lake-in-the-hills",
+    blurb:
+      "Much of Lake in the Hills is subdivision housing with vinyl siding, concrete driveways and paver or concrete patios, and homes near Woods Creek Lake stay damp longer. That is where algae, mildew and green film show up on siding and shaded walkways, so a gentle soft wash for the siding and a stronger pressure wash for the concrete is a good fit.",
+    landmark: "Woods Creek Lake",
+  },
 ];
 
 export const pressureCities = pressureCityEntries.map((entry) => {
