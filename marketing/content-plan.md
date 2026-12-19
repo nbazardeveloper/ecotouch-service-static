@@ -34,7 +34,7 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 - [x] led-vs-incandescent-christmas-lights — LED vs. Incandescent Christmas Lights: Safety, Brightness and Running Cost — holiday-lighting — led vs incandescent christmas lights — 2026-12-01
 - [x] hanging-christmas-lights-in-cold-and-snow — Can You Hang Christmas Lights in the Cold or Snow? — holiday-lighting — hanging christmas lights in cold weather — 2026-12-04
 - [x] gutter-icicles-dangerous — Icicles on Your Gutters: Are They Dangerous, and Should You Knock Them Down? — gutter-services — icicles on gutters — 2026-12-08
-- [ ] curb-appeal-before-holiday-guests — Exterior Curb Appeal Before Holiday Guests: What You Can Still Do in a Week — window-cleaning — curb appeal before holidays — 2026-12-11
+- [x] curb-appeal-before-holiday-guests — Exterior Curb Appeal Before Holiday Guests: What You Can Still Do in a Week — window-cleaning — curb appeal before holidays — 2026-12-11
 - [ ] can-permanent-lights-stay-on-all-year — Can Permanent Holiday Lights Stay On All Year? Colors, Scenes and Controls — holiday-lighting — permanent christmas lights year round — 2026-12-15
 - [ ] window-condensation-in-winter — Why Do Windows Fog Up or Get Condensation in Winter? — window-cleaning — window condensation in winter — 2026-12-18
 - [ ] snow-load-on-gutters-and-roofline-lights — Snow on Gutters and Roofline Lights: When Is It Too Much? — gutter-services — snow load on gutters — 2026-12-22
@@ -59,7 +59,7 @@ local fact, keep the blurb general rather than invent it.
 - [x] spring-grove — Spring Grove (McHenry County)
 - [x] marengo — Marengo (McHenry County)
 - [x] prairie-grove — Prairie Grove (McHenry County)
-- [ ] bull-valley — Bull Valley (McHenry County)
+- [x] bull-valley — Bull Valley (McHenry County)
 - [ ] port-barrington — Port Barrington (Lake County)
 - [ ] lakemoor — Lakemoor (McHenry / Lake County)
 - [ ] volo — Volo (Lake County)
@@ -96,3 +96,6 @@ local fact, keep the blurb general rather than invent it.
 - 2026-12-11 — gutter-icicles-dangerous
 - 2026-12-11 — city: prairie-grove
 - 2026-12-11 — pressure city: lake-in-the-hills
+- 2026-12-19 — curb-appeal-before-holiday-guests
+- 2026-12-19 — city: bull-valley
+- 2026-12-19 — pressure city: huntley

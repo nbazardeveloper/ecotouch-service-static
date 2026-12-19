@@ -178,6 +178,15 @@ export const citiesData: CityPage[] = [
       "Prairie Grove is a small village just east of Crystal Lake, with a quiet, spread-out feel: houses sit on larger lots with open space and mature trees around them. That means more pollen, field dust and tree debris on the glass between cleanings, and bigger homes often have more windows and taller panes to reach than a typical in-town house.",
     landmark: "Prairie Grove village & Route 176",
   },
+  {
+    slug: "bull-valley",
+    name: "Bull Valley",
+    county: "McHenry County",
+    driveTimeFromHQ: "~15 min from our Crystal Lake base",
+    blurb:
+      "Bull Valley is a small, rural village in McHenry County between Crystal Lake and Woodstock, known for large lots, wooded property and open land. Homes here are often set back from the road and surrounded by trees and fields, so the glass collects pollen, field dust and tree debris, and larger houses can mean more windows and taller panes to reach.",
+    landmark: "Bull Valley village & Bull Valley Road",
+  },
 ];
 
 export default citiesData;

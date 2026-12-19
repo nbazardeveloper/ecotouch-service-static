@@ -1921,6 +1921,80 @@ const blogData: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "curb-appeal-before-holiday-guests",
+    title: "Exterior Curb Appeal Before Holiday Guests: What You Can Still Do in a Week",
+    metaTitle: "Holiday Curb Appeal in a Week | EcoTouch Service",
+    metaDescription:
+      "Guests arriving soon? See which exterior touches still make a difference in a week: clean windows, clear walkways, tidy gutters and safe, working lights.",
+    excerpt:
+      "You don't need a full renovation before the holidays. A handful of small exterior jobs, done in the right order, can make your house look cared for when guests arrive.",
+    publishDate: "2026-12-19",
+    readTime: "5 min read",
+    category: "Window Cleaning",
+    relatedServiceSlug: "window-cleaning",
+    coverImage: "/images/services/windowcleaning.webp",
+    keywords: [
+      "curb appeal before holidays",
+      "holiday curb appeal tips",
+      "clean windows before holidays",
+      "winter curb appeal chicago",
+      "prepare house exterior for guests",
+      "window cleaning chicago",
+    ],
+    sections: [
+      {
+        heading: "Start with what guests see first",
+        paragraphs: [
+          "Guests judge a house in the first few seconds: the walkway, the front door, the windows beside it and whatever lights are on when they arrive. In December many people arrive after dark, so the entry, the glass and the lighting matter more than the lawn.",
+          "With about a week to go, it helps to walk the path a guest would take from the street to your door and write down what looks tired. That short list is your plan.",
+        ],
+      },
+      {
+        heading: "Clear and secure the walkway and steps",
+        paragraphs: [
+          "This is the one job that is about safety as well as looks. Shovel snow early, treat ice patches, and check that handrails are steady and steps are free of leaves, which get slick when wet or frozen.",
+          "Also look overhead. Large icicles above a door can fall, and a gutter that is overflowing can drip onto the same step and freeze. If water keeps icing up in one spot, note it so you can look at the gutter once the weather allows.",
+        ],
+      },
+      {
+        heading: "Clean the windows guests will see",
+        paragraphs: [
+          "Dirty glass is one of the easiest things to notice from the street, especially when interior lights are on at night. Focus on the front of the house first: the windows beside the door, the large front windows and any glass in the door itself.",
+          "Cold weather limits what you can do on your own, since water can freeze on the glass and ladders are risky on icy ground. A dry day above freezing is best, and the ground-floor windows you can reach from a safe footing are the ones to prioritize. For more on working in the cold, see our post on cleaning windows in winter.",
+          "EcoTouch Service window cleaning starts at $149. Basic cleaning covers standard interior and exterior glass, and we also clean screens, sills and tracks, and exterior light fixtures.",
+        ],
+      },
+      {
+        heading: "Make sure the lights work before the night you need them",
+        paragraphs: [
+          "If you already have lights up, switch them on now rather than the day guests arrive. Replace dead strands, check clips that have shifted in wind, and make sure the timer is set for the hours you want.",
+          "Outlets that trip in wet weather are worth sorting out before the holiday, not during it. Our post on outdoor Christmas lights that keep going out covers the common causes. If you don't have lights yet, a late start is still fine; lights can go up through December.",
+        ],
+      },
+      {
+        heading: "Tidy the small things around the entry",
+        paragraphs: [
+          "Wipe down the front door and storm door, brush cobwebs from the frame and light fixtures, shake out the doormat and clear dead leaves from porch corners. Fresh evergreen, a wreath or a couple of planters add a lot for very little effort.",
+          "Check that the house number is visible and that the porch light has a working bulb. These are small, but they show up in every guest's first impression.",
+        ],
+      },
+      {
+        heading: "What to leave until spring",
+        paragraphs: [
+          "Some jobs aren't worth forcing in a cold week. Pressure washing siding, driveways and decks, staining, and most gutter repairs are much easier and safer in milder weather. If your siding looks dull or green, a spring soft wash is the better time, and the same goes for deck work.",
+          "If something cold-weather safe is bothering you, such as a hard-to-reach window or a section of gutter that is sagging, put it on a list now so it can be scheduled when conditions improve.",
+        ],
+      },
+      {
+        heading: "Get a free quote for window cleaning",
+        paragraphs: [
+          "EcoTouch Service offers window cleaning starting at $149, and first-time customers get 15% off their first service. Home Care Club members save 15–20% with an annual plan. We'll give you a clear price before any work begins.",
+          "We serve Chicago and the suburbs, from our Crystal Lake base in McHenry County to the North Shore and western suburbs. Request a free quote and we'll let you know what's realistic for your home this season.",
+        ],
+      },
+    ],
+  },
 ];
 
 export default blogData;

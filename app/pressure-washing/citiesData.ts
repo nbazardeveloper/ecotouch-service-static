@@ -53,6 +53,12 @@ export const pressureCityEntries: PressureCityEntry[] = [
       "Much of Lake in the Hills is subdivision housing with vinyl siding, concrete driveways and paver or concrete patios, and homes near Woods Creek Lake stay damp longer. That is where algae, mildew and green film show up on siding and shaded walkways, so a gentle soft wash for the siding and a stronger pressure wash for the concrete is a good fit.",
     landmark: "Woods Creek Lake",
   },
+  {
+    slug: "huntley",
+    blurb:
+      "Much of Huntley is newer subdivision housing with vinyl siding, concrete driveways and sidewalks, and patios that are a few years to a couple of decades old. Algae and mildew show up on shaded siding, and driveways collect dirt and winter salt residue, so a gentle soft wash for the siding and a stronger pressure wash for the concrete is a practical combination.",
+    landmark: "Huntley subdivisions & Route 47",
+  },
 ];
 
 export const pressureCities = pressureCityEntries.map((entry) => {
