@@ -40,6 +40,14 @@ Format: `- [ ] slug — working title — relatedServiceSlug — target query`
 - [ ] snow-load-on-gutters-and-roofline-lights — Snow on Gutters and Roofline Lights: When Is It Too Much? — gutter-services — snow load on gutters — 2026-12-22
 - [ ] exterior-maintenance-calendar-chicago — Exterior Home Maintenance Calendar for Chicago: What to Do Each Season — pressure-soft-washing — home exterior maintenance schedule — 2026-12-25
 - [ ] how-to-take-down-christmas-lights-safely — How to Take Down Christmas Lights Without Damaging Gutters or Shingles — holiday-lighting — how to take down christmas lights — 2026-12-29
+<!-- January 2027 schedule: after the December topics above, publish these 7 in this order, one per run, using these exact slugs. Google Business Profile posts in marketing/gbp-posts-2027-01.md link to these URLs. -->
+- [ ] frozen-gutters-and-downspouts — Frozen Gutters and Downspouts: What to Do (and What Not to Do) — gutter-services — frozen gutters and downspouts — 2027-01-08
+- [ ] road-salt-damage-driveways-walkways — Road Salt on Driveways and Walkways: What It Does to Concrete — pressure-soft-washing — salt damage concrete driveway — 2027-01-12
+- [ ] should-you-remove-window-screens-in-winter — Should You Take Window Screens Down for Winter? — screen-replacement — remove window screens in winter — 2027-01-15
+- [ ] january-thaw-gutter-roof-check — The January Thaw: What to Check on Your Gutters and Roofline — gutter-services — january thaw gutters — 2027-01-19
+- [ ] plan-permanent-lighting-in-winter — Thinking About Permanent Lights? Why Winter Is a Good Time to Plan — holiday-lighting — when to install permanent christmas lights — 2027-01-22
+- [ ] when-to-book-spring-exterior-cleaning — When to Book Spring Exterior Cleaning in the Chicago Area — pressure-soft-washing — when to schedule spring pressure washing — 2027-01-26
+- [ ] deck-winter-check-before-spring-staining — Planning Spring Deck Staining: What to Check in Winter — deck-fence-maintenance — prepare deck for spring staining — 2027-01-29
 <!-- Out of season until spring: hold. -->
 - [ ] black-streaks-on-roof — What Are the Black Streaks on My Roof, and Are They Harmful? — pressure-soft-washing — black streaks on roof
 - [x] torn-window-screen-repair-or-replace — Torn Window Screen: Repair It or Replace It? — screen-replacement — repair or replace window screen
