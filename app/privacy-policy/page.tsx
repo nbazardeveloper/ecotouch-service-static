@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  alternates: { canonical: "https://ecotouchservice.com/privacy-policy/" },
+};
+
 export default function PrivacyPolicy() {
   return (
     <section className="pt-48 pb-32 bg-white">

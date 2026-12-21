@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import { contactItems } from "@/components/Contact/contactData";
 import HousecallProLeadForm from "@/components/LeadForm/HousecallProLeadForm";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://ecotouchservice.com/contact/" },
+};
 
 export default function ContactPage() {
   return (

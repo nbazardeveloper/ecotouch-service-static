@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  alternates: { canonical: "https://ecotouchservice.com/terms-of-use/" },
+};
+
 export default function TermsOfUse() {
   return (
     <section className="pt-48 pb-32 bg-white">
